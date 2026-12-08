@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geopolitical-knowledge-engine"
+version = "0.1.0"
+description = "Evidence-first geopolitical news ingestion and research dashboard"
+requires-python = ">=3.10"
+dependencies = [
+  "feedparser>=6.0.11,<7", "requests>=2.32,<3", "PyYAML>=6.0.2,<7",
+  "duckdb>=1.2,<2", "pandas>=2.2,<4", "pyarrow>=19,<25",
+  "python-dateutil>=2.9,<3",
+]
+
+[project.scripts]
+gke = "gke.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gke*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
