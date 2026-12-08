@@ -1,0 +1,19 @@
+topics:
+  conflict_security:
+    label: "Conflict & security"
+    keywords: ["conflict", "military", "armed", "security", "attack", "ceasefire", "missile", "troops", "defence", "defense"]
+  diplomacy:
+    label: "Diplomacy"
+    keywords: ["diplomacy", "diplomatic", "summit", "minister", "ambassador", "negotiation", "treaty", "united nations", "resolution"]
+  economy_finance:
+    label: "Economy & finance"
+    keywords: ["economy", "inflation", "debt", "central bank", "currency", "sanction", "investment", "financial"]
+  trade_supply_chains:
+    label: "Trade & supply chains"
+    keywords: ["trade", "tariff", "export", "import", "supply chain", "shipping", "port", "semiconductor"]
+  energy_resources:
+    label: "Energy & resources"
+    keywords: ["oil", "gas", "energy", "electricity", "pipeline", "nuclear", "mineral", "renewable"]
+  humanitarian_health:
+    label: "Humanitarian & health"
+    keywords: ["humanitarian", "refugee", "displacement", "food security", "health", "epidemic", "aid"]

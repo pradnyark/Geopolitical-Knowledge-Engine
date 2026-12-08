@@ -1,0 +1,23 @@
+gdelt:
+  enabled: true
+  endpoint: "https://api.gdeltproject.org/api/v2/doc/doc"
+
+rss:
+  enabled: true
+  feeds:
+    - id: "un-news"
+      name: "UN News"
+      url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml"
+      region: "global"
+    - id: "reliefweb"
+      name: "ReliefWeb"
+      url: "https://reliefweb.int/updates/rss.xml"
+      region: "global"
+    - id: "world-bank"
+      name: "World Bank News"
+      url: "https://www.worldbank.org/en/news/all?format=rss"
+      region: "global"
+    - id: "iaea"
+      name: "IAEA News"
+      url: "https://www.iaea.org/feeds/topnews"
+      region: "global"

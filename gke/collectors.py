@@ -1,0 +1,89 @@
+import logging
+import requests
+from .normalize import clean_text, canonicalize_url, normalize_datetime, fingerprint, stable_id
+from .models import Article, utc_now_iso
+
+log = logging.getLogger(__name__)
+
+def _article(source_id, source_name, url, title, published, summary, method, language="und"):
+    title, summary = clean_text(title), clean_text(summary)
+    canonical = canonicalize_url(url)
+    fp = fingerprint(title, summary)
+    return Article(
+        article_id=stable_id(source_id, canonical, fp),
+        title=title[:500], source_id=source_id, source_name=source_name,
+        url=url, canonical_url=canonical, published_at=normalize_datetime(published),
+        collected_at=utc_now_iso(), summary=summary[:500],
+        language=language or "und", topics="", collection_method=method,
+        content_fingerprint=fp,
+    )
+
+def fetch_rss(feed, timeout=20, user_agent="GeopoliticalKnowledgeEngine/0.1"):
+    import feedparser
+    response = requests.get(feed["url"], timeout=timeout, headers={"User-Agent": user_agent})
+    response.raise_for_status()
+    parsed = feedparser.parse(response.content)
+    if parsed.bozo and not parsed.entries:
+        raise ValueError(f"Could not parse feed {feed['id']}: {parsed.bozo_exception}")
+    records = []
+    for entry in parsed.entries:
+        records.append(_article(
+            feed["id"], feed.get("name", feed["id"]), entry.get("link", ""),
+            entry.get("title", ""), entry.get("published") or entry.get("updated"),
+            entry.get("summary", entry.get("description", "")), "rss",
+            entry.get("language", "und")
+        ))
+    return records
+
+def fetch_gdelt(endpoint, query, timespan="24h", max_records=250, timeout=20,
+                user_agent="GeopoliticalKnowledgeEngine/0.1"):
+    params = {"query": query, "mode": "ArtList", "format": "json",
+              "timespan": timespan, "maxrecords": max_records, "sort": "HybridRel"}
+    response = requests.get(endpoint, params=params, timeout=timeout,
+                             headers={"User-Agent": user_agent})
+    response.raise_for_status()
+    records = []
+    for item in response.json().get("articles", []):
+        records.append(_article(
+            "gdelt", item.get("domain", "GDELT"), item.get("url", ""),
+            item.get("title", ""), item.get("seendate"), item.get("title", ""),
+            "gdelt", item.get("language", "und")
+        ))
+    return records
+
+def collect_all(source_config, settings, budget,
+                query="(geopolitics OR diplomacy OR sanctions OR conflict OR trade OR energy)"):
+    cfg = settings.get("collection", {})
+    timeout = int(cfg.get("request_timeout_seconds", 20))
+    ua = cfg.get("user_agent", "GeopoliticalKnowledgeEngine/0.1")
+    max_per_source = int(cfg.get("per_source_max", 20))
+    gathered, errors = [], []
+    rss = source_config.get("rss", {})
+    if rss.get("enabled", True):
+        for feed in rss.get("feeds", []):
+            try:
+                gathered.extend(fetch_rss(feed, timeout, ua)[:max_per_source])
+            except Exception as exc:
+                log.warning("RSS source %s failed: %s", feed.get("id"), exc)
+                errors.append({"source": feed.get("id"), "error": str(exc)[:300]})
+    gdelt = source_config.get("gdelt", {})
+    if gdelt.get("enabled", True):
+        try:
+            gathered.extend(fetch_gdelt(
+                gdelt["endpoint"], query=query,
+                timespan=cfg.get("gdelt_timespan", "24h"),
+                max_records=min(int(cfg.get("gdelt_max_records", 250)), max(1, budget)),
+                timeout=timeout, user_agent=ua
+            ))
+        except Exception as exc:
+            log.warning("GDELT failed: %s", exc)
+            errors.append({"source": "gdelt", "error": str(exc)[:300]})
+    unique, seen = [], set()
+    for article in gathered:
+        key = article.canonical_url or article.content_fingerprint
+        if not article.title or not key or key in seen:
+            continue
+        seen.add(key)
+        unique.append(article)
+    unique.sort(key=lambda a: (a.published_at or "", a.article_id), reverse=True)
+    return unique[:budget], errors

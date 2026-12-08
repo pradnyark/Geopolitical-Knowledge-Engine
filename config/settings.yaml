@@ -1,0 +1,21 @@
+project:
+  name: Geopolitical Knowledge Engine
+  timezone: UTC
+
+collection:
+  daily_budget_min: 25
+  daily_budget_max: 60
+  per_source_max: 20
+  request_timeout_seconds: 20
+  gdelt_timespan: "24h"
+  gdelt_max_records: 250
+  user_agent: "GeopoliticalKnowledgeEngine/0.1 (research; contact: maintainer@example.org)"
+  randomize_budget: true
+
+storage:
+  database: "data/gke.duckdb"
+  parquet_dir: "data/processed"
+  reports_dir: "reports/daily"
+
+publishing:
+  max_snippet_chars: 500
