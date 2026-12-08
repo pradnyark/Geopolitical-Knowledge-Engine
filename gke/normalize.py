@@ -7,7 +7,7 @@ from datetime import timezone
 TRACKING_KEYS = {"fbclid", "gclid", "mc_cid", "mc_eid"}
 
 def clean_text(value):
-    return re.sub(r"\\s+", " ", str(value or "")).strip()
+    return re.sub(r"\s+", " ", str(value or "")).strip()
 
 def canonicalize_url(url):
     url = clean_text(url)
