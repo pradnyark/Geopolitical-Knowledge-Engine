@@ -84,16 +84,20 @@ def validate_extraction(raw, article, minimum_quote_chars=8):
             continue
         event_date = item.get("event_date")
         try:
-            event_date = date.fromisoformat(str(event_date)).isoformat() if event_date else None
+            parsed_date = date.fromisoformat(str(event_date)).isoformat() if event_date else None
+            event_date = parsed_date if parsed_date and parsed_date in source_text else None
         except ValueError:
             event_date = None
+        location = str(item.get("location") or "").strip()[:160] or None
+        if location and location.casefold() not in source_text.casefold():
+            location = None
         actors = item.get("actors", [])
         if not isinstance(actors, list):
             actors = []
         actors = sorted({str(x).strip() for x in actors
                          if str(x).strip().casefold() in entity_names})
         events.append({"title": title, "event_type": event_type, "event_date": event_date,
-                       "location": str(item.get("location") or "")[:160] or None,
+                       "location": location,
                        "summary": summary, "actors": actors, "evidence_quote": quote})
 
     relationships = []
