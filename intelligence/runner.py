@@ -245,6 +245,7 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
                 "article_id": article_id, "source_id": str(article.get("source_id") or ""),
                 "source_name": str(article.get("source_name") or ""),
                 "url": str(article.get("url") or ""), "published_at": str(article.get("published_at") or ""),
+                "title": str(article.get("title") or ""), "summary": str(article.get("summary") or ""),
                 "analyzed_at": _now(), "model_id": model_id, "extraction": extraction
             }
             (articles_dir / f"{_slug(article_id)}.json").write_text(
