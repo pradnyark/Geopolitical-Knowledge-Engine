@@ -1,0 +1,283 @@
+import hashlib
+import json
+import re
+from collections import Counter, defaultdict, deque
+from datetime import datetime, timezone
+from pathlib import Path
+
+def _now():
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+def _slug(value):
+    value = re.sub(r"[^a-z0-9]+", "-", str(value or "").casefold()).strip("-")
+    return value[:80] or "unknown"
+
+def _stable_id(prefix, value):
+    return prefix + "_" + hashlib.sha256(value.encode("utf-8")).hexdigest()[:20]
+
+def load_articles_from_parquet(parquet_dir="data/processed"):
+    """Load Phase 1 article metadata from daily Parquet partitions."""
+    import pandas as pd
+    frames = [pd.read_parquet(path) for path in Path(parquet_dir).glob("**/*.parquet")]
+    if not frames:
+        return []
+    frame = pd.concat(frames, ignore_index=True).drop_duplicates("article_id")
+    frame = frame.sort_values(["published_at", "collected_at"], na_position="first")
+    rows = frame.to_dict(orient="records")
+    cleaned = []
+    for row in rows:
+        for key, value in list(row.items()):
+            if hasattr(value, "isoformat"):
+                row[key] = value.isoformat()
+            elif value is None:
+                row[key] = None
+        cleaned.append(row)
+    return cleaned
+
+def _read_analysis_files(articles_dir):
+    records = []
+    for path in sorted(Path(articles_dir).glob("*.json")):
+        try:
+            records.append(json.loads(path.read_text(encoding="utf-8")))
+        except (OSError, json.JSONDecodeError):
+            continue
+    return records
+
+def _write_jsonl(path, records):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as stream:
+        for record in records:
+            stream.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+
+def _name_key(value):
+    return re.sub(r"\s+", " ", str(value or "")).strip().casefold()
+
+def _build_entity_registry(analyses):
+    raw = {}
+    alias_candidates = defaultdict(set)
+    for analysis in analyses:
+        for entity in analysis.get("extraction", {}).get("entities", []):
+            entity_type = entity["type"]
+            key = (entity_type, _name_key(entity["name"]))
+            record = raw.setdefault(key, {
+                "entity_id": _stable_id("ent", entity_type + "|" + key[1]),
+                "name": entity["name"], "entity_type": entity_type,
+                "aliases": set(), "descriptions": set(), "evidence": []
+            })
+            record["aliases"].update(entity.get("aliases", []))
+            if entity.get("description"):
+                record["descriptions"].add(entity["description"])
+            record["evidence"].append({
+                "article_id": analysis["article_id"], "url": analysis["url"],
+                "quote": entity["evidence_quote"], "source_name": analysis["source_name"]
+            })
+            for alias in entity.get("aliases", []):
+                alias_candidates[(entity_type, _name_key(alias))].add(record["entity_id"])
+    for (kind, alias), ids in alias_candidates.items():
+        if len(ids) == 1:
+            target_id = next(iter(ids))
+            for rec in raw.values():
+                if rec["entity_id"] == target_id:
+                    rec["aliases"].add(alias)
+                    break
+    name_to_ids = defaultdict(set)
+    records = []
+    for rec in raw.values():
+        records.append({
+            "id": rec["entity_id"], "label": rec["name"], "type": rec["entity_type"],
+            "aliases": sorted(rec["aliases"]), "descriptions": sorted(rec["descriptions"]),
+            "evidence": rec["evidence"], "evidence_count": len(rec["evidence"])
+        })
+        name_to_ids[_name_key(rec["name"])].add(rec["entity_id"])
+        for alias in rec["aliases"]:
+            name_to_ids[_name_key(alias)].add(rec["entity_id"])
+    unique_name_to_id = {name: next(iter(ids)) for name, ids in name_to_ids.items() if len(ids) == 1}
+    return records, unique_name_to_id
+
+def _build_events(analyses, name_to_id):
+    grouped = {}
+    for analysis in analyses:
+        for event in analysis.get("extraction", {}).get("events", []):
+            date_part = event.get("event_date") or "undated"
+            signature = "|".join([date_part, _name_key(event["title"])])
+            event_id = _stable_id("evt", signature)
+            record = grouped.setdefault(event_id, {
+                "id": event_id, "label": event["title"], "type": "event",
+                "event_type": event["event_type"], "event_date": event.get("event_date"),
+                "location": event.get("location"), "summary": event["summary"],
+                "actor_ids": set(), "evidence": []
+            })
+            record["evidence"].append({
+                "article_id": analysis["article_id"], "url": analysis["url"],
+                "source_name": analysis["source_name"], "quote": event["evidence_quote"]
+            })
+            for actor in event.get("actors", []):
+                actor_id = name_to_id.get(_name_key(actor))
+                if actor_id:
+                    record["actor_ids"].add(actor_id)
+    return [{
+        **record,
+        "actor_ids": sorted(record["actor_ids"]),
+        "evidence_count": len(record["evidence"])
+    } for record in grouped.values()]
+
+def _build_relationships(analyses, name_to_id, events):
+    grouped = {}
+    for analysis in analyses:
+        extraction = analysis.get("extraction", {})
+        for relation in extraction.get("relationships", []):
+            subject = name_to_id.get(_name_key(relation["subject"]))
+            target = name_to_id.get(_name_key(relation["object"]))
+            if not subject or not target or subject == target:
+                continue
+            relation_id = _stable_id("rel", "|".join([subject, relation["predicate"], target]))
+            record = grouped.setdefault(relation_id, {
+                "id": relation_id, "source": subject, "predicate": relation["predicate"],
+                "target": target, "evidence": []
+            })
+            record["evidence"].append({
+                "article_id": analysis["article_id"], "url": analysis["url"],
+                "source_name": analysis["source_name"], "quote": relation["evidence_quote"],
+                "model_confidence": relation["confidence"]
+            })
+    for event in events:
+        for actor_id in event["actor_ids"]:
+            rel_id = _stable_id("rel", "|".join([event["id"], "INVOLVES", actor_id]))
+            grouped.setdefault(rel_id, {
+                "id": rel_id, "source": event["id"], "predicate": "INVOLVES",
+                "target": actor_id, "evidence": event["evidence"]
+            })
+    output = []
+    for record in grouped.values():
+        evidence = record["evidence"]
+        confidence = [e["model_confidence"] for e in evidence if "model_confidence" in e]
+        output.append({
+            **record, "evidence_count": len(evidence),
+            "mean_model_confidence": (sum(confidence) / len(confidence)) if confidence else None
+        })
+    return output
+
+def _graph_metrics(nodes, edges):
+    node_ids = {n["id"] for n in nodes}
+    adjacency = {node_id: set() for node_id in node_ids}
+    for edge in edges:
+        a, b = edge["source"], edge["target"]
+        if a in node_ids and b in node_ids and a != b:
+            adjacency[a].add(b)
+            adjacency[b].add(a)
+    visited, components = set(), 0
+    for node_id in node_ids:
+        if node_id in visited:
+            continue
+        components += 1
+        queue = deque([node_id])
+        visited.add(node_id)
+        while queue:
+            current = queue.popleft()
+            for neighbor in adjacency[current]:
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append(neighbor)
+    degrees = [len(v) for v in adjacency.values()]
+    n, m = len(node_ids), sum(degrees) / 2
+    return {
+        "nodes": n, "edges": len(edges), "connected_components": components,
+        "isolated_nodes": sum(1 for d in degrees if d == 0),
+        "average_degree": (sum(degrees) / n) if n else 0,
+        "maximum_degree": max(degrees, default=0),
+        "density": (2 * m / (n * (n - 1))) if n > 1 else 0,
+        "nodes_by_type": dict(Counter(node["type"] for node in nodes)),
+        "edges_by_predicate": dict(Counter(edge["predicate"] for edge in edges)),
+    }
+
+def rebuild_graph(analyses, output_root="."):
+    root = Path(output_root)
+    entities, name_to_id = _build_entity_registry(analyses)
+    events = _build_events(analyses, name_to_id)
+    relationships = _build_relationships(analyses, name_to_id, events)
+    nodes = entities + [{
+        "id": event["id"], "label": event["label"], "type": "event",
+        "event_type": event["event_type"], "event_date": event["event_date"],
+        "location": event["location"], "summary": event["summary"],
+        "evidence_count": event["evidence_count"]
+    } for event in events]
+    metrics = _graph_metrics(nodes, relationships)
+    graph = {
+        "schema_version": "1.0", "generated_at": _now(),
+        "method": "evidence-grounded article extraction; no forecasting",
+        "nodes": nodes, "edges": relationships, "metrics": metrics
+    }
+    _write_jsonl(root / "data/intelligence/entities.jsonl", entities)
+    _write_jsonl(root / "data/intelligence/events.jsonl", events)
+    _write_jsonl(root / "data/intelligence/relationships.jsonl", relationships)
+    graph_path = root / "data/graph/graph.json"
+    graph_path.parent.mkdir(parents=True, exist_ok=True)
+    graph_path.write_text(json.dumps(graph, indent=2, ensure_ascii=False), encoding="utf-8")
+    return graph
+
+def run_analysis(articles, generate, output_root=".", max_articles=25, model_id="Qwen/Qwen3-1.7B"):
+    """Analyze new articles with a caller-supplied generation function and rebuild graph artifacts."""
+    root = Path(output_root)
+    articles_dir = root / "data/intelligence/articles"
+    articles_dir.mkdir(parents=True, exist_ok=True)
+    already = {p.stem for p in articles_dir.glob("*.json")}
+    pending = []
+    for article in articles:
+        article_id = str(article.get("article_id") or "")
+        if not article_id or article_id in already:
+            continue
+        if not str(article.get("title") or "").strip() and not str(article.get("summary") or "").strip():
+            continue
+        pending.append(article)
+    pending.sort(key=lambda a: str(a.get("published_at") or a.get("collected_at") or ""))
+
+    from .prompts import build_extraction_prompt
+    from .validation import validate_extraction
+
+    processed, failed = 0, []
+    for article in pending[:max(0, int(max_articles))]:
+        article_id = str(article["article_id"])
+        try:
+            raw = generate(build_extraction_prompt(article))
+            extraction = validate_extraction(raw, article)
+            analysis = {
+                "article_id": article_id, "source_id": str(article.get("source_id") or ""),
+                "source_name": str(article.get("source_name") or ""),
+                "url": str(article.get("url") or ""), "published_at": str(article.get("published_at") or ""),
+                "analyzed_at": _now(), "model_id": model_id, "extraction": extraction
+            }
+            (articles_dir / f"{_slug(article_id)}.json").write_text(
+                json.dumps(analysis, indent=2, ensure_ascii=False), encoding="utf-8"
+            )
+            processed += 1
+        except Exception as exc:
+            failed.append({"article_id": article_id, "error": str(exc)[:300]})
+
+    analyses = _read_analysis_files(articles_dir)
+    graph = rebuild_graph(analyses, root)
+    report_dir = root / "reports/analysis"
+    report_dir.mkdir(parents=True, exist_ok=True)
+    today = datetime.now(timezone.utc).date().isoformat()
+    summary = {
+        "date_utc": today, "model_id": model_id,
+        "articles_processed_this_run": processed, "articles_failed_this_run": len(failed),
+        "articles_analyzed_total": len(analyses), "pending_articles": max(0, len(articles) - len(analyses)),
+        "graph_metrics": graph["metrics"], "failures": failed
+    }
+    (report_dir / f"{today}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    md = [
+        f"# Intelligence extraction report — {today}", "",
+        f"- Model: {model_id}",
+        f"- Newly analyzed: {processed}",
+        f"- Failed: {len(failed)}",
+        f"- Total analyzed articles: {len(analyses)}", "",
+        "## Knowledge graph",
+        f"- Nodes: {graph['metrics']['nodes']}",
+        f"- Edges: {graph['metrics']['edges']}",
+        f"- Connected components: {graph['metrics']['connected_components']}",
+        f"- Isolated nodes: {graph['metrics']['isolated_nodes']}", "",
+        "> All extracted records require verbatim source evidence. The model does not forecast future events in Phase 2."
+    ]
+    (report_dir / f"{today}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    return summary
