@@ -1,0 +1,57 @@
+import json
+from intelligence.validation import validate_extraction
+
+ARTICLE = {
+    "title": "India and Japan signed a new trade agreement",
+    "summary": "The agreement was announced by officials in New Delhi."
+}
+
+def test_accepts_verbatim_supported_entities_events_and_relationships():
+    quote = "India and Japan signed a new trade agreement"
+    payload = {
+        "entities": [
+            {"name": "India", "type": "country", "aliases": [], "description": "", "evidence_quote": quote},
+            {"name": "Japan", "type": "country", "aliases": [], "description": "", "evidence_quote": quote}
+        ],
+        "events": [{
+            "title": "India-Japan trade agreement",
+            "event_type": "trade",
+            "event_date": "2026-12-08",
+            "location": None,
+            "summary": "India and Japan signed a trade agreement.",
+            "actors": ["India", "Japan"],
+            "evidence_quote": quote
+        }],
+        "relationships": [{
+            "subject": "India", "predicate": "TRADES_WITH", "object": "Japan",
+            "confidence": 0.7, "evidence_quote": quote
+        }],
+        "uncertainties": []
+    }
+    result = validate_extraction(json.dumps(payload), ARTICLE)
+    assert len(result["entities"]) == 2
+    assert len(result["events"]) == 1
+    assert len(result["relationships"]) == 1
+    assert result["events"][0]["actors"] == ["India", "Japan"]
+
+def test_rejects_hallucinated_or_unanchored_items():
+    payload = {
+        "entities": [
+            {"name": "China", "type": "country", "aliases": [], "description": "", "evidence_quote": "India and Japan signed"}
+        ],
+        "events": [{
+            "title": "Unrelated event", "event_type": "conflict", "event_date": None,
+            "location": None, "summary": "Unsupported assertion", "actors": [],
+            "evidence_quote": "This phrase is not in the article"
+        }],
+        "relationships": [],
+        "uncertainties": []
+    }
+    result = validate_extraction(payload, ARTICLE)
+    assert result["entities"] == []
+    assert result["events"] == []
+    assert result["rejected_items"]
+
+def test_strips_model_thinking_and_json_fences():
+    from intelligence.validation import _extract_json
+    assert _extract_json("<think>private reasoning</think>\n" + chr(96)*3 + "json\n{}\n" + chr(96)*3) == {}

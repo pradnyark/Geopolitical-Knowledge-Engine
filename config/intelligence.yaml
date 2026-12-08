@@ -1,0 +1,16 @@
+model:
+  id: "Qwen/Qwen3-1.7B"
+  license: "Apache-2.0"
+  runtime: "Google Colab"
+  max_new_tokens: 1000
+
+analysis:
+  max_articles_per_run: 25
+  min_evidence_quote_chars: 8
+  skip_articles_without_text: true
+  allow_forecasting: false
+
+storage:
+  article_analyses: "data/intelligence/articles"
+  graph_dir: "data/graph"
+  reports_dir: "reports/analysis"

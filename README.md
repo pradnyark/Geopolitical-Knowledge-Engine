@@ -55,3 +55,58 @@ Run `streamlit run dashboard/app.py`. Before the first successful ingestion, the
 ## License
 
 This repository retains its existing GNU General Public License v3.0 in `LICENSE`.
+
+## Phase 2 — evidence-grounded intelligence extraction
+
+Phase 2 adds a Colab-run LLM analysis path and a cumulative, provenance-aware knowledge graph.
+
+- Model: Qwen3-1.7B (Apache-2.0 model license; see the model card).
+- Runtime: Google Colab + Transformers. The model is not invoked from GitHub Actions.
+- Extraction: named entities, reported events, and explicitly stated entity relationships.
+- Validation: every accepted entity/event/relationship must carry a verbatim quote from the archived article title or feed snippet. Relationship endpoints must also appear in that quote.
+- Resolution: stable entity IDs, conservative alias matching, repeat-event grouping by normalized title/date, and evidence aggregation across sources.
+- Graph: nodes, edges, connected components, degree, density, isolated nodes, entity types, and relationship types.
+- Outputs: per-article JSON, aggregate JSONL files, graph JSON, and daily Markdown/JSON analysis reports.
+- Dashboard: Knowledge Graph Explorer and LLM Analysis Status pages.
+
+### Run Phase 2 in Colab
+
+Open [Phase 2 Colab notebook](https://colab.research.google.com/github/pradnyark/Geopolitical-Knowledge-Engine/blob/main/notebooks/phase2_colab.ipynb).
+
+1. Select a GPU runtime if Colab offers one.
+2. Add a Colab secret named `GITHUB_TOKEN` with a fine-grained token restricted to this repository and the **Contents: Read and write** permission.
+3. Run all notebook cells. It loads the Parquet archive, analyzes up to 25 unprocessed articles when a GPU is present (3 on CPU), rebuilds the cumulative graph, and commits only analysis outputs and reports to `main`.
+4. A push of analysis artifacts triggers `.github/workflows/validate-intelligence.yml`, which runs tests and checks evidence/graph integrity.
+
+The notebook does not commit model weights, the DuckDB working database, or full article text. A Colab token is read from Colab Secrets at runtime and is not written into notebook source or Git configuration.
+
+### Important automation limitation
+
+The daily article collection remains unattended through GitHub Actions. **Free Colab is an interactive, temporary runtime—not a guaranteed daily scheduler or always-on inference server.** The Colab notebook automatically publishes after you run it, but a person must start the free Colab run. Google documents variable GPU availability, temporary VMs and free-runtime limits. Fully unattended daily LLM inference requires a separately scheduled compute service (for example, Colab Enterprise or a persistent runner); that is not included because it is not a reliably free service.
+
+### Phase 2 data outputs
+
+- `data/intelligence/articles/<article_id>.json`: normalized extraction and source provenance.
+- `data/intelligence/entities.jsonl`: entity registry with aliases and source evidence.
+- `data/intelligence/events.jsonl`: reported events and evidence links.
+- `data/intelligence/relationships.jsonl`: relationship triples and supporting evidence.
+- `data/graph/graph.json`: current graph snapshot and health metrics.
+- `reports/analysis/YYYY-MM-DD.json|md`: analysis run statistics.
+
+No prediction or causal conclusion is generated in Phase 2. Model-reported confidence is metadata, not calibrated probability. The source quote and source URL remain the basis for reviewing every graph fact.
+
+## Dashboard pages
+
+Run `streamlit run dashboard/app.py`:
+- Overview: Phase 1 ingestion metrics and article explorer.
+- Knowledge Graph Explorer: filtered graph visualization and node/edge directory.
+- LLM Analysis Status: model run coverage and graph composition.
+
+For hosted Streamlit deployments, the dashboard can use published Parquet snapshots and graph JSON. It does not need the local DuckDB working file.
+
+## Development checks
+
+```bash
+pytest -q
+python scripts/validate_analysis_artifacts.py
+```

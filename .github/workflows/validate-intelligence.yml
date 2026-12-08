@@ -1,0 +1,42 @@
+name: Validate intelligence artifacts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/intelligence/**"
+      - "data/graph/**"
+      - "reports/analysis/**"
+      - "scripts/validate_analysis_artifacts.py"
+      - "intelligence/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/intelligence/**"
+      - "data/graph/**"
+      - "reports/analysis/**"
+      - "scripts/validate_analysis_artifacts.py"
+      - "intelligence/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install project
+        run: |
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Run tests
+        run: pytest -q
+      - name: Validate evidence and graph integrity
+        run: python scripts/validate_analysis_artifacts.py

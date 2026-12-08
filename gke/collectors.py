@@ -1,9 +1,32 @@
 import logging
+import time
 import requests
 from .normalize import clean_text, canonicalize_url, normalize_datetime, fingerprint, stable_id
 from .models import Article, utc_now_iso
 
 log = logging.getLogger(__name__)
+
+def _request_with_retry(url, *, params=None, timeout=20, headers=None,
+                        max_retries=2, backoff_seconds=3):
+    """Retry only transient HTTP failures and 429s; never retry malformed feed content."""
+    last_response = None
+    for attempt in range(max(0, int(max_retries)) + 1):
+        response = requests.get(url, params=params, timeout=timeout, headers=headers)
+        last_response = response
+        if response.status_code != 429 and response.status_code < 500:
+            response.raise_for_status()
+            return response
+        if attempt >= max_retries:
+            response.raise_for_status()
+        retry_after = response.headers.get("Retry-After", "")
+        try:
+            delay = min(20, max(1, int(retry_after)))
+        except (TypeError, ValueError):
+            delay = min(20, max(1, int(backoff_seconds) * (2 ** attempt)))
+        log.warning("Transient response %s from %s; retrying in %s seconds",
+                    response.status_code, url, delay)
+        time.sleep(delay)
+    last_response.raise_for_status()
 
 def _article(source_id, source_name, url, title, published, summary, method, language="und"):
     title, summary = clean_text(title), clean_text(summary)
@@ -18,10 +41,13 @@ def _article(source_id, source_name, url, title, published, summary, method, lan
         content_fingerprint=fp,
     )
 
-def fetch_rss(feed, timeout=20, user_agent="GeopoliticalKnowledgeEngine/0.1"):
+def fetch_rss(feed, timeout=20, user_agent="GeopoliticalKnowledgeEngine/0.1",
+              max_retries=2, backoff_seconds=3):
     import feedparser
-    response = requests.get(feed["url"], timeout=timeout, headers={"User-Agent": user_agent})
-    response.raise_for_status()
+    response = _request_with_retry(
+        feed["url"], timeout=timeout, headers={"User-Agent": user_agent},
+        max_retries=max_retries, backoff_seconds=backoff_seconds
+    )
     parsed = feedparser.parse(response.content)
     if parsed.bozo and not parsed.entries:
         raise ValueError(f"Could not parse feed {feed['id']}: {parsed.bozo_exception}")
@@ -36,12 +62,14 @@ def fetch_rss(feed, timeout=20, user_agent="GeopoliticalKnowledgeEngine/0.1"):
     return records
 
 def fetch_gdelt(endpoint, query, timespan="24h", max_records=250, timeout=20,
-                user_agent="GeopoliticalKnowledgeEngine/0.1"):
+                user_agent="GeopoliticalKnowledgeEngine/0.1", max_retries=2,
+                backoff_seconds=3):
     params = {"query": query, "mode": "ArtList", "format": "json",
               "timespan": timespan, "maxrecords": max_records, "sort": "HybridRel"}
-    response = requests.get(endpoint, params=params, timeout=timeout,
-                             headers={"User-Agent": user_agent})
-    response.raise_for_status()
+    response = _request_with_retry(
+        endpoint, params=params, timeout=timeout, headers={"User-Agent": user_agent},
+        max_retries=max_retries, backoff_seconds=backoff_seconds
+    )
     records = []
     for item in response.json().get("articles", []):
         records.append(_article(
@@ -55,6 +83,8 @@ def collect_all(source_config, settings, budget,
                 query="(geopolitics OR diplomacy OR sanctions OR conflict OR trade OR energy)"):
     cfg = settings.get("collection", {})
     timeout = int(cfg.get("request_timeout_seconds", 20))
+    retries = int(cfg.get("max_retries", 2))
+    backoff = int(cfg.get("retry_backoff_seconds", 3))
     ua = cfg.get("user_agent", "GeopoliticalKnowledgeEngine/0.1")
     max_per_source = int(cfg.get("per_source_max", 20))
     gathered, errors = [], []
@@ -62,7 +92,7 @@ def collect_all(source_config, settings, budget,
     if rss.get("enabled", True):
         for feed in rss.get("feeds", []):
             try:
-                gathered.extend(fetch_rss(feed, timeout, ua)[:max_per_source])
+                gathered.extend(fetch_rss(feed, timeout, ua, retries, backoff)[:max_per_source])
             except Exception as exc:
                 log.warning("RSS source %s failed: %s", feed.get("id"), exc)
                 errors.append({"source": feed.get("id"), "error": str(exc)[:300]})
@@ -73,7 +103,8 @@ def collect_all(source_config, settings, budget,
                 gdelt["endpoint"], query=query,
                 timespan=cfg.get("gdelt_timespan", "24h"),
                 max_records=min(int(cfg.get("gdelt_max_records", 250)), max(1, budget)),
-                timeout=timeout, user_agent=ua
+                timeout=timeout, user_agent=ua, max_retries=retries,
+                backoff_seconds=backoff
             ))
         except Exception as exc:
             log.warning("GDELT failed: %s", exc)
