@@ -1,6 +1,4 @@
 from pathlib import Path
-import duckdb
-import pandas as pd
 
 COLUMNS = [
     "article_id", "title", "source_id", "source_name", "url", "canonical_url",
@@ -20,6 +18,8 @@ def ensure_schema(con):
     """)
 
 def save_articles(articles, database_path, parquet_dir):
+    import duckdb
+    import pandas as pd
     Path(database_path).parent.mkdir(parents=True, exist_ok=True)
     Path(parquet_dir).mkdir(parents=True, exist_ok=True)
     rows = [a.to_dict() if hasattr(a, "to_dict") else dict(a) for a in articles]
@@ -52,6 +52,8 @@ def save_articles(articles, database_path, parquet_dir):
     return int(inserted)
 
 def query_articles(database_path, limit=500):
+    import duckdb
+    import pandas as pd
     if not Path(database_path).exists():
         return pd.DataFrame(columns=COLUMNS)
     con = duckdb.connect(database_path, read_only=True)
@@ -63,6 +65,7 @@ def query_articles(database_path, limit=500):
         con.close()
 
 def database_stats(database_path):
+    import duckdb
     if not Path(database_path).exists():
         return {"articles": 0, "sources": 0}
     con = duckdb.connect(database_path, read_only=True)
