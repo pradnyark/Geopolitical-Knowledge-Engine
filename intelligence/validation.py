@@ -51,6 +51,7 @@ def validate_extraction(raw, article, minimum_quote_chars=8):
         kind = str(item.get("type") or "other").lower().strip()
         quote = str(item.get("evidence_quote") or "").strip()
         if (not name or kind not in ENTITY_TYPES or name.casefold() not in source_text.casefold()
+                or name.casefold() not in quote.casefold()
                 or not _quote_is_grounded(quote, source_text, minimum_quote_chars)):
             rejected.append("entity_without_verbatim_support")
             continue
@@ -114,6 +115,8 @@ def validate_extraction(raw, article, minimum_quote_chars=8):
             confidence = 0.0
         if (subject.casefold() not in entity_names or target.casefold() not in entity_names
                 or predicate not in PREDICATES or not 0 <= confidence <= 1
+                or subject.casefold() not in quote.casefold()
+                or target.casefold() not in quote.casefold()
                 or not _quote_is_grounded(quote, source_text, minimum_quote_chars)):
             rejected.append("relationship_without_verbatim_support")
             continue
