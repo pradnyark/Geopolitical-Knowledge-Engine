@@ -1,6 +1,5 @@
 import logging
 import requests
-import feedparser
 from .normalize import clean_text, canonicalize_url, normalize_datetime, fingerprint, stable_id
 from .models import Article, utc_now_iso
 
@@ -20,6 +19,7 @@ def _article(source_id, source_name, url, title, published, summary, method, lan
     )
 
 def fetch_rss(feed, timeout=20, user_agent="GeopoliticalKnowledgeEngine/0.1"):
+    import feedparser
     response = requests.get(feed["url"], timeout=timeout, headers={"User-Agent": user_agent})
     response.raise_for_status()
     parsed = feedparser.parse(response.content)
