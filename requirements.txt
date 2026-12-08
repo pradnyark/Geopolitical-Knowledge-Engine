@@ -1,0 +1,10 @@
+feedparser>=6.0.11,<7
+requests>=2.32,<3
+PyYAML>=6.0.2,<7
+duckdb>=1.2,<2
+pandas>=2.2,<4
+pyarrow>=19,<25
+streamlit>=1.42,<2
+plotly>=6,<7
+python-dateutil>=2.9,<3
+pytest>=8,<10
