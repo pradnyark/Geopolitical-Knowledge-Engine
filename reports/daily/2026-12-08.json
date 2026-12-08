@@ -1,0 +1,27 @@
+{
+  "date_utc": "2026-12-08",
+  "budget": 34,
+  "collected": 34,
+  "inserted": 34,
+  "errors": [
+    {
+      "source": "world-bank",
+      "error": "Could not parse feed world-bank: <unknown>:64:4: mismatched tag"
+    },
+    {
+      "source": "gdelt",
+      "error": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28geopolitics+OR+diplomacy+OR+sanctions+OR+conflict+OR+trade+OR+energy%29&mode=ArtList&format=json&timespan=24h&maxrecords=34&sort=HybridRel"
+    }
+  ],
+  "database": {
+    "articles": 34,
+    "sources": 3
+  },
+  "topics": {
+    "energy_resources": 5,
+    "humanitarian_health": 23,
+    "trade_supply_chains": 6,
+    "conflict_security": 9,
+    "diplomacy": 1
+  }
+}
