@@ -9,6 +9,14 @@ on:
       - "reports/analysis/**"
       - "scripts/validate_analysis_artifacts.py"
       - "intelligence/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/intelligence/**"
+      - "data/graph/**"
+      - "reports/analysis/**"
+      - "scripts/validate_analysis_artifacts.py"
+      - "intelligence/**"
   workflow_dispatch:
 
 permissions:
