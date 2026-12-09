@@ -99,3 +99,33 @@ def test_empty_generation_response_is_reported_clearly(tmp_path):
     result = run_analysis([article], lambda _prompt: "  ", output_root=tmp_path, max_articles=1)
     assert result["run_status"] == "failed"
     assert "empty response" in result["failures"][0]["error"].lower()
+
+
+
+def test_load_articles_from_parquet_sorts_utc_instants_and_falls_back_to_collected_at(tmp_path):
+    import pandas as pd
+    from intelligence.runner import load_articles_from_parquet
+
+    pd.DataFrame([
+        {
+            "article_id": "utc-07",
+            "published_at": "2026-12-10T07:00:00+00:00",
+            "collected_at": "2026-12-10T07:05:00+00:00"
+        },
+        {
+            "article_id": "utc-08-offset",
+            "published_at": "2026-12-10T10:00:00+02:00",
+            "collected_at": "2026-12-10T10:05:00+02:00"
+        },
+        {
+            "article_id": "missing-published",
+            "published_at": None,
+            "collected_at": "2026-12-10T09:00:00+00:00"
+        }
+    ]).to_parquet(tmp_path / "articles.parquet", index=False)
+
+    articles = load_articles_from_parquet(tmp_path)
+    assert [article["article_id"] for article in articles] == [
+        "missing-published", "utc-08-offset", "utc-07"
+    ]
+    assert articles[0]["published_at"] is None
