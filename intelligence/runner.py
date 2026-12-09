@@ -30,18 +30,27 @@ def load_articles_from_parquet(parquet_dir="data/processed"):
     frames = [pd.read_parquet(path) for path in Path(parquet_dir).glob("**/*.parquet")]
     if not frames:
         return []
-    frame = pd.concat(frames, ignore_index=True).drop_duplicates("article_id")
+    frame = pd.concat(frames, ignore_index=True).drop_duplicates("article_id").copy()
+    published = pd.to_datetime(frame["published_at"], utc=True, errors="coerce")
+    collected = pd.to_datetime(frame["collected_at"], utc=True, errors="coerce")
+    frame["_effective_timestamp"] = published.fillna(collected)
     frame = frame.sort_values(
-        ["published_at", "collected_at"], ascending=[False, False], na_position="last"
-    )
+        ["_effective_timestamp", "article_id"],
+        ascending=[False, True],
+        na_position="last"
+    ).drop(columns=["_effective_timestamp"])
     rows = frame.to_dict(orient="records")
     cleaned = []
     for row in rows:
         for key, value in list(row.items()):
-            if hasattr(value, "isoformat"):
-                row[key] = value.isoformat()
-            elif value is None:
+            try:
+                missing = pd.isna(value)
+            except (TypeError, ValueError):
+                missing = False
+            if isinstance(missing, bool) and missing:
                 row[key] = None
+            elif hasattr(value, "isoformat"):
+                row[key] = value.isoformat()
         cleaned.append(row)
     return cleaned
 
@@ -253,14 +262,22 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
         seen_ids.add(article_id)
         pending.append(article)
 
-    # Prioritize the most recent reporting. ISO-8601 timestamps sort chronologically.
-    pending.sort(
-        key=lambda article: (
-            str(article.get("published_at") or article.get("collected_at") or ""),
-            str(article.get("article_id") or "")
-        ),
-        reverse=True
-    )
+    # Compare timestamps as UTC instants, not strings: source timestamps may
+    # carry different UTC offsets. Missing publication times fall back to collection.
+    def _recency_key(article):
+        raw_timestamp = article.get("published_at") or article.get("collected_at")
+        try:
+            timestamp = datetime.fromisoformat(
+                str(raw_timestamp).replace("Z", "+00:00")
+            )
+            if timestamp.tzinfo is None:
+                timestamp = timestamp.replace(tzinfo=timezone.utc)
+            timestamp = timestamp.astimezone(timezone.utc)
+        except (TypeError, ValueError):
+            timestamp = datetime.min.replace(tzinfo=timezone.utc)
+        return timestamp, str(article.get("article_id") or "")
+
+    pending.sort(key=_recency_key, reverse=True)
 
     from .prompts import build_extraction_prompt
     from .validation import validate_extraction
