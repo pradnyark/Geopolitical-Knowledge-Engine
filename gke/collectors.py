@@ -109,12 +109,32 @@ def collect_all(source_config, settings, budget,
         except Exception as exc:
             log.warning("GDELT failed: %s", exc)
             errors.append({"source": "gdelt", "error": str(exc)[:300]})
-    unique, seen = [], set()
+    # Deduplicate across the whole source pool first, then allocate the daily
+    # budget round-robin. A high-volume feed must not crowd out smaller regions
+    # or primary institutional sources.
+    from collections import defaultdict
+    by_source, seen = defaultdict(list), set()
     for article in gathered:
         key = article.canonical_url or article.content_fingerprint
         if not article.title or not key or key in seen:
             continue
         seen.add(key)
-        unique.append(article)
-    unique.sort(key=lambda a: (a.published_at or "", a.article_id), reverse=True)
-    return unique[:budget], errors
+        by_source[article.source_id].append(article)
+
+    for source_articles in by_source.values():
+        source_articles.sort(
+            key=lambda a: (a.published_at or "", a.article_id), reverse=True
+        )
+
+    selected = []
+    source_order = list(by_source)
+    while len(selected) < max(0, int(budget)):
+        added_this_round = False
+        for source_id in source_order:
+            queue = by_source[source_id]
+            if queue and len(selected) < max(0, int(budget)):
+                selected.append(queue.pop(0))
+                added_this_round = True
+        if not added_this_round:
+            break
+    return selected, errors

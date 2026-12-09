@@ -26,10 +26,32 @@ def run_pipeline(config_dir="config", seed=None):
     database = storage.get("database", "data/gke.duckdb")
     inserted = save_articles(articles, database, storage.get("parquet_dir", "data/processed"))
     now = datetime.now(timezone.utc)
+
+    source_profiles = {
+        feed["id"]: {
+            "name": feed.get("name", feed["id"]),
+            "region": feed.get("region", "unspecified"),
+            "source_class": feed.get("source_class", "unspecified"),
+        }
+        for feed in (sources.get("rss", {}).get("feeds", []) or [])
+    }
+    source_counts = {}
+    for article in articles:
+        source_id = article.source_id
+        profile = source_profiles.get(source_id, {
+            "name": article.source_name, "region": "unspecified",
+            "source_class": "discovery_or_other"
+        })
+        item = source_counts.setdefault(source_id, {
+            **profile, "articles": 0
+        })
+        item["articles"] += 1
+
     report = {
         "date_utc": now.date().isoformat(), "budget": budget,
         "collected": len(articles), "inserted": inserted, "errors": errors,
         "database": database_stats(database), "topics": {},
+        "source_coverage": source_counts,
     }
     for article in articles:
         for topic in filter(None, article.topics.split(",")):
@@ -45,10 +67,15 @@ def run_pipeline(config_dir="config", seed=None):
         f"- Articles collected: **{len(articles)}**",
         f"- New records inserted: **{inserted}**",
         f"- Total archived records: **{report['database']['articles']}**",
-        f"- Distinct sources: **{report['database']['sources']}**", "",
+        f"- Distinct archived sources: **{report['database']['sources']}**", "",
         "## Topic tags",
     ]
     lines += [f"- {k}: {v}" for k, v in sorted(report["topics"].items())] or ["- No topic matches."]
+    lines += ["", "## Source coverage", ""]
+    lines += [
+        f"- {item['name']} ({item['region']}; {item['source_class']}): {item['articles']}"
+        for _, item in sorted(source_counts.items())
+    ] or ["- No source records collected."]
     lines += ["", "## Source errors", ""]
     lines += [f"- {e['source']}: {e['error']}" for e in errors] or ["- None reported."]
     lines += ["", "> Topic tags are keyword-based triage labels, not LLM analysis or verified event classifications."]

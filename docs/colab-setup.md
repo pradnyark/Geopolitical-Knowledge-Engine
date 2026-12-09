@@ -1,0 +1,80 @@
+# Run Phase 2 in Google Colab
+
+## 1. Open the notebook
+
+Open [Phase 2 Colab notebook](https://colab.research.google.com/github/pradnyark/Geopolitical-Knowledge-Engine/blob/main/notebooks/phase2_colab.ipynb). Sign in to the Google account you want to use for Colab.
+
+Optionally use **File → Save a copy in Drive** to keep a personal copy and preserve notebook output cells.
+
+## 2. Select the T4 GPU
+
+In the notebook, select **Runtime → Change runtime type**.
+
+- Runtime type: **Python 3**
+- Hardware accelerator: **T4 GPU**
+- Click **Save**, then click **Connect**.
+
+A T4 is sufficient for Qwen3-1.7B extraction. NVIDIA specifies 16 GB GDDR6 memory for the T4, and the Qwen3 benchmark reports roughly 3.4 GB GPU memory for the 1.7B model at its shortest test input. Runtime memory also includes the KV cache and framework overhead, so the notebook reports actual VRAM and refuses a GPU with less than 8 GiB.
+
+Verify that the GPU diagnostic prints a name containing T4 and about 15–16 GiB. If Colab gives you CPU instead, go back to **Runtime → Change runtime type** and try again when GPU access is available.
+
+## 3. Create a restricted GitHub token
+
+The final notebook cell publishes analysis files to this repository.
+
+1. Open GitHub → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens**.
+2. Choose **Generate new token**.
+3. Set the resource owner to your GitHub account.
+4. Under repository access, select **Only select repositories**, then choose Geopolitical-Knowledge-Engine.
+5. Under repository permissions, set **Contents** to **Read and write**. Metadata read is selected automatically.
+6. Generate the token and copy it once.
+
+Do not put the token in a notebook code cell, README, issue, or commit.
+
+## 4. Save the token in Colab Secrets
+
+1. In the Colab left sidebar, click the **key icon** (Secrets).
+2. Add a secret named exactly GITHUB_TOKEN.
+3. Paste your fine-grained GitHub token as its value.
+4. Enable the notebook-access toggle beside that secret.
+
+The notebook reads the secret through Colab's userdata interface. It does not save the token to the notebook or repository.
+
+## 5. Run the notebook
+
+Use **Runtime → Run all**.
+
+The notebook will:
+1. Clone/update the public repository's main branch.
+2. Install project requirements and Transformers.
+3. Load Qwen/Qwen3-1.7B using FP16 on GPU.
+4. Read article metadata and snippets from the Phase 1 Parquet archive.
+5. Analyze up to 25 unprocessed articles on GPU (3 on CPU).
+6. Validate extracted entities, events and relationships against exact source quotations.
+7. Rebuild the cumulative graph and graph metrics.
+8. Publish per-article JSON, graph JSON/JSONL and analysis reports to main.
+9. Trigger GitHub Actions tests and graph/evidence validation when the new files are pushed.
+
+The model processes articles sequentially, so it does not need 25 articles resident in GPU memory at once. The runner writes each completed article analysis separately. If a Colab runtime disconnects, rerun the notebook; previously completed article IDs are skipped.
+
+## 6. Check the published results
+
+- [Analysis reports](https://github.com/pradnyark/Geopolitical-Knowledge-Engine/tree/main/reports/analysis)
+- [Graph snapshot](https://github.com/pradnyark/Geopolitical-Knowledge-Engine/blob/main/data/graph/graph.json)
+- [GitHub Actions](https://github.com/pradnyark/Geopolitical-Knowledge-Engine/actions)
+
+The first run uses the currently archived Phase 1 Parquet files. It does not recollect news. A later run analyzes newly collected article IDs.
+
+## 7. Common problems
+
+**No GPU detected:** confirm the runtime says T4 GPU, reconnect, then rerun the GPU diagnostic cell. Colab GPU availability is quota- and availability-dependent.
+
+**Git push rejected:** check that the fine-grained token is not expired and is restricted to this repository with Contents read/write permission. Repository branch protection may also block direct pushes to main; if enabled, publish via a feature branch and pull request instead.
+
+**Out of memory:** restart the runtime, confirm it is using a T4, and reduce batch_size in the analysis cell to 5–10. This notebook runs one article at a time; batch_size is a per-run article cap, not a model batch size.
+
+**Colab session disconnects:** completed per-article JSON files remain in the Colab runtime until it is deleted. Publish before the session expires. Rerunning a fresh runtime starts again from the latest Parquet and already-published analysis artifacts.
+
+## Cost and licensing
+
+The Qwen3-1.7B model is Apache-2.0. The notebook, Python libraries and repository code are open source. Colab's free GPU is not guaranteed and its limits vary; no paid service is required by the code, but Google may restrict or deny GPU access at times. This is a manual, interactive analysis flow—not a guaranteed daily Colab scheduler.

@@ -17,7 +17,7 @@ dependencies = [
 gke = "gke.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["gke*", "intelligence*"]
+include = ["gke*", "intelligence*", "scripts*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

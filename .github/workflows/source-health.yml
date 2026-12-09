@@ -1,0 +1,47 @@
+name: RSS source health
+
+on:
+  schedule:
+    - cron: "0 11 * * 1" # Mondays at 16:30 Asia/Kolkata
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "config/sources.yaml"
+      - "scripts/check_source_health.py"
+      - ".github/workflows/source-health.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rss-source-health
+  cancel-in-progress: false
+
+jobs:
+  check-feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install source-check dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests feedparser PyYAML
+      - name: Check RSS feeds
+        run: python scripts/check_source_health.py
+      - name: Publish feed health report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/source-health
+          if ! git diff --cached --quiet; then
+            git commit -m "data: publish weekly RSS source health"
+            git push
+          else
+            echo "No source-health changes."
+          fi
