@@ -111,6 +111,10 @@ pytest -q
 python scripts/validate_analysis_artifacts.py
 ```
 
+## Running Phase 2 in Colab
+
+See [the step-by-step Colab/T4 setup guide](docs/colab-setup.md) for GPU selection, GitHub fine-grained token creation, Colab Secrets, execution and troubleshooting.
+
 ## Source pool and coverage controls
 
 The RSS pool combines independent international newsrooms with primary institutional sources. Current groups include:
