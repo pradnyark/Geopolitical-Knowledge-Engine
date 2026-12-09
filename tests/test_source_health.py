@@ -12,11 +12,15 @@ class FakeResponse:
 
 
 def test_health_checker_marks_recent_valid_rss_healthy(monkeypatch):
-    rss = b"""<?xml version="1.0"?>
+    from datetime import datetime, timezone
+    from email.utils import format_datetime
+
+    recent_date = format_datetime(datetime.now(timezone.utc))
+    rss = f"""<?xml version="1.0"?>
     <rss version="2.0"><channel><title>Test</title>
     <item><title>Test headline</title><link>https://example.org/1</link>
-    <pubDate>Wed, 09 Dec 2026 10:00:00 GMT</pubDate></item>
-    </channel></rss>"""
+    <pubDate>{recent_date}</pubDate></item>
+    </channel></rss>""".encode("utf-8")
     monkeypatch.setattr(
         "scripts.check_source_health.requests.get",
         lambda *args, **kwargs: FakeResponse(200, rss)
