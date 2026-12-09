@@ -1,13 +1,23 @@
 import json
+
 from intelligence.runner import run_analysis
+
+
+def _article(article_id, published_at):
+    return {
+        "article_id": article_id,
+        "source_id": "test",
+        "source_name": "Test Source",
+        "url": f"https://example.org/{article_id}",
+        "published_at": published_at,
+        "title": "India and Japan signed a new trade agreement",
+        "summary": "Officials announced the agreement in New Delhi."
+    }
+
 
 def test_runner_is_incremental_and_builds_graph(tmp_path):
     quote = "India and Japan signed a new trade agreement"
-    article = {
-        "article_id": "article-0001", "source_id": "test", "source_name": "Test Source",
-        "url": "https://example.org/story", "published_at": "2026-12-08T10:00:00+00:00",
-        "title": quote, "summary": "Officials announced the agreement in New Delhi."
-    }
+    article = _article("article-0001", "2026-12-08T10:00:00+00:00")
     payload = {
         "entities": [
             {"name": "India", "type": "country", "aliases": [], "description": "Country", "evidence_quote": quote},
@@ -15,7 +25,7 @@ def test_runner_is_incremental_and_builds_graph(tmp_path):
         ],
         "events": [{
             "title": "India-Japan trade agreement", "event_type": "trade",
-            "event_date": "2026-12-08", "location": "New Delhi",
+            "event_date": None, "location": "New Delhi",
             "summary": "India and Japan signed a trade agreement.",
             "actors": ["India", "Japan"], "evidence_quote": quote
         }],
@@ -25,21 +35,67 @@ def test_runner_is_incremental_and_builds_graph(tmp_path):
         }],
         "uncertainties": []
     }
-    def fake_generate(_prompt):
-        return json.dumps(payload)
 
-    result = run_analysis([article], fake_generate, output_root=tmp_path, max_articles=1)
+    result = run_analysis(
+        [article], lambda _prompt: json.dumps(payload),
+        output_root=tmp_path, max_articles=1
+    )
     assert result["articles_processed_this_run"] == 1
+    assert result["articles_attempted_this_run"] == 1
+    assert result["run_status"] == "completed"
     assert result["graph_metrics"]["nodes"] == 3
     assert result["graph_metrics"]["edges"] == 3
 
     def should_not_run(_prompt):
         raise AssertionError("Previously processed articles should be skipped")
+
     repeated = run_analysis([article], should_not_run, output_root=tmp_path, max_articles=1)
     assert repeated["articles_processed_this_run"] == 0
     assert repeated["articles_analyzed_total"] == 1
+
 
 def test_empty_input_creates_empty_graph(tmp_path):
     result = run_analysis([], lambda _: "{}", output_root=tmp_path)
     assert result["graph_metrics"]["nodes"] == 0
     assert result["graph_metrics"]["edges"] == 0
+    assert result["run_status"] == "completed"
+
+
+def test_runner_prioritizes_newest_articles(tmp_path):
+    articles = [
+        _article("older", "2026-12-08T10:00:00+00:00"),
+        _article("newest", "2026-12-10T08:00:00+00:00"),
+    ]
+    prompts = []
+
+    def fake_generate(prompt):
+        prompts.append(prompt)
+        return "{}"
+
+    result = run_analysis(articles, fake_generate, output_root=tmp_path, max_articles=1)
+    assert len(prompts) == 1
+    assert '"published_at": "2026-12-10T08:00:00+00:00"' in prompts[0]
+    assert result["newest_selected_published_at"] == "2026-12-10T08:00:00+00:00"
+    assert result["pending_articles"] == 1
+
+
+def test_failure_report_includes_exception_type_and_traceback(tmp_path):
+    article = _article("failure", "2026-12-10T08:00:00+00:00")
+
+    def broken_generate(_prompt):
+        raise StopIteration()
+
+    result = run_analysis([article], broken_generate, output_root=tmp_path, max_articles=1)
+    failure = result["failures"][0]
+    assert result["run_status"] == "failed"
+    assert failure["error_type"] == "StopIteration"
+    assert "StopIteration" in failure["error"]
+    assert failure["traceback"]
+    assert result["articles_attempted_this_run"] == 1
+
+
+def test_empty_generation_response_is_reported_clearly(tmp_path):
+    article = _article("empty-response", "2026-12-10T08:00:00+00:00")
+    result = run_analysis([article], lambda _prompt: "  ", output_root=tmp_path, max_articles=1)
+    assert result["run_status"] == "failed"
+    assert "empty response" in result["failures"][0]["error"].lower()
