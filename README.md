@@ -110,3 +110,28 @@ For hosted Streamlit deployments, the dashboard can use published Parquet snapsh
 pytest -q
 python scripts/validate_analysis_artifacts.py
 ```
+
+## Source pool and coverage controls
+
+The RSS pool combines independent international newsrooms with primary institutional sources. Current groups include:
+
+- **International reporting:** BBC World, Al Jazeera English, Deutsche Welle, France 24 and The Guardian World.
+- **Primary institutions and research:** UN News, UN Geneva, IAEA, World Trade Organization, EU Council/Consilium, SIPRI and WHO Africa.
+- **Humanitarian reporting:** ReliefWeb.
+- **Discovery:** GDELT DOC API, subject to upstream rate limits.
+
+The source list is maintained in `config/sources.yaml`. Each RSS entry records its region and source class for coverage analysis. The collector deduplicates URLs across feeds and distributes the randomized daily article budget round-robin across available source IDs so that high-volume feeds do not consume the whole daily cap.
+
+No publisher is treated as universally neutral or authoritative. Institutional sources are primary for their own statements and actions, not independent arbiters of disputed facts. Reporting from different editorial perspectives should be triangulated before a claim is promoted into the knowledge graph.
+
+### Source health monitoring
+
+A weekly GitHub Actions workflow checks RSS HTTP status, parser status, item count and newest publication timestamp. Reports are written to `reports/source-health/`. A source outage is recorded but does not stop collection from the remaining feeds.
+
+Run locally:
+
+```bash
+python scripts/check_source_health.py
+```
+
+The health check reads URLs from `config/sources.yaml`; it does not download complete article bodies. Daily ingestion reports also include collected article counts by source, region and source class.
