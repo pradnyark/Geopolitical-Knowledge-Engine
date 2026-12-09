@@ -1,5 +1,5 @@
 gdelt:
-  enabled: true
+  enabled: false # Re-enable after the upstream DOC API stops returning repeated HTTP 429 responses.
   endpoint: "https://api.gdeltproject.org/api/v2/doc/doc"
 
 rss:

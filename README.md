@@ -130,7 +130,9 @@ No publisher is treated as universally neutral or authoritative. Institutional s
 
 ### Source health monitoring
 
-A weekly GitHub Actions workflow checks RSS HTTP status, parser status, item count and newest publication timestamp. Reports are written to `reports/source-health/`. A source outage is recorded but does not stop collection from the remaining feeds.
+A weekly GitHub Actions workflow checks RSS HTTP status, parser status, item count and newest publication timestamp. A feed whose newest item is older than 96 hours is marked degraded even when its URL is reachable; this distinguishes endpoint availability from timely publication. Reports are written to `reports/source-health/`. A source outage is recorded but does not stop collection from the remaining feeds.
+
+Daily archive totals are calculated from unique article IDs across the durable Parquet partitions under `data/processed/`. The DuckDB database is a per-workflow working copy and its row count is reported separately, rather than being presented as the cumulative archive size.
 
 Run locally:
 

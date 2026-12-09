@@ -1,38 +1,59 @@
 import hashlib
 import json
+import logging
 import re
+import traceback
 from collections import Counter, defaultdict, deque
 from datetime import datetime, timezone
 from pathlib import Path
 
+log = logging.getLogger(__name__)
+
+
 def _now():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
 
 def _slug(value):
     value = re.sub(r"[^a-z0-9]+", "-", str(value or "").casefold()).strip("-")
     return value[:80] or "unknown"
 
+
 def _stable_id(prefix, value):
     return prefix + "_" + hashlib.sha256(value.encode("utf-8")).hexdigest()[:20]
 
+
 def load_articles_from_parquet(parquet_dir="data/processed"):
-    """Load Phase 1 article metadata from daily Parquet partitions."""
+    """Load article metadata from all daily Parquet partitions, newest first."""
     import pandas as pd
+
     frames = [pd.read_parquet(path) for path in Path(parquet_dir).glob("**/*.parquet")]
     if not frames:
         return []
-    frame = pd.concat(frames, ignore_index=True).drop_duplicates("article_id")
-    frame = frame.sort_values(["published_at", "collected_at"], na_position="first")
+    frame = pd.concat(frames, ignore_index=True).drop_duplicates("article_id").copy()
+    published = pd.to_datetime(frame["published_at"], utc=True, errors="coerce")
+    collected = pd.to_datetime(frame["collected_at"], utc=True, errors="coerce")
+    frame["_effective_timestamp"] = published.fillna(collected)
+    frame = frame.sort_values(
+        ["_effective_timestamp", "article_id"],
+        ascending=[False, True],
+        na_position="last"
+    ).drop(columns=["_effective_timestamp"])
     rows = frame.to_dict(orient="records")
     cleaned = []
     for row in rows:
         for key, value in list(row.items()):
-            if hasattr(value, "isoformat"):
-                row[key] = value.isoformat()
-            elif value is None:
+            try:
+                missing = pd.isna(value)
+            except (TypeError, ValueError):
+                missing = False
+            if isinstance(missing, bool) and missing:
                 row[key] = None
+            elif hasattr(value, "isoformat"):
+                row[key] = value.isoformat()
         cleaned.append(row)
     return cleaned
+
 
 def _read_analysis_files(articles_dir):
     records = []
@@ -40,8 +61,9 @@ def _read_analysis_files(articles_dir):
         try:
             records.append(json.loads(path.read_text(encoding="utf-8")))
         except (OSError, json.JSONDecodeError):
-            continue
+            log.warning("Skipping unreadable analysis record: %s", path, exc_info=True)
     return records
+
 
 def _write_jsonl(path, records):
     path = Path(path)
@@ -50,8 +72,10 @@ def _write_jsonl(path, records):
         for record in records:
             stream.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
 
+
 def _name_key(value):
     return re.sub(r"\s+", " ", str(value or "")).strip().casefold()
+
 
 def _build_entity_registry(analyses):
     raw = {}
@@ -95,6 +119,7 @@ def _build_entity_registry(analyses):
     unique_name_to_id = {name: next(iter(ids)) for name, ids in name_to_ids.items() if len(ids) == 1}
     return records, unique_name_to_id
 
+
 def _build_events(analyses, name_to_id):
     grouped = {}
     for analysis in analyses:
@@ -121,6 +146,7 @@ def _build_events(analyses, name_to_id):
         "actor_ids": sorted(record["actor_ids"]),
         "evidence_count": len(record["evidence"])
     } for record in grouped.values()]
+
 
 def _build_relationships(analyses, name_to_id, events):
     grouped = {}
@@ -158,6 +184,7 @@ def _build_relationships(analyses, name_to_id, events):
         })
     return output
 
+
 def _graph_metrics(nodes, edges):
     node_ids = {n["id"] for n in nodes}
     adjacency = {node_id: set() for node_id in node_ids}
@@ -191,6 +218,7 @@ def _graph_metrics(nodes, edges):
         "edges_by_predicate": dict(Counter(edge["predicate"] for edge in edges)),
     }
 
+
 def rebuild_graph(analyses, output_root="."):
     root = Path(output_root)
     entities, name_to_id = _build_entity_registry(analyses)
@@ -216,30 +244,52 @@ def rebuild_graph(analyses, output_root="."):
     graph_path.write_text(json.dumps(graph, indent=2, ensure_ascii=False), encoding="utf-8")
     return graph
 
+
 def run_analysis(articles, generate, output_root=".", max_articles=25, model_id="Qwen/Qwen3-1.7B"):
-    """Analyze new articles with a caller-supplied generation function and rebuild graph artifacts."""
+    """Analyze newest unprocessed articles and retain actionable failure diagnostics."""
     root = Path(output_root)
     articles_dir = root / "data/intelligence/articles"
     articles_dir.mkdir(parents=True, exist_ok=True)
     already = {p.stem for p in articles_dir.glob("*.json")}
     pending = []
+    seen_ids = set()
     for article in articles:
         article_id = str(article.get("article_id") or "")
-        if not article_id or article_id in already:
+        if not article_id or article_id in already or article_id in seen_ids:
             continue
         if not str(article.get("title") or "").strip() and not str(article.get("summary") or "").strip():
             continue
+        seen_ids.add(article_id)
         pending.append(article)
-    pending.sort(key=lambda a: str(a.get("published_at") or a.get("collected_at") or ""))
+
+    # Compare timestamps as UTC instants, not strings: source timestamps may
+    # carry different UTC offsets. Missing publication times fall back to collection.
+    def _recency_key(article):
+        raw_timestamp = article.get("published_at") or article.get("collected_at")
+        try:
+            timestamp = datetime.fromisoformat(
+                str(raw_timestamp).replace("Z", "+00:00")
+            )
+            if timestamp.tzinfo is None:
+                timestamp = timestamp.replace(tzinfo=timezone.utc)
+            timestamp = timestamp.astimezone(timezone.utc)
+        except (TypeError, ValueError):
+            timestamp = datetime.min.replace(tzinfo=timezone.utc)
+        return timestamp, str(article.get("article_id") or "")
+
+    pending.sort(key=_recency_key, reverse=True)
 
     from .prompts import build_extraction_prompt
     from .validation import validate_extraction
 
+    selected = pending[:max(0, int(max_articles))]
     processed, failed = 0, []
-    for article in pending[:max(0, int(max_articles))]:
+    for article in selected:
         article_id = str(article["article_id"])
         try:
             raw = generate(build_extraction_prompt(article))
+            if raw is None or (isinstance(raw, str) and not raw.strip()):
+                raise ValueError("Model generation returned an empty response.")
             extraction = validate_extraction(raw, article)
             analysis = {
                 "article_id": article_id, "source_id": str(article.get("source_id") or ""),
@@ -253,32 +303,68 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
             )
             processed += 1
         except Exception as exc:
-            failed.append({"article_id": article_id, "error": str(exc)[:300]})
+            error_text = str(exc).strip() or repr(exc) or type(exc).__name__
+            failure = {
+                "article_id": article_id,
+                "error_type": type(exc).__name__,
+                "error": f"{type(exc).__name__}: {error_text}"[:500],
+                "traceback": traceback.format_exc(limit=8)[-1800:]
+            }
+            failed.append(failure)
+            log.exception("Analysis failed for article %s", article_id)
 
     analyses = _read_analysis_files(articles_dir)
     graph = rebuild_graph(analyses, root)
     report_dir = root / "reports/analysis"
     report_dir.mkdir(parents=True, exist_ok=True)
     today = datetime.now(timezone.utc).date().isoformat()
+    if selected and failed and processed == 0:
+        run_status = "failed"
+    elif failed:
+        run_status = "completed_with_errors"
+    else:
+        run_status = "completed"
     summary = {
-        "date_utc": today, "model_id": model_id,
-        "articles_processed_this_run": processed, "articles_failed_this_run": len(failed),
-        "articles_analyzed_total": len(analyses), "pending_articles": max(0, len(articles) - len(analyses)),
-        "graph_metrics": graph["metrics"], "failures": failed
+        "schema_version": 2,
+        "date_utc": today,
+        "run_status": run_status,
+        "model_id": model_id,
+        "articles_attempted_this_run": len(selected),
+        "articles_processed_this_run": processed,
+        "articles_failed_this_run": len(failed),
+        "articles_analyzed_total": len(analyses),
+        "pending_articles": max(0, len(pending) - processed),
+        "newest_selected_published_at": (
+            str(selected[0].get("published_at") or selected[0].get("collected_at") or "") if selected else None
+        ),
+        "oldest_selected_published_at": (
+            str(selected[-1].get("published_at") or selected[-1].get("collected_at") or "") if selected else None
+        ),
+        "graph_metrics": graph["metrics"],
+        "failures": failed
     }
     (report_dir / f"{today}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     md = [
         f"# Intelligence extraction report — {today}", "",
+        f"- Run status: **{run_status}**",
         f"- Model: {model_id}",
+        f"- Articles attempted: {len(selected)}",
         f"- Newly analyzed: {processed}",
         f"- Failed: {len(failed)}",
-        f"- Total analyzed articles: {len(analyses)}", "",
+        f"- Total analyzed articles: {len(analyses)}",
+        f"- Pending articles: {summary['pending_articles']}", "",
         "## Knowledge graph",
         f"- Nodes: {graph['metrics']['nodes']}",
         f"- Edges: {graph['metrics']['edges']}",
         f"- Connected components: {graph['metrics']['connected_components']}",
-        f"- Isolated nodes: {graph['metrics']['isolated_nodes']}", "",
-        "> All extracted records require verbatim source evidence. The model does not forecast future events in Phase 2."
+        f"- Isolated nodes: {graph['metrics']['isolated_nodes']}", ""
     ]
+    if failed:
+        md.extend(["## Failure diagnostics", ""])
+        md.extend(
+            f"- {item['article_id']}: {item['error']}" for item in failed
+        )
+        md.append("")
+    md.append("> All extracted records require verbatim source evidence. The model does not forecast future events in Phase 2.")
     (report_dir / f"{today}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     return summary

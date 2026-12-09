@@ -6,6 +6,7 @@ COLUMNS = [
     "collection_method", "content_fingerprint"
 ]
 
+
 def ensure_schema(con):
     con.execute("""
     CREATE TABLE IF NOT EXISTS articles (
@@ -17,9 +18,11 @@ def ensure_schema(con):
     )
     """)
 
+
 def save_articles(articles, database_path, parquet_dir):
     import duckdb
     import pandas as pd
+
     Path(database_path).parent.mkdir(parents=True, exist_ok=True)
     Path(parquet_dir).mkdir(parents=True, exist_ok=True)
     rows = [a.to_dict() if hasattr(a, "to_dict") else dict(a) for a in articles]
@@ -51,9 +54,28 @@ def save_articles(articles, database_path, parquet_dir):
     df.to_parquet(target, index=False)
     return int(inserted)
 
+
+def parquet_archive_stats(parquet_dir):
+    """Count unique articles across durable Parquet partitions, not the ephemeral DB."""
+    import pandas as pd
+
+    files = sorted(Path(parquet_dir).glob("**/*.parquet"))
+    if not files:
+        return {"articles": 0, "sources": 0, "partitions": 0}
+    frames = [pd.read_parquet(path, columns=["article_id", "source_id"]) for path in files]
+    frame = pd.concat(frames, ignore_index=True)
+    frame = frame.dropna(subset=["article_id"]).drop_duplicates("article_id")
+    return {
+        "articles": int(len(frame)),
+        "sources": int(frame["source_id"].nunique()),
+        "partitions": len(files)
+    }
+
+
 def query_articles(database_path, limit=500):
     import duckdb
     import pandas as pd
+
     if not Path(database_path).exists():
         return pd.DataFrame(columns=COLUMNS)
     con = duckdb.connect(database_path, read_only=True)
@@ -64,8 +86,10 @@ def query_articles(database_path, limit=500):
     finally:
         con.close()
 
+
 def database_stats(database_path):
     import duckdb
+
     if not Path(database_path).exists():
         return {"articles": 0, "sources": 0}
     con = duckdb.connect(database_path, read_only=True)
