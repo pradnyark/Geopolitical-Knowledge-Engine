@@ -79,5 +79,5 @@ def run_pipeline(config_dir="config", seed=None):
     lines += ["", "## Source errors", ""]
     lines += [f"- {e['source']}: {e['error']}" for e in errors] or ["- None reported."]
     lines += ["", "> Topic tags are keyword-based triage labels, not LLM analysis or verified event classifications."]
-    (report_dir / f"{now.date().isoformat()}.md").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    (report_dir / f"{now.date().isoformat()}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return report
