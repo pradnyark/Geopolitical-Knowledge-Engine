@@ -54,9 +54,9 @@ def test_health_checker_marks_http_failure_failed(monkeypatch):
 
 
 def test_latest_entry_time_uses_newest_entry_not_feed_order():
-    import feedparser
-    older = feedparser._parse_date("Wed, 09 Dec 2026 10:00:00 GMT")
-    newer = feedparser._parse_date("Wed, 09 Dec 2026 12:00:00 GMT")
+    from email.utils import parsedate
+    older = parsedate("Wed, 09 Dec 2026 10:00:00 GMT")
+    newer = parsedate("Wed, 09 Dec 2026 12:00:00 GMT")
     result = latest_entry_time([
         {"published_parsed": older},
         {"published_parsed": newer}
