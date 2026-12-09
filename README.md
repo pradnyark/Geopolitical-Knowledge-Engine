@@ -119,7 +119,7 @@ See [the step-by-step Colab/T4 setup guide](docs/colab-setup.md) for GPU selecti
 
 The RSS pool combines independent international newsrooms with primary institutional sources. Current groups include:
 
-- **International reporting:** BBC World, Al Jazeera English, Deutsche Welle, France 24 and The Guardian World.
+- **International reporting:** BBC World, Al Jazeera English, Deutsche Welle, The Guardian World and The Hindu International.
 - **Primary institutions and research:** UN News, UN Geneva, IAEA, World Trade Organization, EU Council/Consilium, SIPRI and WHO Africa.
 - **Humanitarian reporting:** ReliefWeb.
 - **Discovery:** GDELT DOC API, subject to upstream rate limits.
