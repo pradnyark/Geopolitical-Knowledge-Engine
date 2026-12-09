@@ -43,7 +43,7 @@ rss:
       source_class: "research_institute"
     - id: "who-africa"
       name: "WHO Africa — Press Releases"
-      url: "https://www.afro.who.int/rss/press-releases.xml"
+      url: "https://www.afro.who.int/rss/featured-news.xml"
       region: "africa"
       source_class: "intergovernmental"
 
