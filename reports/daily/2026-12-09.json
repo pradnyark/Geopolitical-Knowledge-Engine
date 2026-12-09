@@ -1,0 +1,104 @@
+{
+  "date_utc": "2026-12-09",
+  "budget": 41,
+  "collected": 41,
+  "inserted": 41,
+  "errors": [
+    {
+      "source": "gdelt",
+      "error": "429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28geopolitics+OR+diplomacy+OR+sanctions+OR+conflict+OR+trade+OR+energy%29&mode=ArtList&format=json&timespan=24h&maxrecords=41&sort=HybridRel"
+    }
+  ],
+  "database": {
+    "articles": 41,
+    "sources": 13
+  },
+  "topics": {
+    "humanitarian_health": 7,
+    "energy_resources": 5,
+    "trade_supply_chains": 6,
+    "economy_finance": 1,
+    "diplomacy": 6,
+    "conflict_security": 4
+  },
+  "source_coverage": {
+    "un-news": {
+      "name": "UN News",
+      "region": "global",
+      "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "un-geneva": {
+      "name": "UN Geneva Press Releases",
+      "region": "global",
+      "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "reliefweb": {
+      "name": "ReliefWeb",
+      "region": "global",
+      "source_class": "humanitarian_information_service",
+      "articles": 3
+    },
+    "iaea": {
+      "name": "IAEA News",
+      "region": "global",
+      "source_class": "intergovernmental",
+      "articles": 3
+    },
+    "wto": {
+      "name": "World Trade Organization",
+      "region": "global",
+      "source_class": "intergovernmental",
+      "articles": 3
+    },
+    "eu-consilium": {
+      "name": "Council of the European Union \u2014 Press Releases",
+      "region": "europe",
+      "source_class": "intergovernmental",
+      "articles": 3
+    },
+    "sipri": {
+      "name": "Stockholm International Peace Research Institute",
+      "region": "global",
+      "source_class": "research_institute",
+      "articles": 3
+    },
+    "who-africa": {
+      "name": "WHO Africa \u2014 Press Releases",
+      "region": "africa",
+      "source_class": "intergovernmental",
+      "articles": 3
+    },
+    "bbc-world": {
+      "name": "BBC World",
+      "region": "global",
+      "source_class": "public_broadcaster",
+      "articles": 3
+    },
+    "aljazeera-world": {
+      "name": "Al Jazeera English",
+      "region": "global",
+      "source_class": "international_broadcaster",
+      "articles": 3
+    },
+    "dw-world": {
+      "name": "Deutsche Welle \u2014 English",
+      "region": "global",
+      "source_class": "public_broadcaster",
+      "articles": 3
+    },
+    "the-hindu-world": {
+      "name": "The Hindu \u2014 International",
+      "region": "south_asia",
+      "source_class": "newspaper",
+      "articles": 3
+    },
+    "guardian-world": {
+      "name": "The Guardian \u2014 World",
+      "region": "global",
+      "source_class": "newspaper",
+      "articles": 3
+    }
+  }
+}
