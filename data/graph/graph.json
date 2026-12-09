@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-09T18:48:14+00:00",
+  "method": "evidence-grounded article extraction; no forecasting",
+  "nodes": [],
+  "edges": [],
+  "metrics": {
+    "nodes": 0,
+    "edges": 0,
+    "connected_components": 0,
+    "isolated_nodes": 0,
+    "average_degree": 0,
+    "maximum_degree": 0,
+    "density": 0,
+    "nodes_by_type": {},
+    "edges_by_predicate": {}
+  }
+}

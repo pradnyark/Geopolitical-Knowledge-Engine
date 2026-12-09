@@ -1,0 +1,121 @@
+{
+  "date_utc": "2026-12-09",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "articles_processed_this_run": 0,
+  "articles_failed_this_run": 25,
+  "articles_analyzed_total": 0,
+  "pending_articles": 71,
+  "graph_metrics": {
+    "nodes": 0,
+    "edges": 0,
+    "connected_components": 0,
+    "isolated_nodes": 0,
+    "average_degree": 0,
+    "maximum_degree": 0,
+    "density": 0,
+    "nodes_by_type": {},
+    "edges_by_predicate": {}
+  },
+  "failures": [
+    {
+      "article_id": "b4a78da77a7808c1dbfa7f8d",
+      "error": ""
+    },
+    {
+      "article_id": "475a6bd64cfdef589001f032",
+      "error": ""
+    },
+    {
+      "article_id": "f9eb3c3195dd2bd79ece0cbe",
+      "error": ""
+    },
+    {
+      "article_id": "deb13aa37643919a301ab1a5",
+      "error": ""
+    },
+    {
+      "article_id": "97c75a5f21ca896d32c853b0",
+      "error": ""
+    },
+    {
+      "article_id": "a8304acb6a0d8e170a61df2c",
+      "error": ""
+    },
+    {
+      "article_id": "819492174012756c7c44ca3f",
+      "error": ""
+    },
+    {
+      "article_id": "63f99150fdbf8a338af6e181",
+      "error": ""
+    },
+    {
+      "article_id": "ab5e39596f4fd7158b2583f1",
+      "error": ""
+    },
+    {
+      "article_id": "5e66f7d80c47fa6124b92b63",
+      "error": ""
+    },
+    {
+      "article_id": "46d6b983e6c78c895f066e13",
+      "error": ""
+    },
+    {
+      "article_id": "3a77ad7f9f12412c635f2093",
+      "error": ""
+    },
+    {
+      "article_id": "3103b851d2804fb61c4aff9b",
+      "error": ""
+    },
+    {
+      "article_id": "4d0dfd2edb09143015764edc",
+      "error": ""
+    },
+    {
+      "article_id": "9ae432771ad98c67a119ac7e",
+      "error": ""
+    },
+    {
+      "article_id": "a8b18c1ba55d218a3684d5e6",
+      "error": ""
+    },
+    {
+      "article_id": "e3931ee909f925e8b71623fe",
+      "error": ""
+    },
+    {
+      "article_id": "fa4ea4d0c0ab72be38f90cc0",
+      "error": ""
+    },
+    {
+      "article_id": "877ee7d22a69f0c4f0d83101",
+      "error": ""
+    },
+    {
+      "article_id": "7c47d11c1cfe1db38d268446",
+      "error": ""
+    },
+    {
+      "article_id": "5e25c2d7a8801607b09eae26",
+      "error": ""
+    },
+    {
+      "article_id": "5deaf9f4d439bd7f3d46c457",
+      "error": ""
+    },
+    {
+      "article_id": "58499ede7796d778854ad386",
+      "error": ""
+    },
+    {
+      "article_id": "33a919d30b112d7db6e43c30",
+      "error": ""
+    },
+    {
+      "article_id": "e5881961adc88fdae7b9a558",
+      "error": ""
+    }
+  ]
+}
