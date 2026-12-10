@@ -1,0 +1,104 @@
+{
+  "date_utc": "2026-12-10",
+  "budget": 52,
+  "collected": 52,
+  "inserted": 52,
+  "errors": [],
+  "database": {
+    "articles": 52,
+    "sources": 13
+  },
+  "archive": {
+    "articles": 108,
+    "sources": 13,
+    "partitions": 3
+  },
+  "topics": {
+    "humanitarian_health": 7,
+    "diplomacy": 7,
+    "trade_supply_chains": 16,
+    "energy_resources": 5,
+    "conflict_security": 6,
+    "economy_finance": 2
+  },
+  "source_coverage": {
+    "un-news": {
+      "name": "UN News",
+      "region": "global",
+      "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "un-geneva": {
+      "name": "UN Geneva Press Releases",
+      "region": "global",
+      "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "reliefweb": {
+      "name": "ReliefWeb",
+      "region": "global",
+      "source_class": "humanitarian_information_service",
+      "articles": 4
+    },
+    "iaea": {
+      "name": "IAEA News",
+      "region": "global",
+      "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "wto": {
+      "name": "World Trade Organization",
+      "region": "global",
+      "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "eu-consilium": {
+      "name": "Council of the European Union \u2014 Press Releases",
+      "region": "europe",
+      "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "sipri": {
+      "name": "Stockholm International Peace Research Institute",
+      "region": "global",
+      "source_class": "research_institute",
+      "articles": 4
+    },
+    "who-africa": {
+      "name": "WHO Africa \u2014 Press Releases",
+      "region": "africa",
+      "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "bbc-world": {
+      "name": "BBC World",
+      "region": "global",
+      "source_class": "public_broadcaster",
+      "articles": 4
+    },
+    "aljazeera-world": {
+      "name": "Al Jazeera English",
+      "region": "global",
+      "source_class": "international_broadcaster",
+      "articles": 4
+    },
+    "dw-world": {
+      "name": "Deutsche Welle \u2014 English",
+      "region": "global",
+      "source_class": "public_broadcaster",
+      "articles": 4
+    },
+    "the-hindu-world": {
+      "name": "The Hindu \u2014 International",
+      "region": "south_asia",
+      "source_class": "newspaper",
+      "articles": 4
+    },
+    "guardian-world": {
+      "name": "The Guardian \u2014 World",
+      "region": "global",
+      "source_class": "newspaper",
+      "articles": 4
+    }
+  }
+}
