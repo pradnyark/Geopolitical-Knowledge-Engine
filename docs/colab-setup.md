@@ -40,7 +40,19 @@ Do not put the token in a notebook code cell, README, issue, or commit.
 
 The notebook reads the secret through Colab's userdata interface. It does not save the token to the notebook or repository.
 
-## 5. Run the notebook
+## 5. Configure automatic GitHub commits under your profile
+
+Daily ingestion and weekly RSS health reports are committed by GitHub Actions. To have those commits pushed using your GitHub account rather than the default `github-actions[bot]` token:
+
+1. Open this repository on GitHub and go to **Settings → Secrets and variables → Actions**.
+2. Click **New repository secret**.
+3. Set the name to exactly `GKE_COMMIT_TOKEN`.
+4. Paste the same fine-grained token created above. It must be restricted to this repository and have **Contents: Read and write**.
+5. Save the secret. Do not paste the token into this chat, a workflow file, or a notebook code cell.
+
+The repository Actions secret and Colab's `GITHUB_TOKEN` secret are stored separately. You may use the same token value in both places, but you must add it independently to each service. New automatic ingestion and RSS-health commits will use the repository owner's verified GitHub profile identity. Existing commits authored by `github-actions[bot]` are not rewritten.
+
+## 6. Run the notebook
 
 Use **Runtime → Run all**.
 
@@ -57,7 +69,7 @@ The notebook will:
 
 The model processes articles sequentially, so it does not need 25 articles resident in GPU memory at once. The runner writes each completed article analysis separately. If a Colab runtime disconnects, rerun the notebook; previously completed article IDs are skipped.
 
-## 6. Check the published results
+## 7. Check the published results
 
 - [Analysis reports](https://github.com/pradnyark/Geopolitical-Knowledge-Engine/tree/main/reports/analysis)
 - [Graph snapshot](https://github.com/pradnyark/Geopolitical-Knowledge-Engine/blob/main/data/graph/graph.json)
@@ -65,7 +77,7 @@ The model processes articles sequentially, so it does not need 25 articles resid
 
 The first run uses the currently archived Phase 1 Parquet files. It does not recollect news. A later run analyzes newly collected article IDs.
 
-## 7. Common problems
+## 8. Common problems
 
 **No GPU detected:** confirm the runtime says T4 GPU, reconnect, then rerun the GPU diagnostic cell. Colab GPU availability is quota- and availability-dependent.
 
