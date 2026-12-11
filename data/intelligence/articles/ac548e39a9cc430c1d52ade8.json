@@ -1,0 +1,20 @@
+{
+  "article_id": "ac548e39a9cc430c1d52ade8",
+  "source_id": "bbc-world",
+  "source_name": "BBC World",
+  "url": "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss",
+  "published_at": "2026-12-11T14:01:33+00:00",
+  "title": "Car bomb kills three senior Ukrainian military figures in centre of Kyiv",
+  "summary": "Sources tell the BBC that Brig Gen Serhi Sirchenko was killed and the bombing is being classed as a \"terrorist act\".",
+  "analyzed_at": "2026-12-11T15:03:04+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The article does not provide details about the location of the bombing, the nature of the bomb, or any specific information about the military figures involved."
+    ],
+    "rejected_items": []
+  }
+}

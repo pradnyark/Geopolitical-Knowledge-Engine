@@ -1,0 +1,20 @@
+{
+  "article_id": "bf5076ccf66d5cedfd9f66c1",
+  "source_id": "dw-world",
+  "source_name": "Deutsche Welle — English",
+  "url": "https://www.dw.com/en/myanmar-genocide-ruling-exposes-limits-of-international-law/a-80200070?maca=en-rss-en-all-1573-rdf",
+  "published_at": "2026-12-11T13:37:00+00:00",
+  "title": "Myanmar genocide ruling exposes limits of international law",
+  "summary": "The UN's highest court has found Myanmar responsible for genocide against the Rohingya, but enforcing its landmark judgment will require a degree of international cooperation that remains elusive.",
+  "analyzed_at": "2026-12-11T15:03:22+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The text does not provide specific details about the genocide ruling, the international cooperation required, or the exact entities involved."
+    ],
+    "rejected_items": []
+  }
+}

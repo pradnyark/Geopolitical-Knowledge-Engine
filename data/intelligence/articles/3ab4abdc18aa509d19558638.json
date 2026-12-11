@@ -1,0 +1,20 @@
+{
+  "article_id": "3ab4abdc18aa509d19558638",
+  "source_id": "reliefweb",
+  "source_name": "ReliefWeb",
+  "url": "https://reliefweb.int/report/sao-tome-and-principe/wfp-sao-tome-and-principe-country-brief-november-2026",
+  "published_at": "2026-12-11T12:59:47+00:00",
+  "title": "WFP Sao Tome and Principe Country Brief, November 2026",
+  "summary": "<div class=\"tag country\">Country: Sao Tome and Principe</div> <div class=\"tag source\">Source: World Food Programme</div> <p><img alt=\"alt\" src=\"https://reliefweb.int/sites/default/files/styles/thumbnail/public/previews/ce/c8/cec8b180-3031-4633-8b77-56f345f379d2.png\" /></p> <p>Please refer to the attached files.</p>",
+  "analyzed_at": "2026-12-11T15:03:36+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "Important information not established by the supplied text"
+    ],
+    "rejected_items": []
+  }
+}

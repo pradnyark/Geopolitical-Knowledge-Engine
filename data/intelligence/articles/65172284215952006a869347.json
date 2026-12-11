@@ -1,0 +1,20 @@
+{
+  "article_id": "65172284215952006a869347",
+  "source_id": "iaea",
+  "source_name": "IAEA News",
+  "url": "http://www.iaea.org/newscenter/pressreleases/iaea-follow-up-mission-reviews-finlands-nuclear-and-radiation-safety-framework-and-radioactive-waste-management",
+  "published_at": "2030-11-26T17:05:00+00:00",
+  "title": "IAEA Follow-up Mission Reviews Finland’s Nuclear and Radiation Safety Framework and Radioactive Waste Management",
+  "summary": "",
+  "analyzed_at": "2026-12-11T15:02:47+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The article does not provide any specific details about events, actors, or locations."
+    ],
+    "rejected_items": []
+  }
+}

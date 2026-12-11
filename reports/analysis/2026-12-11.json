@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "date_utc": "2026-12-11",
+  "run_status": "completed",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "articles_attempted_this_run": 25,
+  "articles_processed_this_run": 25,
+  "articles_failed_this_run": 0,
+  "articles_analyzed_total": 25,
+  "pending_articles": 118,
+  "newest_selected_published_at": "2030-11-26T17:05:00+00:00",
+  "oldest_selected_published_at": "2026-12-11T11:48:18+00:00",
+  "graph_metrics": {
+    "nodes": 0,
+    "edges": 0,
+    "connected_components": 0,
+    "isolated_nodes": 0,
+    "average_degree": 0,
+    "maximum_degree": 0,
+    "density": 0,
+    "nodes_by_type": {},
+    "edges_by_predicate": {}
+  },
+  "failures": []
+}

@@ -1,0 +1,20 @@
+{
+  "article_id": "e272ad006543d3f221d49851",
+  "source_id": "eu-consilium",
+  "source_name": "Council of the European Union — Press Releases",
+  "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/stability-and-growth-pact-council-adopts-decisions-regarding-bulgaria-and-hungary-under-the-excessive-deficit-procedure/",
+  "published_at": "2026-12-11T12:35:00+00:00",
+  "title": "Stability and growth pact: Council adopts decisions regarding Bulgaria and Hungary under the excessive deficit procedure",
+  "summary": "The Council adopted decisions establishing that Bulgaria and Hungary have not taken effective action to address their excessive deficits.",
+  "analyzed_at": "2026-12-11T15:03:38+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The article does not provide details about specific actions taken by Bulgaria and Hungary under the excessive deficit procedure, nor does it specify the exact measures or outcomes."
+    ],
+    "rejected_items": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "article_id": "b0419a2ae5aa4b54a434ff3c",
+  "source_id": "guardian-world",
+  "source_name": "The Guardian — World",
+  "url": "https://www.theguardian.com/world/2026/dec/11/french-journalist-anne-isabelle-tollet-north-korea-book-pyongyang-marathon",
+  "published_at": "2026-12-11T13:29:19+00:00",
+  "title": "French journalist accused of making up visit to North Korea for new book",
+  "summary": "<p>Anne-Isabelle Tollet faces scrutiny over account of running in Pyongyang marathon after experts cast doubt on trip</p><p>A French journalist is facing scrutiny after claims that her new book about travelling to North Korea to participate in the <a href=\"https://www.theguardian.com/sport/gallery/2014/apr/16/pyongyang-marathon-in-pictures\">Pyongyang marathon</a> is a false account and that she did not actually go to the country.</p><p>Anne-Isabelle Tollet, who has worked for the TV news channel",
+  "analyzed_at": "2026-12-11T15:03:25+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The text does not provide any specific event details, and the information about the journalist and her book is not sufficient to form a specific event."
+    ],
+    "rejected_items": []
+  }
+}

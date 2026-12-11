@@ -1,0 +1,20 @@
+{
+  "article_id": "21090446dc0581ab3ec83b31",
+  "source_id": "aljazeera-world",
+  "source_name": "Al Jazeera English",
+  "url": "https://www.aljazeera.com/news/2026/12/11/drones-and-elephants-join-indias-chaotic-hunt-for-escaped-wild-tiger?traffic_source=rss",
+  "published_at": "2026-12-11T13:52:16+00:00",
+  "title": "Drones and elephants join India’s chaotic hunt for escaped wild tiger",
+  "summary": "The 12-year-old male tiger, known as T37, broke out of his enclosure at Arignar Anna Zoological Park in southern India.",
+  "analyzed_at": "2026-12-11T15:03:15+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The article does not provide any details about the tiger's escape, the zoo's response, or any related events."
+    ],
+    "rejected_items": []
+  }
+}

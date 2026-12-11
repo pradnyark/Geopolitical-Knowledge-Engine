@@ -1,0 +1,20 @@
+{
+  "article_id": "abf8f9a1df85c8f44c6d7fe9",
+  "source_id": "the-hindu-world",
+  "source_name": "The Hindu — International",
+  "url": "https://www.thehindu.com/news/international/gadi-eisenkotisraelprime-minister-whoare-ministers-in-new-government/article71803014.ece",
+  "published_at": "2026-12-11T13:20:24+00:00",
+  "title": "Who are the ministers in Gadi Eisenkot’s new Israel government?",
+  "summary": "Eisenkot, who ousted longest-serving PM Benjamin Netanyahu, leads the 38th Israeli government. Liran Avisar Ben Horin is slated to become Israel’s first female finance minister",
+  "analyzed_at": "2026-12-11T15:03:32+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The article does not provide any information about the government's policies, trade relations, or other details."
+    ],
+    "rejected_items": []
+  }
+}

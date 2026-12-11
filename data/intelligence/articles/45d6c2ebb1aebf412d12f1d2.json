@@ -1,0 +1,20 @@
+{
+  "article_id": "45d6c2ebb1aebf412d12f1d2",
+  "source_id": "aljazeera-world",
+  "source_name": "Al Jazeera English",
+  "url": "https://www.aljazeera.com/news/2026/12/11/israel-launches-deadly-attacks-in-gaza-west-bank-as-eisenkot-takes-power?traffic_source=rss",
+  "published_at": "2026-12-11T13:24:53+00:00",
+  "title": "Israel launches deadly attacks in Gaza, West Bank, as Eisenkot takes power",
+  "summary": "The continued violence increases concern that change of Israeli leadership unlikely to improve situation on the ground.",
+  "analyzed_at": "2026-12-11T15:03:30+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The article does not provide details about specific events, actors, or locations beyond the headline."
+    ],
+    "rejected_items": []
+  }
+}

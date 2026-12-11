@@ -1,0 +1,20 @@
+{
+  "article_id": "c8fee6296a3e0d72a46079f7",
+  "source_id": "the-hindu-world",
+  "source_name": "The Hindu — International",
+  "url": "https://www.thehindu.com/news/international/border-crossings-with-afghanistan-will-remain-closed-until-security-improves-pakistan/article71804299.ece",
+  "published_at": "2026-12-11T13:47:14+00:00",
+  "title": "Border crossings with Afghanistan will remain closed until security improves: Pakistan",
+  "summary": "Addressing the Senate, Parliamentary Affairs Minister Tariq Fazal Chaudhry also acknowledged that the closure of the border had badly affected bilateral trade, a media report said",
+  "analyzed_at": "2026-12-11T15:03:18+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The article does not provide specific details about the closure duration, the impact on trade, or any specific measures being taken to improve security."
+    ],
+    "rejected_items": []
+  }
+}

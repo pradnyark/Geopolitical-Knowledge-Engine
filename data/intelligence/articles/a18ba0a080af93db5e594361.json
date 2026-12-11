@@ -1,0 +1,20 @@
+{
+  "article_id": "a18ba0a080af93db5e594361",
+  "source_id": "bbc-world",
+  "source_name": "BBC World",
+  "url": "https://www.bbc.co.uk/news/videos/cqp86rd69d7ko?at_medium=RSS&at_campaign=rss",
+  "published_at": "2026-12-11T12:20:40+00:00",
+  "title": "'No siren, no warning': At scene of Kyiv car bomb attack",
+  "summary": "BBC correspondent Dan Johnson was reporting on a car explosion in Kyiv when Ukrainian officials ordered everyone to take shelter.",
+  "analyzed_at": "2026-12-11T15:03:50+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The article does not provide explicit details about the car bomb attack, such as the date, time, or specific location of the attack."
+    ],
+    "rejected_items": []
+  }
+}

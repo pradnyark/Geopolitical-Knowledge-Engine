@@ -1,0 +1,20 @@
+{
+  "article_id": "6b49cfa27ae9409d3c5eb4b4",
+  "source_id": "dw-world",
+  "source_name": "Deutsche Welle — English",
+  "url": "https://www.dw.com/en/how-strong-is-hamas-in-gaza-after-years-of-war/a-80191879?maca=en-rss-en-all-1573-rdf",
+  "published_at": "2026-12-11T13:57:00+00:00",
+  "title": "How strong is Hamas in Gaza after years of war?",
+  "summary": "More than three years after the October 7 attacks, Hamas has lost much of its military leadership and suffered heavy losses. Yet the group remains armed and controls parts of Gaza.",
+  "analyzed_at": "2026-12-11T15:03:09+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The text does not provide specific details about the strength of Hamas in Gaza, the extent of its military leadership losses, or the specific locations of its control."
+    ],
+    "rejected_items": []
+  }
+}

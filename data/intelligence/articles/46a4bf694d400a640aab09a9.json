@@ -1,0 +1,20 @@
+{
+  "article_id": "46a4bf694d400a640aab09a9",
+  "source_id": "bbc-world",
+  "source_name": "BBC World",
+  "url": "https://www.bbc.co.uk/news/articles/c3y0x4zqzrplo?at_medium=RSS&at_campaign=rss",
+  "published_at": "2026-12-11T12:32:25+00:00",
+  "title": "Punch, the internet-famous monkey, dies aged one at Japanese zoo",
+  "summary": "The macaque went viral online after being spotted hugging a stuffed toy given to him as a substitute for his mother.",
+  "analyzed_at": "2026-12-11T15:03:41+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "No events or entities are supported by the supplied text."
+    ],
+    "rejected_items": []
+  }
+}

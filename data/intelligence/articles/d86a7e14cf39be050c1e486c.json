@@ -1,0 +1,20 @@
+{
+  "article_id": "d86a7e14cf39be050c1e486c",
+  "source_id": "guardian-world",
+  "source_name": "The Guardian — World",
+  "url": "https://www.theguardian.com/uk-news/2026/dec/11/eritrea-condemns-uks-visa-ban-over-migrant-returns",
+  "published_at": "2026-12-11T11:48:18+00:00",
+  "title": "Eritrea condemns UK’s visa ban after clash over migrant returns",
+  "summary": "<p>Home Office has banned all visitors from Eritrea after it refused to take back rejected asylum seekers</p><p>Eritrea has condemned the UK’s move to suspend visas for all nationals of the east African country.</p><p>Yemane Meskel, Eritrea’s information minister, told Agence France-Presse on Friday that his country’s government did not accept forced repatriation of refugees.</p> <a href=\"https://www.theguardian.com/uk-news/2026/dec/11/eritrea-condemns-uks-visa-ban-over-migrant-returns\">Continue",
+  "analyzed_at": "2026-12-11T15:03:59+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The text does not provide details about the specific date of the visa ban, the exact nature of the migrant returns, or the specific individuals involved in the dispute."
+    ],
+    "rejected_items": []
+  }
+}

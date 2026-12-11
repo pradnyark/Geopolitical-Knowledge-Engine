@@ -1,0 +1,20 @@
+{
+  "article_id": "ef73287379731e66ee29d607",
+  "source_id": "reliefweb",
+  "source_name": "ReliefWeb",
+  "url": "https://reliefweb.int/report/ukraine/ukraine-cash-working-group-18-november-2026-meeting-minutes-enuk",
+  "published_at": "2026-12-11T12:14:00+00:00",
+  "title": "Ukraine Cash Working Group, 18 November 2026 [Meeting Minutes] [EN/UK]",
+  "summary": "<div class=\"tag country\">Country: Ukraine</div> <div class=\"tag source\">Source: Ukraine Cash Working Group</div> <p><img alt=\"alt\" src=\"https://reliefweb.int/sites/default/files/styles/thumbnail/public/previews/74/d3/74d31bf0-cf69-43b0-90b8-0e6af6f21f8b.png\" /></p> <p>Please refer to the attached file.</p>",
+  "analyzed_at": "2026-12-11T15:03:52+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The text does not provide any specific event details, and the evidence quote is missing."
+    ],
+    "rejected_items": []
+  }
+}

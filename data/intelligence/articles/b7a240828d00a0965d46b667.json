@@ -1,0 +1,20 @@
+{
+  "article_id": "b7a240828d00a0965d46b667",
+  "source_id": "aljazeera-world",
+  "source_name": "Al Jazeera English",
+  "url": "https://www.aljazeera.com/sports/liveblog/2026/12/11/live-fifa-womens-world-up-2027-draw?traffic_source=rss",
+  "published_at": "2026-12-11T13:57:45+00:00",
+  "title": "LIVE: FIFA Women’s World Cup 2027 draw",
+  "summary": "Follow updates and live build-up to the draw for the 2027 FIFA Women&#039;s World Cup in Brazil.",
+  "analyzed_at": "2026-12-11T15:03:07+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The text does not provide any specific claims or details about the FIFA Women’s World Cup 2027 draw."
+    ],
+    "rejected_items": []
+  }
+}

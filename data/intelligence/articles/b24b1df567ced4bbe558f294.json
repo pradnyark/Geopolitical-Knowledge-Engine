@@ -1,0 +1,20 @@
+{
+  "article_id": "b24b1df567ced4bbe558f294",
+  "source_id": "reliefweb",
+  "source_name": "ReliefWeb",
+  "url": "https://reliefweb.int/report/haiti/haiti-departement-de-lartibonite-apercu-de-la-situation-humanitaire",
+  "published_at": "2026-12-11T14:18:03+00:00",
+  "title": "Haiti: HAЇTI : Département de l’Artibonite Aperçu de la situation humanitaire",
+  "summary": "<div class=\"tag country\">Country: Haiti</div> <div class=\"tag source\">Source: UN Office for the Coordination of Humanitarian Affairs</div> <p><img alt=\"alt\" src=\"https://reliefweb.int/sites/default/files/styles/thumbnail/public/previews/1f/cc/1fcca8ee-0bf4-4163-b1af-93365c801889.png\" /></p> <p>Please refer to the attached Infographic.</p>",
+  "analyzed_at": "2026-12-11T15:02:56+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [
+      "The text does not provide specific details about events, actors, or relationships."
+    ],
+    "rejected_items": []
+  }
+}
