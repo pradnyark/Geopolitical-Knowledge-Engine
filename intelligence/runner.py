@@ -314,7 +314,19 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
             log.exception("Analysis failed for article %s", article_id)
 
     analyses = _read_analysis_files(articles_dir)
-    graph = rebuild_graph(analyses, root)
+    graph_path = root / "data/graph/graph.json"
+    if analyses:
+        graph = rebuild_graph(analyses, root)
+    elif graph_path.exists():
+        # A failed first inference run must not erase a previously published graph.
+        try:
+            graph = json.loads(graph_path.read_text(encoding="utf-8"))
+            if not isinstance(graph, dict) or not isinstance(graph.get("metrics"), dict):
+                raise ValueError("Existing graph snapshot is incomplete")
+        except (OSError, json.JSONDecodeError, ValueError):
+            graph = rebuild_graph([], root)
+    else:
+        graph = rebuild_graph([], root)
     report_dir = root / "reports/analysis"
     report_dir.mkdir(parents=True, exist_ok=True)
     today = datetime.now(timezone.utc).date().isoformat()
