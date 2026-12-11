@@ -1,32 +1,32 @@
 {
   "date_utc": "2026-12-11",
-  "budget": 53,
-  "collected": 53,
-  "inserted": 53,
+  "budget": 48,
+  "collected": 48,
+  "inserted": 48,
   "errors": [],
   "database": {
-    "articles": 53,
+    "articles": 48,
     "sources": 13
   },
   "archive": {
-    "articles": 143,
+    "articles": 166,
     "sources": 13,
     "partitions": 4
   },
   "topics": {
-    "economy_finance": 3,
-    "humanitarian_health": 9,
-    "energy_resources": 6,
-    "trade_supply_chains": 11,
     "conflict_security": 10,
-    "diplomacy": 8
+    "humanitarian_health": 9,
+    "trade_supply_chains": 13,
+    "economy_finance": 3,
+    "diplomacy": 3,
+    "energy_resources": 4
   },
   "source_coverage": {
     "un-news": {
       "name": "UN News",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
+      "articles": 4
     },
     "un-geneva": {
       "name": "UN Geneva Press Releases",
@@ -80,25 +80,25 @@
       "name": "Al Jazeera English",
       "region": "global",
       "source_class": "international_broadcaster",
-      "articles": 4
+      "articles": 3
     },
     "dw-world": {
       "name": "Deutsche Welle \u2014 English",
       "region": "global",
       "source_class": "public_broadcaster",
-      "articles": 4
+      "articles": 3
     },
     "the-hindu-world": {
       "name": "The Hindu \u2014 International",
       "region": "south_asia",
       "source_class": "newspaper",
-      "articles": 4
+      "articles": 3
     },
     "guardian-world": {
       "name": "The Guardian \u2014 World",
       "region": "global",
       "source_class": "newspaper",
-      "articles": 4
+      "articles": 3
     }
   }
 }
