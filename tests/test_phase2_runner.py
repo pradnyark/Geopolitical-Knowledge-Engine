@@ -272,3 +272,57 @@ def test_failed_reprocessing_does_not_rebuild_graph_from_stale_empty_records(tmp
     assert result["articles_processed_this_run"] == 0
     assert result["articles_failed_this_run"] == 1
     assert saved_graph["nodes"][0]["label"] == "Prior node"
+
+
+
+def test_targeted_retry_recovers_from_initial_empty_extraction(tmp_path):
+    article = _article("retry-success", "2026-12-10T08:00:00+00:00")
+    article["summary"] = "Officials announced the agreement in New Delhi and described arrangements for implementation across both countries."
+    calls = []
+    empty = json.dumps({
+        "entities": [], "events": [], "relationships": [],
+        "uncertainties": ["The first prompt was overly cautious."]
+    })
+    quote = "India and Japan signed a new trade agreement"
+    supported = json.dumps({
+        "entities": [
+            {"name": "India", "type": "country", "aliases": [], "description": "", "evidence_quote": quote},
+            {"name": "Japan", "type": "country", "aliases": [], "description": "", "evidence_quote": quote}
+        ],
+        "events": [{
+            "title": "India and Japan sign trade agreement", "event_type": "trade",
+            "event_date": None, "location": None,
+            "summary": "India and Japan signed a new trade agreement.",
+            "actors": ["India", "Japan"], "evidence_quote": quote
+        }],
+        "relationships": [], "uncertainties": []
+    })
+
+    def generate(prompt):
+        calls.append(prompt)
+        return empty if len(calls) == 1 else supported
+
+    result = run_analysis([article], generate, output_root=tmp_path, max_articles=1)
+    assert len(calls) == 2
+    assert "Return ONLY valid JSON" in calls[1]
+    assert result["articles_processed_this_run"] == 1
+    assert result["articles_failed_this_run"] == 0
+    assert result["graph_metrics"]["nodes"] == 3
+
+
+def test_empty_retry_failure_report_keeps_both_raw_previews(tmp_path):
+    article = _article("retry-fails", "2026-12-10T08:00:00+00:00")
+    article["summary"] = "The government of Japan announced a new policy after discussions with officials from India."
+    empty = json.dumps({
+        "entities": [], "events": [], "relationships": [],
+        "uncertainties": ["No facts."]
+    })
+    result = run_analysis(
+        [article], lambda _prompt: empty,
+        output_root=tmp_path, max_articles=1
+    )
+    failure = result["failures"][0]
+    assert result["run_status"] == "failed"
+    assert len(failure["raw_response_previews"]) == 2
+    assert "entities" in failure["raw_response_previews"][0]
+    assert "entities" in failure["raw_response_previews"][1]

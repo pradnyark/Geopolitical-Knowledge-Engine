@@ -290,15 +290,18 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
 
     pending.sort(key=_recency_key, reverse=True)
 
-    from .prompts import build_extraction_prompt
+    from .prompts import build_extraction_prompt, build_extraction_retry_prompt
     from .validation import validate_extraction
 
     selected = pending[:max(0, int(max_articles))]
     processed, failed = 0, []
     for article in selected:
         article_id = str(article["article_id"])
+        raw_attempts = []
+        extraction = None
         try:
             raw = generate(build_extraction_prompt(article))
+            raw_attempts.append(raw)
             if raw is None or (isinstance(raw, str) and not raw.strip()):
                 raise ValueError("Model generation returned an empty response.")
             extraction = validate_extraction(raw, article)
@@ -313,14 +316,31 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
                 clean_article_text(article.get("summary"))
             ) if part)
             if supported_count == 0 and len(source_text) >= 100:
-                uncertainty = "; ".join(extraction.get("uncertainties", [])[:2])
-                detail = f" Model uncertainty: {uncertainty}" if uncertainty else ""
-                raise ValueError(
-                    "The model returned zero supported entities, events and relationships "
-                    f"for an article with {len(source_text)} characters of source text. "
-                    "This is treated as an extraction failure, not a successful empty analysis."
-                    + detail
+                # The 1.7B model can return valid but empty arrays to the long prompt.
+                # Retry once with a shorter, task-focused extraction prompt.
+                retry_raw = generate(build_extraction_retry_prompt(article))
+                raw_attempts.append(retry_raw)
+                if retry_raw is None or (isinstance(retry_raw, str) and not retry_raw.strip()):
+                    raise ValueError("Targeted extraction retry returned an empty response.")
+                retry_extraction = validate_extraction(retry_raw, article)
+                retry_supported_count = (
+                    len(retry_extraction["entities"])
+                    + len(retry_extraction["events"])
+                    + len(retry_extraction["relationships"])
                 )
+                if retry_supported_count:
+                    raw = retry_raw
+                    extraction = retry_extraction
+                    supported_count = retry_supported_count
+                else:
+                    uncertainty = "; ".join(retry_extraction.get("uncertainties", [])[:2])
+                    detail = f" Model uncertainty: {uncertainty}" if uncertainty else ""
+                    raise ValueError(
+                        "The model returned zero supported entities, events and relationships "
+                        "after the initial prompt and targeted retry for an article with "
+                        f"{len(source_text)} characters of source text."
+                        + detail
+                    )
             analysis = {
                 "extractor_version": EXTRACTOR_VERSION,
                 "article_id": article_id, "source_id": str(article.get("source_id") or ""),
@@ -339,7 +359,8 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
                 "article_id": article_id,
                 "error_type": type(exc).__name__,
                 "error": f"{type(exc).__name__}: {error_text}"[:500],
-                "traceback": traceback.format_exc(limit=8)[-1800:]
+                "traceback": traceback.format_exc(limit=8)[-1800:],
+                "raw_response_previews": [str(item)[:700] for item in raw_attempts]
             }
             failed.append(failure)
             log.exception("Analysis failed for article %s", article_id)
