@@ -159,3 +159,116 @@ def test_all_failed_run_preserves_existing_nonempty_graph(tmp_path):
     assert result["run_status"] == "failed"
     assert saved_graph["nodes"][0]["label"] == "India"
     assert saved_graph["metrics"]["nodes"] == 1
+
+
+
+def test_empty_extraction_for_substantive_article_is_failure_and_is_retried(tmp_path):
+    article = _article("empty-substantive", "2026-12-10T08:00:00+00:00")
+    article["summary"] = (
+        "The government of Japan announced a new export restriction after talks "
+        "with officials from India. The policy will affect several sectors."
+    )
+    empty = json.dumps({
+        "entities": [], "events": [], "relationships": [],
+        "uncertainties": ["Not enough information."]
+    })
+
+    first = run_analysis([article], lambda _prompt: empty, output_root=tmp_path, max_articles=1)
+    assert first["run_status"] == "failed"
+    assert first["articles_processed_this_run"] == 0
+    assert "zero supported entities" in first["failures"][0]["error"].lower()
+
+    quote = "The government of Japan announced a new export restriction"
+    supported = {
+        "entities": [
+            {"name": "Japan", "type": "country", "aliases": [], "description": "", "evidence_quote": quote},
+            {"name": "India", "type": "country", "aliases": [], "description": "", "evidence_quote": "officials from India"}
+        ],
+        "events": [{
+            "title": "Japan announces an export restriction", "event_type": "trade",
+            "event_date": None, "location": None, "summary": "Japan announced a new export restriction.",
+            "actors": ["Japan"], "evidence_quote": quote
+        }],
+        "relationships": [],
+        "uncertainties": []
+    }
+    second = run_analysis(
+        [article], lambda _prompt: json.dumps(supported),
+        output_root=tmp_path, max_articles=1
+    )
+    assert second["articles_attempted_this_run"] == 1
+    assert second["articles_processed_this_run"] == 1
+    assert second["graph_metrics"]["nodes"] >= 2
+
+
+def test_stale_empty_analysis_record_is_reprocessed(tmp_path):
+    import json
+
+    article = _article("stale-empty", "2026-12-10T08:00:00+00:00")
+    article["summary"] = "Japan announced a new trade policy affecting India and regional suppliers."
+    articles_dir = tmp_path / "data/intelligence/articles"
+    articles_dir.mkdir(parents=True)
+    (articles_dir / "stale-empty.json").write_text(json.dumps({
+        "article_id": "stale-empty",
+        "extraction": {"entities": [], "events": [], "relationships": [], "uncertainties": ["No facts"]}
+    }), encoding="utf-8")
+    quote = "Japan announced a new trade policy affecting India"
+    payload = {
+        "entities": [
+            {"name": "Japan", "type": "country", "aliases": [], "description": "", "evidence_quote": quote},
+            {"name": "India", "type": "country", "aliases": [], "description": "", "evidence_quote": quote}
+        ],
+        "events": [{
+            "title": "Japan announces trade policy", "event_type": "trade", "event_date": None,
+            "location": None, "summary": "Japan announced a trade policy.", "actors": ["Japan", "India"],
+            "evidence_quote": quote
+        }],
+        "relationships": [], "uncertainties": []
+    }
+    result = run_analysis([article], lambda _prompt: json.dumps(payload), output_root=tmp_path, max_articles=1)
+    saved = json.loads((articles_dir / "stale-empty.json").read_text(encoding="utf-8"))
+    assert result["articles_attempted_this_run"] == 1
+    assert saved["extractor_version"] == "qwen3-high-recall-v2"
+
+
+
+def test_failed_reprocessing_does_not_rebuild_graph_from_stale_empty_records(tmp_path):
+    import json
+
+    articles_dir = tmp_path / "data/intelligence/articles"
+    articles_dir.mkdir(parents=True)
+    (articles_dir / "old-empty.json").write_text(json.dumps({
+        "article_id": "old-empty",
+        "extraction": {"entities": [], "events": [], "relationships": [], "uncertainties": []}
+    }), encoding="utf-8")
+
+    graph_dir = tmp_path / "data/graph"
+    graph_dir.mkdir(parents=True)
+    prior = {
+        "schema_version": "1.0",
+        "nodes": [{"id": "prior", "label": "Prior node", "type": "country"}],
+        "edges": [],
+        "metrics": {
+            "nodes": 1, "edges": 0, "connected_components": 1,
+            "isolated_nodes": 1, "average_degree": 0, "maximum_degree": 0,
+            "density": 0, "nodes_by_type": {"country": 1}, "edges_by_predicate": {}
+        }
+    }
+    graph_path = graph_dir / "graph.json"
+    graph_path.write_text(json.dumps(prior), encoding="utf-8")
+
+    article = _article("old-empty", "2026-12-10T08:00:00+00:00")
+    article["summary"] = "The government of Japan announced a new international trade policy affecting regional suppliers."
+    result = run_analysis(
+        [article],
+        lambda _prompt: json.dumps({
+            "entities": [], "events": [], "relationships": [],
+            "uncertainties": ["No information"]
+        }),
+        output_root=tmp_path,
+        max_articles=1
+    )
+    saved_graph = json.loads(graph_path.read_text(encoding="utf-8"))
+    assert result["articles_processed_this_run"] == 0
+    assert result["articles_failed_this_run"] == 1
+    assert saved_graph["nodes"][0]["label"] == "Prior node"

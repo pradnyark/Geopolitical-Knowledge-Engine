@@ -2,6 +2,8 @@ import json
 import re
 from datetime import date
 
+from .text import clean_article_text
+
 ENTITY_TYPES = {"country", "person", "organization", "location", "commodity", "policy", "infrastructure", "other"}
 EVENT_TYPES = {"diplomacy", "conflict", "election", "trade", "economic", "energy", "humanitarian", "legal", "other"}
 PREDICATES = {"TRADES_WITH", "ALLIED_WITH", "SANCTIONED", "NEGOTIATES_WITH", "DEPENDS_ON",
@@ -44,7 +46,7 @@ def validate_extraction(raw, article, minimum_quote_chars=8):
     invalid = [key for key in required_lists if not isinstance(obj[key], list)]
     if invalid:
         raise ValueError(f"Model JSON fields must be arrays: {invalid}")
-    source_text = " ".join([str(article.get("title") or ""), str(article.get("summary") or "")]).strip()
+    source_text = " ".join(part for part in (clean_article_text(article.get("title")), clean_article_text(article.get("summary"))) if part)
     entities, entity_names, rejected = [], set(), []
     entity_items = obj.get("entities", [])
     if not isinstance(entity_items, list):

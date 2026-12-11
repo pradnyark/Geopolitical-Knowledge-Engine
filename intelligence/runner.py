@@ -9,6 +9,8 @@ from pathlib import Path
 
 log = logging.getLogger(__name__)
 
+EXTRACTOR_VERSION = "qwen3-high-recall-v2"
+
 
 def _now():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
@@ -250,7 +252,16 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
     root = Path(output_root)
     articles_dir = root / "data/intelligence/articles"
     articles_dir.mkdir(parents=True, exist_ok=True)
-    already = {p.stem for p in articles_dir.glob("*.json")}
+    # Retry records written by the earlier low-recall extractor. Only records
+    # with the current extractor version are considered complete.
+    already = set()
+    for path in articles_dir.glob("*.json"):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if record.get("extractor_version") == EXTRACTOR_VERSION:
+            already.add(str(record.get("article_id") or path.stem))
     pending = []
     seen_ids = set()
     for article in articles:
@@ -291,7 +302,27 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
             if raw is None or (isinstance(raw, str) and not raw.strip()):
                 raise ValueError("Model generation returned an empty response.")
             extraction = validate_extraction(raw, article)
+            supported_count = (
+                len(extraction["entities"])
+                + len(extraction["events"])
+                + len(extraction["relationships"])
+            )
+            from .text import clean_article_text
+            source_text = " ".join(part for part in (
+                clean_article_text(article.get("title")),
+                clean_article_text(article.get("summary"))
+            ) if part)
+            if supported_count == 0 and len(source_text) >= 100:
+                uncertainty = "; ".join(extraction.get("uncertainties", [])[:2])
+                detail = f" Model uncertainty: {uncertainty}" if uncertainty else ""
+                raise ValueError(
+                    "The model returned zero supported entities, events and relationships "
+                    f"for an article with {len(source_text)} characters of source text. "
+                    "This is treated as an extraction failure, not a successful empty analysis."
+                    + detail
+                )
             analysis = {
+                "extractor_version": EXTRACTOR_VERSION,
                 "article_id": article_id, "source_id": str(article.get("source_id") or ""),
                 "source_name": str(article.get("source_name") or ""),
                 "url": str(article.get("url") or ""), "published_at": str(article.get("published_at") or ""),
@@ -314,9 +345,20 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
             log.exception("Analysis failed for article %s", article_id)
 
     analyses = _read_analysis_files(articles_dir)
+    current_analyses = [
+        item for item in analyses
+        if item.get("extractor_version") == EXTRACTOR_VERSION
+    ]
+    supported_analyses = [
+        item for item in current_analyses
+        if any(
+            item.get("extraction", {}).get(key)
+            for key in ("entities", "events", "relationships")
+        )
+    ]
     graph_path = root / "data/graph/graph.json"
-    if analyses:
-        graph = rebuild_graph(analyses, root)
+    if supported_analyses:
+        graph = rebuild_graph(supported_analyses, root)
     elif graph_path.exists():
         # A failed first inference run must not erase a previously published graph.
         try:
@@ -344,7 +386,9 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
         "articles_attempted_this_run": len(selected),
         "articles_processed_this_run": processed,
         "articles_failed_this_run": len(failed),
-        "articles_analyzed_total": len(analyses),
+        "articles_analyzed_total": len(current_analyses),
+        "articles_with_supported_extraction_total": len(supported_analyses),
+        "articles_with_no_supported_extraction_total": max(0, len(current_analyses) - len(supported_analyses)),
         "pending_articles": max(0, len(pending) - processed),
         "newest_selected_published_at": (
             str(selected[0].get("published_at") or selected[0].get("collected_at") or "") if selected else None
