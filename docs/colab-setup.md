@@ -54,7 +54,7 @@ The repository Actions secret and Colab's `GITHUB_TOKEN` secret are stored separ
 
 ## 6. Run the notebook
 
-Use **Runtime → Run all**.
+Use the notebook from the current `main` branch (do not keep running an older saved Drive copy after a notebook update). Select **Runtime → Disconnect and delete runtime**, reconnect to a T4 GPU, and then use **Runtime → Run all**. This ensures a clean Python/PyTorch process after the dependency cell changes.
 
 The notebook will:
 1. Clone/update the public repository's main branch.
