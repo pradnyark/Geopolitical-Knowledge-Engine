@@ -54,7 +54,9 @@ The repository Actions secret and Colab's `GITHUB_TOKEN` secret are stored separ
 
 ## 6. Run the notebook
 
-Use **Runtime → Run all**.
+Use the notebook from the current `main` branch (do not keep running an older saved Drive copy after a notebook update). Select **Runtime → Disconnect and delete runtime**, reconnect to a T4 GPU, and then use **Runtime → Run all**. This ensures a clean Python/PyTorch process after the dependency cell changes.
+
+Before the full batch, the notebook runs a canary against the newest article. It prints whether JSON parsing and evidence validation succeeded, plus accepted/rejected extraction counts. If the canary fails, the batch still runs so the report captures the detailed per-article exceptions.
 
 The notebook will:
 1. Clone/update the public repository's main branch.
@@ -83,7 +85,7 @@ The first run uses the currently archived Phase 1 Parquet files. It does not rec
 
 **Git push rejected:** check that the fine-grained token is not expired and is restricted to this repository with Contents read/write permission. Repository branch protection may also block direct pushes to main; if enabled, publish via a feature branch and pull request instead.
 
-**Model generation or validation errors:** inspect the `failures` array in `reports/analysis/YYYY-MM-DD.json`. Each failure includes an exception type and diagnostic traceback. The notebook must be rerun in Colab to retry failed article IDs; failed attempts are not marked as analyzed.
+**Model generation or validation errors:** inspect the canary output and the `failures` array in `reports/analysis/YYYY-MM-DD.json`. Each failure includes an exception type and diagnostic traceback. The previous 2026-12-09 report predates this diagnostic format and stored blank error messages, so it cannot identify its original exception. The notebook must be rerun in Colab to retry failed article IDs; failed attempts are not marked as analyzed.
 
 **Out of memory:** restart the runtime, confirm it is using a T4, and reduce batch_size in the analysis cell to 5–10. This notebook runs one article at a time; batch_size is a per-run article cap, not a model batch size.
 
