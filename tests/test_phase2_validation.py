@@ -63,3 +63,28 @@ def test_rejects_model_json_missing_required_arrays():
 
     with pytest.raises(ValueError, match="missing required top-level keys"):
         validate_extraction("{}", ARTICLE)
+
+
+
+def test_html_summary_is_cleaned_before_evidence_matching():
+    article = {
+        "title": "Eritrea condemns UK's visa ban",
+        "summary": "<p>Eritrea has condemned the UK's move to <b>suspend visas</b>.</p>"
+    }
+    quote = "Eritrea has condemned the UK's move to suspend visas"
+    payload = {
+        "entities": [{
+            "name": "Eritrea", "type": "country", "aliases": [],
+            "description": "", "evidence_quote": quote
+        }],
+        "events": [{
+            "title": "Eritrea condemns UK's visa ban", "event_type": "diplomacy",
+            "event_date": None, "location": None,
+            "summary": "Eritrea condemned the UK's visa decision.",
+            "actors": ["Eritrea"], "evidence_quote": quote
+        }],
+        "relationships": [], "uncertainties": []
+    }
+    result = validate_extraction(payload, article)
+    assert len(result["entities"]) == 1
+    assert len(result["events"]) == 1
