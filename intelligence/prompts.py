@@ -54,3 +54,30 @@ def build_extraction_prompt(article):
         + "\n\nExtract the explicit named actors and every clearly reported action in the article text. "
         + "Keep evidence_quote exact; do not paraphrase the quote. Return only the JSON object."
     )
+
+
+
+def build_extraction_retry_prompt(article):
+    """Use a shorter, direct retry prompt when the first model answer extracts nothing."""
+    title = clean_article_text(article.get("title"))
+    summary = clean_article_text(article.get("summary"))
+    article_text = " ".join(part for part in (title, summary) if part)[:5000]
+    payload = {"title": title[:1000], "article_text": article_text}
+    return (
+        "Extract explicit facts from this geopolitical news headline and snippet. "
+        "Do not write an uncertainty paragraph instead of extracting information. "
+        "If a country, government, person, organization, location or other named actor is stated, "
+        "include it as an entity with exact spelling and a verbatim evidence quote. "
+        "If an action or development is reported (such as a review, attack, appointment, ban, "
+        "meeting, announcement, humanitarian update or policy decision), include one event "
+        "with an exact supporting quote. Do not invent missing dates, actors, causes or motives. "
+        "Relationships are optional; include only explicitly stated relationships. "
+        "Every evidence_quote must be an exact contiguous substring of article_text. "
+        "Return ONLY valid JSON with exactly these top-level array keys: entities, events, "
+        "relationships, uncertainties. Use empty arrays only when the supplied text truly "
+        "contains no extractable named entity or reported development.\n"
+        'Entity format: {"name":"exact name","type":"country|person|organization|location|commodity|policy|infrastructure|other","aliases":[],"description":"grounded description","evidence_quote":"exact quote"}.\n'
+        'Event format: {"title":"short event title","event_type":"diplomacy|conflict|election|trade|economic|energy|humanitarian|legal|other","event_date":null,"location":null,"summary":"grounded summary","actors":[],"evidence_quote":"exact quote"}.\n'
+        'Relationship format: {"subject":"name","predicate":"ANNOUNCED|NEGOTIATES_WITH|SUPPORTS|OPPOSES|SANCTIONED|TRADES_WITH|MEMBER_OF|LOCATED_IN|PARTICIPATED_IN|VISITED|DEPENDS_ON|ALLIED_WITH","object":"name","confidence":0.8,"evidence_quote":"exact quote"}.\n'
+        "Article JSON: " + json.dumps(payload, ensure_ascii=False)
+    )
