@@ -386,7 +386,9 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
         "articles_attempted_this_run": len(selected),
         "articles_processed_this_run": processed,
         "articles_failed_this_run": len(failed),
-        "articles_analyzed_total": len(current_analyses),\n        "articles_with_supported_extraction_total": len(supported_analyses),\n        "articles_with_no_supported_extraction_total": max(0, len(current_analyses) - len(supported_analyses)),
+        "articles_analyzed_total": len(current_analyses),
+        "articles_with_supported_extraction_total": len(supported_analyses),
+        "articles_with_no_supported_extraction_total": max(0, len(current_analyses) - len(supported_analyses)),
         "pending_articles": max(0, len(pending) - processed),
         "newest_selected_published_at": (
             str(selected[0].get("published_at") or selected[0].get("collected_at") or "") if selected else None
