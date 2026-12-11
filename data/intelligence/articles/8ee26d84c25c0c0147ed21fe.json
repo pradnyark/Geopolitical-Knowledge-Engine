@@ -1,4 +1,5 @@
 {
+  "extractor_version": "qwen3-high-recall-v2",
   "article_id": "8ee26d84c25c0c0147ed21fe",
   "source_id": "the-hindu-world",
   "source_name": "The Hindu — International",
@@ -6,15 +7,23 @@
   "published_at": "2026-12-11T13:41:37+00:00",
   "title": "Iran announces second shutdown on December 12 to face gas shortages, flu spread",
   "summary": "Government spokesperson Fatemeh ⁠Mohajerani said a 20% cut in ​energy consumption ‌was needed to prevent supply disruptions, especially in northern Iran",
-  "analyzed_at": "2026-12-11T15:03:20+00:00",
+  "analyzed_at": "2026-12-11T17:16:49+00:00",
   "model_id": "Qwen/Qwen3-1.7B",
   "extraction": {
-    "entities": [],
+    "entities": [
+      {
+        "name": "Iran",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Iran announces second shutdown on December 12 to face gas shortages, flu spread"
+      }
+    ],
     "events": [],
     "relationships": [],
-    "uncertainties": [
-      "The article does not provide details about the impact of the gas shortages or flu spread on specific regions or populations."
-    ],
-    "rejected_items": []
+    "uncertainties": [],
+    "rejected_items": [
+      "event_without_verbatim_support"
+    ]
   }
 }

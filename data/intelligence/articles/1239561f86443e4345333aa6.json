@@ -1,4 +1,5 @@
 {
+  "extractor_version": "qwen3-high-recall-v2",
   "article_id": "1239561f86443e4345333aa6",
   "source_id": "guardian-world",
   "source_name": "The Guardian — World",
@@ -6,15 +7,25 @@
   "published_at": "2026-12-11T12:00:06+00:00",
   "title": "US shipped more than half a billion in cash to Venezuela after Maduro seizure",
   "summary": "<p>Money, reportedly shipped in airplanes, is from Venezuelan oil sales after US took over financial management</p><p>The US government shipped more than half a billion dollars in cash to Venezuela’s central bank from July to September 2026 after taking control of the country’s oil revenues following the capture of president Nicolás Maduro. A person familiar with the operation said the cash was shipped on pallets loaded in airplanes.</p><p>The Trump administration has taken over the financial ma",
-  "analyzed_at": "2026-12-11T15:03:56+00:00",
+  "analyzed_at": "2026-12-11T17:18:48+00:00",
   "model_id": "Qwen/Qwen3-1.7B",
   "extraction": {
-    "entities": [],
+    "entities": [
+      {
+        "name": "Venezuela",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Venezuela’s central bank"
+      }
+    ],
     "events": [],
     "relationships": [],
-    "uncertainties": [
-      "The article does not provide sufficient information to determine the exact date, amount, or details of the cash shipment, and it does not specify the exact entities involved in the transaction."
-    ],
-    "rejected_items": []
+    "uncertainties": [],
+    "rejected_items": [
+      "entity_without_verbatim_support",
+      "event_without_verbatim_support",
+      "relationship_without_verbatim_support"
+    ]
   }
 }

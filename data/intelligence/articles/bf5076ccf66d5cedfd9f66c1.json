@@ -1,4 +1,5 @@
 {
+  "extractor_version": "qwen3-high-recall-v2",
   "article_id": "bf5076ccf66d5cedfd9f66c1",
   "source_id": "dw-world",
   "source_name": "Deutsche Welle — English",
@@ -6,15 +7,37 @@
   "published_at": "2026-12-11T13:37:00+00:00",
   "title": "Myanmar genocide ruling exposes limits of international law",
   "summary": "The UN's highest court has found Myanmar responsible for genocide against the Rohingya, but enforcing its landmark judgment will require a degree of international cooperation that remains elusive.",
-  "analyzed_at": "2026-12-11T15:03:22+00:00",
+  "analyzed_at": "2026-12-11T17:17:04+00:00",
   "model_id": "Qwen/Qwen3-1.7B",
   "extraction": {
-    "entities": [],
-    "events": [],
-    "relationships": [],
-    "uncertainties": [
-      "The text does not provide specific details about the genocide ruling, the international cooperation required, or the exact entities involved."
+    "entities": [
+      {
+        "name": "Rohingya",
+        "type": "location",
+        "aliases": [],
+        "description": "Location explicitly named in the article",
+        "evidence_quote": "Rohingya"
+      }
     ],
-    "rejected_items": []
+    "events": [
+      {
+        "title": "UN's highest court finds Myanmar responsible for genocide against the Rohingya",
+        "event_type": "legal",
+        "event_date": null,
+        "location": null,
+        "summary": "The UN's highest court has found Myanmar responsible for genocide against the Rohingya, but enforcing its landmark judgment will require a degree of international cooperation that remains elusive.",
+        "actors": [
+          "Rohingya"
+        ],
+        "evidence_quote": "UN's highest court has found Myanmar responsible for genocide against the Rohingya"
+      }
+    ],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "entity_without_verbatim_support",
+      "entity_without_verbatim_support",
+      "relationship_without_verbatim_support"
+    ]
   }
 }

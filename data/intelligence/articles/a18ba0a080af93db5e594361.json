@@ -1,4 +1,5 @@
 {
+  "extractor_version": "qwen3-high-recall-v2",
   "article_id": "a18ba0a080af93db5e594361",
   "source_id": "bbc-world",
   "source_name": "BBC World",
@@ -6,15 +7,39 @@
   "published_at": "2026-12-11T12:20:40+00:00",
   "title": "'No siren, no warning': At scene of Kyiv car bomb attack",
   "summary": "BBC correspondent Dan Johnson was reporting on a car explosion in Kyiv when Ukrainian officials ordered everyone to take shelter.",
-  "analyzed_at": "2026-12-11T15:03:50+00:00",
+  "analyzed_at": "2026-12-11T17:18:32+00:00",
   "model_id": "Qwen/Qwen3-1.7B",
   "extraction": {
-    "entities": [],
+    "entities": [
+      {
+        "name": "Kyiv",
+        "type": "location",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "'No siren, no warning': At scene of Kyiv car bomb attack BBC correspondent Dan Johnson was reporting on a car explosion in Kyiv"
+      },
+      {
+        "name": "BBC",
+        "type": "organization",
+        "aliases": [],
+        "description": "Organization explicitly named in the article",
+        "evidence_quote": "BBC correspondent Dan Johnson was reporting on a car explosion in Kyiv"
+      },
+      {
+        "name": "Dan Johnson",
+        "type": "person",
+        "aliases": [],
+        "description": "Person explicitly named in the article",
+        "evidence_quote": "BBC correspondent Dan Johnson was reporting on a car explosion in Kyiv"
+      }
+    ],
     "events": [],
     "relationships": [],
-    "uncertainties": [
-      "The article does not provide explicit details about the car bomb attack, such as the date, time, or specific location of the attack."
-    ],
-    "rejected_items": []
+    "uncertainties": [],
+    "rejected_items": [
+      "entity_without_verbatim_support",
+      "event_without_verbatim_support",
+      "relationship_without_verbatim_support"
+    ]
   }
 }

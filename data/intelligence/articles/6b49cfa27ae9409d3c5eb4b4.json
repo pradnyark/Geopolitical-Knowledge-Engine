@@ -1,4 +1,5 @@
 {
+  "extractor_version": "qwen3-high-recall-v2",
   "article_id": "6b49cfa27ae9409d3c5eb4b4",
   "source_id": "dw-world",
   "source_name": "Deutsche Welle — English",
@@ -6,15 +7,24 @@
   "published_at": "2026-12-11T13:57:00+00:00",
   "title": "How strong is Hamas in Gaza after years of war?",
   "summary": "More than three years after the October 7 attacks, Hamas has lost much of its military leadership and suffered heavy losses. Yet the group remains armed and controls parts of Gaza.",
-  "analyzed_at": "2026-12-11T15:03:09+00:00",
+  "analyzed_at": "2026-12-11T17:16:08+00:00",
   "model_id": "Qwen/Qwen3-1.7B",
   "extraction": {
-    "entities": [],
+    "entities": [
+      {
+        "name": "Gaza",
+        "type": "location",
+        "aliases": [],
+        "description": "Location explicitly named in the article",
+        "evidence_quote": "controls parts of Gaza"
+      }
+    ],
     "events": [],
     "relationships": [],
-    "uncertainties": [
-      "The text does not provide specific details about the strength of Hamas in Gaza, the extent of its military leadership losses, or the specific locations of its control."
-    ],
-    "rejected_items": []
+    "uncertainties": [],
+    "rejected_items": [
+      "entity_without_verbatim_support",
+      "event_without_verbatim_support"
+    ]
   }
 }

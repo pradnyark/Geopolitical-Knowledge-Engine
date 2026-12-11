@@ -1,25 +1,108 @@
 {
   "schema_version": 2,
   "date_utc": "2026-12-11",
-  "run_status": "completed",
+  "run_status": "completed_with_errors",
   "model_id": "Qwen/Qwen3-1.7B",
   "articles_attempted_this_run": 25,
-  "articles_processed_this_run": 25,
-  "articles_failed_this_run": 0,
-  "articles_analyzed_total": 25,
-  "pending_articles": 118,
+  "articles_processed_this_run": 13,
+  "articles_failed_this_run": 12,
+  "articles_analyzed_total": 13,
+  "articles_with_supported_extraction_total": 13,
+  "articles_with_no_supported_extraction_total": 0,
+  "pending_articles": 130,
   "newest_selected_published_at": "2030-11-26T17:05:00+00:00",
   "oldest_selected_published_at": "2026-12-11T11:48:18+00:00",
   "graph_metrics": {
-    "nodes": 0,
-    "edges": 0,
-    "connected_components": 0,
-    "isolated_nodes": 0,
-    "average_degree": 0,
-    "maximum_degree": 0,
-    "density": 0,
-    "nodes_by_type": {},
-    "edges_by_predicate": {}
+    "nodes": 18,
+    "edges": 2,
+    "connected_components": 16,
+    "isolated_nodes": 14,
+    "average_degree": 0.2222222222222222,
+    "maximum_degree": 1,
+    "density": 0.013071895424836602,
+    "nodes_by_type": {
+      "location": 3,
+      "country": 10,
+      "organization": 1,
+      "person": 2,
+      "event": 2
+    },
+    "edges_by_predicate": {
+      "INVOLVES": 2
+    }
   },
-  "failures": []
+  "failures": [
+    {
+      "article_id": "65172284215952006a869347",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships for an article with 112 characters of source text. This is treated as an extraction failure, not a successful empty analysis.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 318, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships for an article with 112 characters of source text. This is treated as an extraction failure, not a successful empty analysis.\n"
+    },
+    {
+      "article_id": "4f473cb912d3e1f0af147bc7",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships for an article with 276 characters of source text. This is treated as an extraction failure, not a successful empty analysis.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 318, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships for an article with 276 characters of source text. This is treated as an extraction failure, not a successful empty analysis.\n"
+    },
+    {
+      "article_id": "b24b1df567ced4bbe558f294",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships for an article with 197 characters of source text. This is treated as an extraction failure, not a successful empty analysis.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 318, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships for an article with 197 characters of source text. This is treated as an extraction failure, not a successful empty analysis.\n"
+    },
+    {
+      "article_id": "c640c51a12f30b295ae5c42c",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships for an article with 235 characters of source text. This is treated as an extraction failure, not a successful empty analysis.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 318, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships for an article with 235 characters of source text. This is treated as an extraction failure, not a successful empty analysis.\n"
+    },
+    {
+      "article_id": "b7a240828d00a0965d46b667",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships for an article with 130 characters of source text. This is treated as an extraction failure, not a successful empty analysis.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 318, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships for an article with 130 characters of source text. This is treated as an extraction failure, not a successful empty analysis.\n"
+    },
+    {
+      "article_id": "21090446dc0581ab3ec83b31",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships for an article with 189 characters of source text. This is treated as an extraction failure, not a successful empty analysis.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 318, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships for an article with 189 characters of source text. This is treated as an extraction failure, not a successful empty analysis.\n"
+    },
+    {
+      "article_id": "45d6c2ebb1aebf412d12f1d2",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships for an article with 194 characters of source text. This is treated as an extraction failure, not a successful empty analysis.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 318, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships for an article with 194 characters of source text. This is treated as an extraction failure, not a successful empty analysis.\n"
+    },
+    {
+      "article_id": "abf8f9a1df85c8f44c6d7fe9",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships for an article with 240 characters of source text. This is treated as an extraction failure, not a successful empty analysis.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 318, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships for an article with 240 characters of source text. This is treated as an extraction failure, not a successful empty analysis.\n"
+    },
+    {
+      "article_id": "da4b231633aabd4ecdcb2a62",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships for an article with 306 characters of source text. This is treated as an extraction failure, not a successful empty analysis.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 318, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships for an article with 306 characters of source text. This is treated as an extraction failure, not a successful empty analysis.\n"
+    },
+    {
+      "article_id": "3ab4abdc18aa509d19558638",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships for an article with 150 characters of source text. This is treated as an extraction failure, not a successful empty analysis.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 318, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships for an article with 150 characters of source text. This is treated as an extraction failure, not a successful empty analysis.\n"
+    },
+    {
+      "article_id": "46a4bf694d400a640aab09a9",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships for an article with 181 characters of source text. This is treated as an extraction failure, not a successful empty analysis.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 318, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships for an article with 181 characters of source text. This is treated as an extraction failure, not a successful empty analysis.\n"
+    },
+    {
+      "article_id": "ef73287379731e66ee29d607",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships for an article with 157 characters of source text. This is treated as an extraction failure, not a successful empty analysis.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 318, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships for an article with 157 characters of source text. This is treated as an extraction failure, not a successful empty analysis.\n"
+    }
+  ]
 }

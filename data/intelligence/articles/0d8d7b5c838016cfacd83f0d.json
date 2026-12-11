@@ -1,4 +1,5 @@
 {
+  "extractor_version": "qwen3-high-recall-v2",
   "article_id": "0d8d7b5c838016cfacd83f0d",
   "source_id": "aljazeera-world",
   "source_name": "Al Jazeera English",
@@ -6,15 +7,23 @@
   "published_at": "2026-12-11T13:55:20+00:00",
   "title": "Four killed in suspected car bombing in central Kyiv",
   "summary": "A car blast in central Kyiv has killed four people and left another injured, prompting a major police investigation",
-  "analyzed_at": "2026-12-11T15:03:12+00:00",
+  "analyzed_at": "2026-12-11T17:16:20+00:00",
   "model_id": "Qwen/Qwen3-1.7B",
   "extraction": {
-    "entities": [],
+    "entities": [
+      {
+        "name": "Kyiv",
+        "type": "location",
+        "aliases": [],
+        "description": "City explicitly named in the article",
+        "evidence_quote": "A car blast in central Kyiv"
+      }
+    ],
     "events": [],
     "relationships": [],
-    "uncertainties": [
-      "The article does not provide details about the perpetrators or the exact cause of the bombing."
-    ],
-    "rejected_items": []
+    "uncertainties": [],
+    "rejected_items": [
+      "event_without_verbatim_support"
+    ]
   }
 }

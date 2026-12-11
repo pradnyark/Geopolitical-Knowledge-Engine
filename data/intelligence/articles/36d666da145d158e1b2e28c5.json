@@ -1,4 +1,5 @@
 {
+  "extractor_version": "qwen3-high-recall-v2",
   "article_id": "36d666da145d158e1b2e28c5",
   "source_id": "the-hindu-world",
   "source_name": "The Hindu — International",
@@ -6,15 +7,33 @@
   "published_at": "2026-12-11T12:25:58+00:00",
   "title": "Did a faulty fire switch trigger an Airbus engine shutdown | Explained",
   "summary": "India is one of the largest operators of the Airbus A320 with close to 500 jets",
-  "analyzed_at": "2026-12-11T15:03:43+00:00",
+  "analyzed_at": "2026-12-11T17:18:15+00:00",
   "model_id": "Qwen/Qwen3-1.7B",
   "extraction": {
-    "entities": [],
-    "events": [],
-    "relationships": [],
-    "uncertainties": [
-      "The article does not provide any evidence of a faulty fire switch triggering an Airbus engine shutdown or any details about the incident."
+    "entities": [
+      {
+        "name": "India",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "India is one of the largest operators of the Airbus A320 with close to 500 jets"
+      }
     ],
+    "events": [
+      {
+        "title": "India is one of the largest operators of the Airbus A320 with close to 500 jets",
+        "event_type": "trade",
+        "event_date": null,
+        "location": null,
+        "summary": "The reported action, limited to what the text states.",
+        "actors": [
+          "India"
+        ],
+        "evidence_quote": "India is one of the largest operators of the Airbus A320 with close to 500 jets"
+      }
+    ],
+    "relationships": [],
+    "uncertainties": [],
     "rejected_items": []
   }
 }

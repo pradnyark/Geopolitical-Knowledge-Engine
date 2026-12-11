@@ -1,4 +1,5 @@
 {
+  "extractor_version": "qwen3-high-recall-v2",
   "article_id": "ac548e39a9cc430c1d52ade8",
   "source_id": "bbc-world",
   "source_name": "BBC World",
@@ -6,15 +7,31 @@
   "published_at": "2026-12-11T14:01:33+00:00",
   "title": "Car bomb kills three senior Ukrainian military figures in centre of Kyiv",
   "summary": "Sources tell the BBC that Brig Gen Serhi Sirchenko was killed and the bombing is being classed as a \"terrorist act\".",
-  "analyzed_at": "2026-12-11T15:03:04+00:00",
+  "analyzed_at": "2026-12-11T17:15:57+00:00",
   "model_id": "Qwen/Qwen3-1.7B",
   "extraction": {
-    "entities": [],
+    "entities": [
+      {
+        "name": "Kyiv",
+        "type": "location",
+        "aliases": [],
+        "description": "Location explicitly named in the article",
+        "evidence_quote": "Car bomb kills three senior Ukrainian military figures in centre of Kyiv"
+      },
+      {
+        "name": "Brig Gen Serhi Sirchenko",
+        "type": "person",
+        "aliases": [],
+        "description": "Person explicitly named in the article",
+        "evidence_quote": "Sources tell the BBC that Brig Gen Serhi Sirchenko was killed and the bombing is being classed as a \"terrorist act\"."
+      }
+    ],
     "events": [],
     "relationships": [],
-    "uncertainties": [
-      "The article does not provide details about the location of the bombing, the nature of the bomb, or any specific information about the military figures involved."
-    ],
-    "rejected_items": []
+    "uncertainties": [],
+    "rejected_items": [
+      "entity_without_verbatim_support",
+      "event_without_verbatim_support"
+    ]
   }
 }

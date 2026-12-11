@@ -1,18 +1,382 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-11T15:03:59+00:00",
+  "generated_at": "2026-12-11T17:19:01+00:00",
   "method": "evidence-grounded article extraction; no forecasting",
-  "nodes": [],
-  "edges": [],
+  "nodes": [
+    {
+      "id": "ent_a4bf142e76f39e983704",
+      "label": "Kyiv",
+      "type": "location",
+      "aliases": [],
+      "descriptions": [
+        "City explicitly named in the article",
+        "Country explicitly named in the article",
+        "Location explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "0d8d7b5c838016cfacd83f0d",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/11/four-killed-in-suspected-car-bombing-in-central-kyiv?traffic_source=rss",
+          "quote": "A car blast in central Kyiv",
+          "source_name": "Al Jazeera English"
+        },
+        {
+          "article_id": "a18ba0a080af93db5e594361",
+          "url": "https://www.bbc.co.uk/news/videos/cqp86rd69d7ko?at_medium=RSS&at_campaign=rss",
+          "quote": "'No siren, no warning': At scene of Kyiv car bomb attack BBC correspondent Dan Johnson was reporting on a car explosion in Kyiv",
+          "source_name": "BBC World"
+        },
+        {
+          "article_id": "ac548e39a9cc430c1d52ade8",
+          "url": "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss",
+          "quote": "Car bomb kills three senior Ukrainian military figures in centre of Kyiv",
+          "source_name": "BBC World"
+        }
+      ],
+      "evidence_count": 3
+    },
+    {
+      "id": "ent_5bcfd7b47342d56df025",
+      "label": "Venezuela",
+      "type": "country",
+      "aliases": [],
+      "descriptions": [
+        "Country explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "1239561f86443e4345333aa6",
+          "url": "https://www.theguardian.com/us-news/2026/dec/11/venezuela-maduro-oil-cash-shipment-billions",
+          "quote": "Venezuela’s central bank",
+          "source_name": "The Guardian — World"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_526fea6265a463ef8691",
+      "label": "India",
+      "type": "country",
+      "aliases": [],
+      "descriptions": [
+        "Country explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "36d666da145d158e1b2e28c5",
+          "url": "https://www.thehindu.com/opinion/op-ed/did-a-faulty-fire-switch-trigger-an-airbus-engine-shutdown-explained/article71803771.ece",
+          "quote": "India is one of the largest operators of the Airbus A320 with close to 500 jets",
+          "source_name": "The Hindu — International"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_92dc2a161fc7a8554a83",
+      "label": "Gaza",
+      "type": "location",
+      "aliases": [],
+      "descriptions": [
+        "Location explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "6b49cfa27ae9409d3c5eb4b4",
+          "url": "https://www.dw.com/en/how-strong-is-hamas-in-gaza-after-years-of-war/a-80191879?maca=en-rss-en-all-1573-rdf",
+          "quote": "controls parts of Gaza",
+          "source_name": "Deutsche Welle — English"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_0f005c7ca9aa1003f61b",
+      "label": "Iran",
+      "type": "country",
+      "aliases": [],
+      "descriptions": [
+        "Country explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "8ee26d84c25c0c0147ed21fe",
+          "url": "https://www.thehindu.com/news/international/iran-announces-second-shutdown-on-december-12-to-face-gas-shortages-flu-spread/article71804365.ece",
+          "quote": "Iran announces second shutdown on December 12 to face gas shortages, flu spread",
+          "source_name": "The Hindu — International"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_a712896bf30165d4be66",
+      "label": "China",
+      "type": "country",
+      "aliases": [],
+      "descriptions": [
+        "Country explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "93ea09f0203759a6c4b6ad57",
+          "url": "https://www.dw.com/en/what-does-china-want-to-achieve-at-trump-s-g20-summit/a-80200191?maca=en-rss-en-all-1573-rdf",
+          "quote": "China will have a prominent stage to highlight its vision of the future of the global economic order.",
+          "source_name": "Deutsche Welle — English"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_4165f8be75393db36bbe",
+      "label": "BBC",
+      "type": "organization",
+      "aliases": [],
+      "descriptions": [
+        "Organization explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "a18ba0a080af93db5e594361",
+          "url": "https://www.bbc.co.uk/news/videos/cqp86rd69d7ko?at_medium=RSS&at_campaign=rss",
+          "quote": "BBC correspondent Dan Johnson was reporting on a car explosion in Kyiv",
+          "source_name": "BBC World"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_f77d979e7c8ecf202540",
+      "label": "Dan Johnson",
+      "type": "person",
+      "aliases": [],
+      "descriptions": [
+        "Person explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "a18ba0a080af93db5e594361",
+          "url": "https://www.bbc.co.uk/news/videos/cqp86rd69d7ko?at_medium=RSS&at_campaign=rss",
+          "quote": "BBC correspondent Dan Johnson was reporting on a car explosion in Kyiv",
+          "source_name": "BBC World"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_4b488bc49e3acc550035",
+      "label": "Brig Gen Serhi Sirchenko",
+      "type": "person",
+      "aliases": [],
+      "descriptions": [
+        "Person explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "ac548e39a9cc430c1d52ade8",
+          "url": "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss",
+          "quote": "Sources tell the BBC that Brig Gen Serhi Sirchenko was killed and the bombing is being classed as a \"terrorist act\".",
+          "source_name": "BBC World"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_4055827d39b60b0caea6",
+      "label": "North Korea",
+      "type": "country",
+      "aliases": [],
+      "descriptions": [
+        "Country explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "b0419a2ae5aa4b54a434ff3c",
+          "url": "https://www.theguardian.com/world/2026/dec/11/french-journalist-anne-isabelle-tollet-north-korea-book-pyongyang-marathon",
+          "quote": "French journalist accused of making up visit to North Korea for new book",
+          "source_name": "The Guardian — World"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_5e332851c0e3b2c1ca78",
+      "label": "Rohingya",
+      "type": "location",
+      "aliases": [],
+      "descriptions": [
+        "Location explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "bf5076ccf66d5cedfd9f66c1",
+          "url": "https://www.dw.com/en/myanmar-genocide-ruling-exposes-limits-of-international-law/a-80200070?maca=en-rss-en-all-1573-rdf",
+          "quote": "Rohingya",
+          "source_name": "Deutsche Welle — English"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_e08384cacd5552d27b2d",
+      "label": "Afghanistan",
+      "type": "country",
+      "aliases": [],
+      "descriptions": [
+        "Country explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "c8fee6296a3e0d72a46079f7",
+          "url": "https://www.thehindu.com/news/international/border-crossings-with-afghanistan-will-remain-closed-until-security-improves-pakistan/article71804299.ece",
+          "quote": "Border crossings with Afghanistan will remain closed until security improves: Pakistan",
+          "source_name": "The Hindu — International"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_0a301ac2571268a0317a",
+      "label": "Eritrea",
+      "type": "country",
+      "aliases": [],
+      "descriptions": [
+        "Country explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "d86a7e14cf39be050c1e486c",
+          "url": "https://www.theguardian.com/uk-news/2026/dec/11/eritrea-condemns-uks-visa-ban-over-migrant-returns",
+          "quote": "Eritrea condemns UK’s visa ban after clash over migrant returns",
+          "source_name": "The Guardian — World"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_dfc4351057945a416d89",
+      "label": "UK",
+      "type": "country",
+      "aliases": [],
+      "descriptions": [
+        "Country explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "d86a7e14cf39be050c1e486c",
+          "url": "https://www.theguardian.com/uk-news/2026/dec/11/eritrea-condemns-uks-visa-ban-over-migrant-returns",
+          "quote": "UK’s move to suspend visas for all nationals of the east African country",
+          "source_name": "The Guardian — World"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_b40ca4ee92afc4174d04",
+      "label": "Bulgaria",
+      "type": "country",
+      "aliases": [],
+      "descriptions": [
+        "Country explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "e272ad006543d3f221d49851",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/stability-and-growth-pact-council-adopts-decisions-regarding-bulgaria-and-hungary-under-the-excessive-deficit-procedure/",
+          "quote": "Bulgaria and Hungary",
+          "source_name": "Council of the European Union — Press Releases"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "ent_836babd941d7e6ef8244",
+      "label": "Hungary",
+      "type": "country",
+      "aliases": [],
+      "descriptions": [
+        "Country explicitly named in the article"
+      ],
+      "evidence": [
+        {
+          "article_id": "e272ad006543d3f221d49851",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/stability-and-growth-pact-council-adopts-decisions-regarding-bulgaria-and-hungary-under-the-excessive-deficit-procedure/",
+          "quote": "Bulgaria and Hungary",
+          "source_name": "Council of the European Union — Press Releases"
+        }
+      ],
+      "evidence_count": 1
+    },
+    {
+      "id": "evt_43c980ad67fe49ab3a94",
+      "label": "India is one of the largest operators of the Airbus A320 with close to 500 jets",
+      "type": "event",
+      "event_type": "trade",
+      "event_date": null,
+      "location": null,
+      "summary": "The reported action, limited to what the text states.",
+      "evidence_count": 1
+    },
+    {
+      "id": "evt_a74c6f806b5879d4592f",
+      "label": "UN's highest court finds Myanmar responsible for genocide against the Rohingya",
+      "type": "event",
+      "event_type": "legal",
+      "event_date": null,
+      "location": null,
+      "summary": "The UN's highest court has found Myanmar responsible for genocide against the Rohingya, but enforcing its landmark judgment will require a degree of international cooperation that remains elusive.",
+      "evidence_count": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "rel_1f2b8e325758439d3620",
+      "source": "evt_43c980ad67fe49ab3a94",
+      "predicate": "INVOLVES",
+      "target": "ent_526fea6265a463ef8691",
+      "evidence": [
+        {
+          "article_id": "36d666da145d158e1b2e28c5",
+          "url": "https://www.thehindu.com/opinion/op-ed/did-a-faulty-fire-switch-trigger-an-airbus-engine-shutdown-explained/article71803771.ece",
+          "source_name": "The Hindu — International",
+          "quote": "India is one of the largest operators of the Airbus A320 with close to 500 jets"
+        }
+      ],
+      "evidence_count": 1,
+      "mean_model_confidence": null
+    },
+    {
+      "id": "rel_8cfe897dba9923df1c1b",
+      "source": "evt_a74c6f806b5879d4592f",
+      "predicate": "INVOLVES",
+      "target": "ent_5e332851c0e3b2c1ca78",
+      "evidence": [
+        {
+          "article_id": "bf5076ccf66d5cedfd9f66c1",
+          "url": "https://www.dw.com/en/myanmar-genocide-ruling-exposes-limits-of-international-law/a-80200070?maca=en-rss-en-all-1573-rdf",
+          "source_name": "Deutsche Welle — English",
+          "quote": "UN's highest court has found Myanmar responsible for genocide against the Rohingya"
+        }
+      ],
+      "evidence_count": 1,
+      "mean_model_confidence": null
+    }
+  ],
   "metrics": {
-    "nodes": 0,
-    "edges": 0,
-    "connected_components": 0,
-    "isolated_nodes": 0,
-    "average_degree": 0,
-    "maximum_degree": 0,
-    "density": 0,
-    "nodes_by_type": {},
-    "edges_by_predicate": {}
+    "nodes": 18,
+    "edges": 2,
+    "connected_components": 16,
+    "isolated_nodes": 14,
+    "average_degree": 0.2222222222222222,
+    "maximum_degree": 1,
+    "density": 0.013071895424836602,
+    "nodes_by_type": {
+      "location": 3,
+      "country": 10,
+      "organization": 1,
+      "person": 2,
+      "event": 2
+    },
+    "edges_by_predicate": {
+      "INVOLVES": 2
+    }
   }
 }

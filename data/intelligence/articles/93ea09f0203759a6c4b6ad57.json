@@ -1,4 +1,5 @@
 {
+  "extractor_version": "qwen3-high-recall-v2",
   "article_id": "93ea09f0203759a6c4b6ad57",
   "source_id": "dw-world",
   "source_name": "Deutsche Welle — English",
@@ -6,15 +7,23 @@
   "published_at": "2026-12-11T13:29:00+00:00",
   "title": "What does China want to achieve at Trump's G20 summit?",
   "summary": "At the G20 summit in Miami next week, China will have a prominent stage to highlight its vision of the future of the global economic order.",
-  "analyzed_at": "2026-12-11T15:03:27+00:00",
+  "analyzed_at": "2026-12-11T17:17:26+00:00",
   "model_id": "Qwen/Qwen3-1.7B",
   "extraction": {
-    "entities": [],
+    "entities": [
+      {
+        "name": "China",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "China will have a prominent stage to highlight its vision of the future of the global economic order."
+      }
+    ],
     "events": [],
     "relationships": [],
-    "uncertainties": [
-      "The article does not provide specific details about China's goals or actions at Trump's G20 summit."
-    ],
-    "rejected_items": []
+    "uncertainties": [],
+    "rejected_items": [
+      "event_without_verbatim_support"
+    ]
   }
 }
