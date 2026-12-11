@@ -55,3 +55,11 @@ def test_rejects_hallucinated_or_unanchored_items():
 def test_strips_model_thinking_and_json_fences():
     from intelligence.validation import _extract_json
     assert _extract_json("<think>private reasoning</think>\n" + chr(96)*3 + "json\n{}\n" + chr(96)*3) == {}
+
+
+
+def test_rejects_model_json_missing_required_arrays():
+    import pytest
+
+    with pytest.raises(ValueError, match="missing required top-level keys"):
+        validate_extraction("{}", ARTICLE)
