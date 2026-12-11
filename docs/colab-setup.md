@@ -56,6 +56,8 @@ The repository Actions secret and Colab's `GITHUB_TOKEN` secret are stored separ
 
 Use the notebook from the current `main` branch (do not keep running an older saved Drive copy after a notebook update). Select **Runtime → Disconnect and delete runtime**, reconnect to a T4 GPU, and then use **Runtime → Run all**. This ensures a clean Python/PyTorch process after the dependency cell changes.
 
+Before the full batch, the notebook runs a canary against the newest article. It prints whether JSON parsing and evidence validation succeeded, plus accepted/rejected extraction counts. If the canary fails, the batch still runs so the report captures the detailed per-article exceptions.
+
 The notebook will:
 1. Clone/update the public repository's main branch.
 2. Install project requirements and Transformers.
