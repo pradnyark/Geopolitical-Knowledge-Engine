@@ -70,7 +70,7 @@ def test_runner_prioritizes_newest_articles(tmp_path):
 
     def fake_generate(prompt):
         prompts.append(prompt)
-        return "{}"
+        return json.dumps({"entities": [], "events": [], "relationships": [], "uncertainties": []})
 
     result = run_analysis(articles, fake_generate, output_root=tmp_path, max_articles=1)
     assert len(prompts) == 1
@@ -129,3 +129,33 @@ def test_load_articles_from_parquet_sorts_utc_instants_and_falls_back_to_collect
         "missing-published", "utc-08-offset", "utc-07"
     ]
     assert articles[0]["published_at"] is None
+
+
+
+def test_all_failed_run_preserves_existing_nonempty_graph(tmp_path):
+    import json
+
+    graph_dir = tmp_path / "data/graph"
+    graph_dir.mkdir(parents=True)
+    existing_graph = {
+        "schema_version": "1.0",
+        "nodes": [{"id": "ent_existing", "label": "India", "type": "country"}],
+        "edges": [],
+        "metrics": {
+            "nodes": 1, "edges": 0, "connected_components": 1,
+            "isolated_nodes": 1, "average_degree": 0, "maximum_degree": 0,
+            "density": 0, "nodes_by_type": {"country": 1}, "edges_by_predicate": {}
+        }
+    }
+    graph_path = graph_dir / "graph.json"
+    graph_path.write_text(json.dumps(existing_graph), encoding="utf-8")
+
+    article = _article("all-failed", "2026-12-10T08:00:00+00:00")
+    def broken_generate(_prompt):
+        raise RuntimeError("model unavailable")
+
+    result = run_analysis([article], broken_generate, output_root=tmp_path, max_articles=1)
+    saved_graph = json.loads(graph_path.read_text(encoding="utf-8"))
+    assert result["run_status"] == "failed"
+    assert saved_graph["nodes"][0]["label"] == "India"
+    assert saved_graph["metrics"]["nodes"] == 1
