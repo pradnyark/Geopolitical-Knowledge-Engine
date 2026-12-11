@@ -32,7 +32,7 @@ No API credentials are needed for Phase 1. The default daily budget is randomize
 
 The project stores URLs, publisher/source identifiers, publication dates, collection timestamps, titles, and brief source-provided descriptions where supplied. It does not download or republish full article bodies. Source terms, copyright, attribution, API limits, and takedown requests must be respected. RSS access does not automatically grant permission to republish full text.
 
-GDELT is used as a discovery source, not as a complete or authoritative archive. Feed availability and schemas can change. Review `config/sources.yaml` before enabling feeds.
+GDELT is an optional discovery source, not a complete or authoritative archive. It is currently disabled in `config/sources.yaml` after repeated HTTP 429 responses from its DOC API. RSS is the active ingestion path; re-enable GDELT only after confirming the rate limit has cleared.
 
 ## Configuration
 
@@ -50,7 +50,7 @@ Open `notebooks/phase1_colab.ipynb` in Google Colab to run the same Phase 1 pipe
 
 ## Dashboard
 
-Run `streamlit run dashboard/app.py`. For a hosted app, deploy `dashboard/app.py` from the `main` branch on [Streamlit Community Cloud](https://share.streamlit.io/). See [the deployment guide](docs/streamlit-deploy.md). The overview reads the committed Parquet archive; the graph and LLM status pages require a successful Phase 2 Colab analysis run.
+Run `streamlit run dashboard/app.py`. For a hosted app, deploy `dashboard/app.py` from the `main` branch on [Streamlit Community Cloud](https://share.streamlit.io/). See [the deployment guide](docs/streamlit-deploy.md). The overview reads the committed Parquet archive; the graph and LLM status pages require a successful Phase 2 Colab analysis run. GitHub Actions tests also launch all three dashboard pages using Streamlit's AppTest framework.
 
 ## License
 
