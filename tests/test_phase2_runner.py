@@ -229,3 +229,46 @@ def test_stale_empty_analysis_record_is_reprocessed(tmp_path):
     saved = json.loads((articles_dir / "stale-empty.json").read_text(encoding="utf-8"))
     assert result["articles_attempted_this_run"] == 1
     assert saved["extractor_version"] == "qwen3-high-recall-v2"
+
+
+
+def test_failed_reprocessing_does_not_rebuild_graph_from_stale_empty_records(tmp_path):
+    import json
+
+    articles_dir = tmp_path / "data/intelligence/articles"
+    articles_dir.mkdir(parents=True)
+    (articles_dir / "old-empty.json").write_text(json.dumps({
+        "article_id": "old-empty",
+        "extraction": {"entities": [], "events": [], "relationships": [], "uncertainties": []}
+    }), encoding="utf-8")
+
+    graph_dir = tmp_path / "data/graph"
+    graph_dir.mkdir(parents=True)
+    prior = {
+        "schema_version": "1.0",
+        "nodes": [{"id": "prior", "label": "Prior node", "type": "country"}],
+        "edges": [],
+        "metrics": {
+            "nodes": 1, "edges": 0, "connected_components": 1,
+            "isolated_nodes": 1, "average_degree": 0, "maximum_degree": 0,
+            "density": 0, "nodes_by_type": {"country": 1}, "edges_by_predicate": {}
+        }
+    }
+    graph_path = graph_dir / "graph.json"
+    graph_path.write_text(json.dumps(prior), encoding="utf-8")
+
+    article = _article("old-empty", "2026-12-10T08:00:00+00:00")
+    article["summary"] = "The government of Japan announced a new international trade policy affecting regional suppliers."
+    result = run_analysis(
+        [article],
+        lambda _prompt: json.dumps({
+            "entities": [], "events": [], "relationships": [],
+            "uncertainties": ["No information"]
+        }),
+        output_root=tmp_path,
+        max_articles=1
+    )
+    saved_graph = json.loads(graph_path.read_text(encoding="utf-8"))
+    assert result["articles_processed_this_run"] == 0
+    assert result["articles_failed_this_run"] == 1
+    assert saved_graph["nodes"][0]["label"] == "Prior node"
