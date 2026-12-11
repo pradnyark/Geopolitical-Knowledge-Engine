@@ -104,3 +104,8 @@ The current extractor version is `qwen3-high-recall-v2`. It cleans HTML markup f
 ## Colab package resolver warning
 
 The Colab base image may preinstall Diffusers 0.43 and Gradio 6.x. Their current releases require `huggingface-hub>=1.x`, while the Transformers 4.x line used by this Qwen3 notebook requires `huggingface-hub<1.0`. This notebook does not use Diffusers or Gradio, so its dependency cell removes those unused packages and explicitly pins a compatible Hub range (`>=0.34,<1.0`) with Transformers 4.x. Restart the Colab runtime after changing the dependency cell, then run all cells from the top.
+
+
+### Targeted retry after an empty model answer
+
+If Qwen returns valid JSON but all three fact arrays are empty for a substantive snippet, the runner now sends one shorter, task-focused retry prompt to the same model before recording a failure. If both attempts still yield no evidence-supported facts, the report includes previews of both raw responses so the next diagnosis can distinguish model under-extraction from evidence-validation rejection.
