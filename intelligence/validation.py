@@ -37,6 +37,13 @@ def _quote_is_grounded(quote, source_text, minimum=8):
 def validate_extraction(raw, article, minimum_quote_chars=8):
     """Validate model output against the exact article title/snippet; return safe normalized fields."""
     obj = _extract_json(raw)
+    required_lists = ("entities", "events", "relationships", "uncertainties")
+    missing = [key for key in required_lists if key not in obj]
+    if missing:
+        raise ValueError(f"Model JSON is missing required top-level keys: {missing}")
+    invalid = [key for key in required_lists if not isinstance(obj[key], list)]
+    if invalid:
+        raise ValueError(f"Model JSON fields must be arrays: {invalid}")
     source_text = " ".join([str(article.get("title") or ""), str(article.get("summary") or "")]).strip()
     entities, entity_names, rejected = [], set(), []
     entity_items = obj.get("entities", [])
