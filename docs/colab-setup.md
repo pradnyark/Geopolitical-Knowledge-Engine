@@ -94,3 +94,8 @@ The first run uses the currently archived Phase 1 Parquet files. It does not rec
 ## Cost and licensing
 
 The Qwen3-1.7B model is Apache-2.0. The notebook, Python libraries and repository code are open source. Colab's free GPU is not guaranteed and its limits vary; no paid service is required by the code, but Google may restrict or deny GPU access at times. This is a manual, interactive analysis flow—not a guaranteed daily Colab scheduler.
+
+
+## Phase 2 extraction quality update
+
+The current extractor version is `qwen3-high-recall-v2`. It cleans HTML markup from RSS snippets before sending article text to the model, asks for explicit named entities and reported actions, and validates each evidence quote against the cleaned title/snippet. Analyses created by the earlier low-recall prompt are automatically eligible for reprocessing. For substantive snippets (100 or more readable characters), a response with zero supported entities, events and relationships is recorded as a failure rather than a successful empty analysis. The graph is rebuilt only from records containing supported extracted facts, and an all-failed retry cannot erase the previous graph.
