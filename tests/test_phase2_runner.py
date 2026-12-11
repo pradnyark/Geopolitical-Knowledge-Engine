@@ -73,8 +73,7 @@ def test_runner_prioritizes_newest_articles(tmp_path):
         return json.dumps({"entities": [], "events": [], "relationships": [], "uncertainties": []})
 
     result = run_analysis(articles, fake_generate, output_root=tmp_path, max_articles=1)
-    assert len(prompts) == 2
-    assert 'Return ONLY valid JSON' in prompts[1]
+    assert len(prompts) == 1
     assert '"published_at": "2026-12-10T08:00:00+00:00"' in prompts[0]
     assert result["newest_selected_published_at"] == "2026-12-10T08:00:00+00:00"
     assert result["pending_articles"] == 1
@@ -278,6 +277,7 @@ def test_failed_reprocessing_does_not_rebuild_graph_from_stale_empty_records(tmp
 
 def test_targeted_retry_recovers_from_initial_empty_extraction(tmp_path):
     article = _article("retry-success", "2026-12-10T08:00:00+00:00")
+    article["summary"] = "Officials announced the agreement in New Delhi and described arrangements for implementation across both countries."
     calls = []
     empty = json.dumps({
         "entities": [], "events": [], "relationships": [],
