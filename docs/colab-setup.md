@@ -99,3 +99,8 @@ The Qwen3-1.7B model is Apache-2.0. The notebook, Python libraries and repositor
 ## Phase 2 extraction quality update
 
 The current extractor version is `qwen3-high-recall-v2`. It cleans HTML markup from RSS snippets before sending article text to the model, asks for explicit named entities and reported actions, and validates each evidence quote against the cleaned title/snippet. Analyses created by the earlier low-recall prompt are automatically eligible for reprocessing. For substantive snippets (100 or more readable characters), a response with zero supported entities, events and relationships is recorded as a failure rather than a successful empty analysis. The graph is rebuilt only from records containing supported extracted facts, and an all-failed retry cannot erase the previous graph.
+
+
+## Colab package resolver warning
+
+The Colab base image may preinstall Diffusers 0.43 and Gradio 6.x. Their current releases require `huggingface-hub>=1.x`, while the Transformers 4.x line used by this Qwen3 notebook requires `huggingface-hub<1.0`. This notebook does not use Diffusers or Gradio, so its dependency cell removes those unused packages and explicitly pins a compatible Hub range (`>=0.34,<1.0`) with Transformers 4.x. Restart the Colab runtime after changing the dependency cell, then run all cells from the top.
