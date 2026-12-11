@@ -12,7 +12,14 @@ st.title("Knowledge Graph Explorer")
 st.caption("Evidence-linked entities, events and relationships extracted from source reporting.")
 
 if not GRAPH_PATH.exists():
-    st.info("The graph is empty until the Phase 2 Colab notebook has analyzed articles and published its artifacts.")
+    st.warning(
+        "Daily news ingestion is working, but the knowledge graph has not been populated. "
+        "Run the Phase 2 Colab analysis notebook to extract evidence-linked entities and events."
+    )
+    st.markdown(
+        "[Open the Phase 2 Colab notebook](https://colab.research.google.com/github/"
+        "pradnyark/Geopolitical-Knowledge-Engine/blob/main/notebooks/phase2_colab.ipynb)"
+    )
     st.stop()
 
 graph = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
@@ -25,6 +32,16 @@ c1.metric("Nodes", metrics.get("nodes", 0))
 c2.metric("Edges", metrics.get("edges", 0))
 c3.metric("Components", metrics.get("connected_components", 0))
 c4.metric("Isolated nodes", metrics.get("isolated_nodes", 0))
+
+if not nodes:
+    st.warning(
+        "The current graph snapshot is empty. This is expected until a successful Phase 2 "
+        "LLM extraction run is published; daily ingestion alone does not create graph nodes."
+    )
+    st.markdown(
+        "[Run Phase 2 in Google Colab](https://colab.research.google.com/github/"
+        "pradnyark/Geopolitical-Knowledge-Engine/blob/main/notebooks/phase2_colab.ipynb)"
+    )
 
 types = sorted({n.get("type", "unknown") for n in nodes})
 selected_types = st.multiselect("Node types", types, default=types)

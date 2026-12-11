@@ -24,6 +24,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GKE_COMMIT_TOKEN || github.token }}
+          persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -35,13 +38,18 @@ jobs:
       - name: Check RSS feeds
         run: python scripts/check_source_health.py
       - name: Publish feed health report
+        env:
+          GKE_COMMIT_TOKEN: ${{ secrets.GKE_COMMIT_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Pradnya K"
+          git config user.email "68370540+pradnyark@users.noreply.github.com"
+          if [ -z "${GKE_COMMIT_TOKEN:-}" ]; then
+            echo "::warning::GKE_COMMIT_TOKEN is not configured. The commit will have your profile identity, but the push will use github-actions[bot] and will not trigger downstream push workflows."
+          fi
           git add reports/source-health
           if ! git diff --cached --quiet; then
             git commit -m "data: publish weekly RSS source health"
-            git push
+            git push origin HEAD:main
           else
             echo "No source-health changes."
           fi

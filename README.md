@@ -32,7 +32,7 @@ No API credentials are needed for Phase 1. The default daily budget is randomize
 
 The project stores URLs, publisher/source identifiers, publication dates, collection timestamps, titles, and brief source-provided descriptions where supplied. It does not download or republish full article bodies. Source terms, copyright, attribution, API limits, and takedown requests must be respected. RSS access does not automatically grant permission to republish full text.
 
-GDELT is used as a discovery source, not as a complete or authoritative archive. Feed availability and schemas can change. Review `config/sources.yaml` before enabling feeds.
+GDELT is an optional discovery source, not a complete or authoritative archive. It is currently disabled in `config/sources.yaml` after repeated HTTP 429 responses from its DOC API. RSS is the active ingestion path; re-enable GDELT only after confirming the rate limit has cleared.
 
 ## Configuration
 
@@ -46,11 +46,11 @@ Open `notebooks/phase1_colab.ipynb` in Google Colab to run the same Phase 1 pipe
 
 ## Automation
 
-`.github/workflows/daily-ingestion.yml` runs daily and supports manual dispatch. `.github/workflows/tests.yml` runs tests on pushes and pull requests. The daily workflow commits reports and small processed metadata datasets only. It does not commit the DuckDB working database or raw article bodies.
+`.github/workflows/daily-ingestion.yml` runs daily and supports manual dispatch. `.github/workflows/tests.yml` runs tests on pushes and pull requests. The daily workflow commits reports and small processed metadata datasets only. It does not commit the DuckDB working database or raw article bodies. For commits to be pushed using your GitHub identity (rather than the default Actions token), add a repository Actions secret named `GKE_COMMIT_TOKEN` containing a fine-grained token with Contents read/write access. Scheduled ingestion and source-health commits use the GitHub profile identity `Pradnya K` / `68370540+pradnyark@users.noreply.github.com`.
 
 ## Dashboard
 
-Run `streamlit run dashboard/app.py`. Before the first successful ingestion, the dashboard displays an empty-state explanation. After collection, it shows source counts, daily volume, topic coverage and an article explorer.
+Run `streamlit run dashboard/app.py`. For a hosted app, deploy `dashboard/app.py` from the `main` branch on [Streamlit Community Cloud](https://share.streamlit.io/). See [the deployment guide](docs/streamlit-deploy.md). The overview reads the committed Parquet archive; the graph and LLM status pages require a successful Phase 2 Colab analysis run. GitHub Actions tests also launch all three dashboard pages using Streamlit's AppTest framework.
 
 ## License
 
@@ -74,7 +74,7 @@ Phase 2 adds a Colab-run LLM analysis path and a cumulative, provenance-aware kn
 Open [Phase 2 Colab notebook](https://colab.research.google.com/github/pradnyark/Geopolitical-Knowledge-Engine/blob/main/notebooks/phase2_colab.ipynb).
 
 1. Select a GPU runtime if Colab offers one.
-2. Add a Colab secret named `GITHUB_TOKEN` with a fine-grained token restricted to this repository and the **Contents: Read and write** permission.
+2. Add a Colab secret named `GITHUB_TOKEN` with a fine-grained token restricted to this repository and the **Contents: Read and write** permission. To publish scheduled commits from GitHub Actions under your GitHub profile too, add the same token as a repository Actions secret named `GKE_COMMIT_TOKEN` (Settings → Secrets and variables → Actions).
 3. Run all notebook cells. It loads the Parquet archive, analyzes up to 25 unprocessed articles when a GPU is present (3 on CPU), rebuilds the cumulative graph, and commits only analysis outputs and reports to `main`.
 4. A push of analysis artifacts triggers `.github/workflows/validate-intelligence.yml`, which runs tests and checks evidence/graph integrity.
 
@@ -122,7 +122,7 @@ The RSS pool combines independent international newsrooms with primary instituti
 - **International reporting:** BBC World, Al Jazeera English, Deutsche Welle, The Guardian World and The Hindu International.
 - **Primary institutions and research:** UN News, UN Geneva, IAEA, World Trade Organization, EU Council/Consilium, SIPRI and WHO Africa.
 - **Humanitarian reporting:** ReliefWeb.
-- **Discovery:** GDELT DOC API, subject to upstream rate limits.
+- **Discovery:** GDELT DOC API, currently disabled while its endpoint returns repeated HTTP 429 rate-limit responses.
 
 The source list is maintained in `config/sources.yaml`. Each RSS entry records its region and source class for coverage analysis. The collector deduplicates URLs across feeds and distributes the randomized daily article budget round-robin across available source IDs so that high-volume feeds do not consume the whole daily cap.
 
