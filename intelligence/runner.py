@@ -345,9 +345,20 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
             log.exception("Analysis failed for article %s", article_id)
 
     analyses = _read_analysis_files(articles_dir)
+    current_analyses = [
+        item for item in analyses
+        if item.get("extractor_version") == EXTRACTOR_VERSION
+    ]
+    supported_analyses = [
+        item for item in current_analyses
+        if any(
+            item.get("extraction", {}).get(key)
+            for key in ("entities", "events", "relationships")
+        )
+    ]
     graph_path = root / "data/graph/graph.json"
-    if analyses:
-        graph = rebuild_graph(analyses, root)
+    if supported_analyses:
+        graph = rebuild_graph(supported_analyses, root)
     elif graph_path.exists():
         # A failed first inference run must not erase a previously published graph.
         try:
@@ -375,7 +386,7 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
         "articles_attempted_this_run": len(selected),
         "articles_processed_this_run": processed,
         "articles_failed_this_run": len(failed),
-        "articles_analyzed_total": len(analyses),
+        "articles_analyzed_total": len(current_analyses),\n        "articles_with_supported_extraction_total": len(supported_analyses),\n        "articles_with_no_supported_extraction_total": max(0, len(current_analyses) - len(supported_analyses)),
         "pending_articles": max(0, len(pending) - processed),
         "newest_selected_published_at": (
             str(selected[0].get("published_at") or selected[0].get("collected_at") or "") if selected else None
