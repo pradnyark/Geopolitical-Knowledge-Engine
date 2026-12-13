@@ -1,6 +1,7 @@
 import logging
 import time
 import requests
+from concurrent.futures import ThreadPoolExecutor
 from .normalize import clean_text, canonicalize_url, normalize_datetime, fingerprint, stable_id
 from .models import Article, utc_now_iso
 
@@ -90,12 +91,23 @@ def collect_all(source_config, settings, budget,
     gathered, errors = [], []
     rss = source_config.get("rss", {})
     if rss.get("enabled", True):
-        for feed in rss.get("feeds", []):
+        feeds = rss.get("feeds", [])
+        workers = max(1, min(int(cfg.get("feed_fetch_workers", 8)), len(feeds) or 1))
+
+        def fetch_one(feed):
             try:
-                gathered.extend(fetch_rss(feed, timeout, ua, retries, backoff)[:max_per_source])
+                return feed, fetch_rss(feed, timeout, ua, retries, backoff)[:max_per_source], None
             except Exception as exc:
-                log.warning("RSS source %s failed: %s", feed.get("id"), exc)
-                errors.append({"source": feed.get("id"), "error": str(exc)[:300]})
+                return feed, [], exc
+
+        # Fetch feeds concurrently, but consume results in configured order so
+        # the source-fair round-robin selection remains deterministic.
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for feed, records, error in pool.map(fetch_one, feeds):
+                gathered.extend(records)
+                if error is not None:
+                    log.warning("RSS source %s failed: %s", feed.get("id"), error)
+                    errors.append({"source": feed.get("id"), "error": str(error)[:300]})
     gdelt = source_config.get("gdelt", {})
     if gdelt.get("enabled", True):
         try:
