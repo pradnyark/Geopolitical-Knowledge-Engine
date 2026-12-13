@@ -141,3 +141,14 @@ python scripts/check_source_health.py
 ```
 
 The health check reads URLs from `config/sources.yaml`; it does not download complete article bodies. Daily ingestion reports also include collected article counts by source, region and source class.
+
+
+## Phase 3 — faster collection and scheduled intelligence
+
+- News collection runs every six hours through GitHub Actions (four cycles per day). Each cycle targets 60–80 RSS records.
+- RSS feed requests execute concurrently with eight workers while the final allocation remains round-robin by source.
+- Four sources have been added: International Crisis Group, France 24, NATO and US Department of State. The source-health workflow checks availability and freshness.
+- Phase 2 ranks geopolitical topics ahead of incidental general-news stories, writes immutable analysis run history and supports bounded parallel calls to hosted inference.
+- The dashboard caches Parquet and graph snapshots for five minutes and adds an Event Timeline page with first-reported time, source coverage counts and evidence links.
+- Free Colab remains the manual local-GPU route. Scheduled Qwen analysis requires a dedicated Hugging Face Inference Endpoint; see [the setup guide](docs/scheduled-inference.md). The workflow safely skips LLM inference until its endpoint secrets are configured.
+- See [Phase 3 roadmap](docs/phase3-roadmap.md) for the delivered scope and follow-on quality work.
