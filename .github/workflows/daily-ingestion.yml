@@ -1,8 +1,8 @@
-name: Daily ingestion
+name: Six-hourly ingestion
 
 on:
   schedule:
-    - cron: "15 3 * * *" # 08:45 Asia/Kolkata; GitHub may delay scheduled runs
+    - cron: "13 */6 * * *" # Four runs/day; staggered to 18:43, 00:43, 06:43, 12:43 Asia/Kolkata
   workflow_dispatch:
 
 permissions:
@@ -54,7 +54,7 @@ jobs:
           fi
           git add reports/daily data/processed
           if ! git diff --cached --quiet; then
-            git commit -m "data: daily geopolitical news ingestion"
+            git commit -m "data: six-hourly geopolitical news ingestion"
             git push origin HEAD:main
           else
             echo "No new data to publish."
