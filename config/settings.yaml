@@ -3,9 +3,12 @@ project:
   timezone: UTC
 
 collection:
-  daily_budget_min: 25
-  daily_budget_max: 60
-  per_source_max: 20
+  # Four six-hour cycles/day; each cycle collects 60–80 candidate records.
+  run_budget_min: 60
+  run_budget_max: 80
+  randomize_budget: true
+  per_source_max: 40
+  feed_fetch_workers: 8
   request_timeout_seconds: 20
   max_retries: 2
   retry_backoff_seconds: 3
