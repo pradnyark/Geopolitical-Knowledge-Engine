@@ -12,7 +12,7 @@ Google Colab's free runtime is interactive and cannot be treated as an always-on
    - `GKE_ANALYSIS_MAX_ARTICLES`: default 80 (maximum 100).
    - `GKE_ANALYSIS_WORKERS`: default 2 (maximum 4).
    - `GKE_HF_MODEL_ID`: default `Qwen/Qwen3-1.7B`.
-6. Check the **Scheduled Phase 2 analysis** workflow. It runs every six hours and after successful six-hourly ingestion.
+6. Check the **Scheduled Phase 2 analysis** workflow. It runs every six hours, staggered approximately 30 minutes after the scheduled collection cycle. It can also be started manually from GitHub Actions.
 
 **Cost:** dedicated endpoints charge while replicas are running. Scaling to zero avoids idle replica charges but introduces cold-start latency. Check the selected instance's current price before creating/enabling the endpoint. The repository intentionally does not provision a paid endpoint automatically.
 
