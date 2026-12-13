@@ -76,7 +76,7 @@ Open [Phase 2 Colab notebook](https://colab.research.google.com/github/pradnyark
 1. Select a GPU runtime if Colab offers one.
 2. Add a Colab secret named `GITHUB_TOKEN` with a fine-grained token restricted to this repository and the **Contents: Read and write** permission. To publish scheduled commits from GitHub Actions under your GitHub profile too, add the same token as a repository Actions secret named `GKE_COMMIT_TOKEN` (Settings → Secrets and variables → Actions).
 3. Run all notebook cells. It loads the Parquet archive, analyzes up to 25 unprocessed articles when a GPU is present (3 on CPU), rebuilds the cumulative graph, and commits only analysis outputs and reports to `main`.
-4. A push of analysis artifacts triggers `.github/workflows/validate-intelligence.yml`, which runs tests and checks evidence/graph integrity. For unattended scheduled extraction, configure the endpoint secrets described in [docs/scheduled-inference.md](docs/scheduled-inference.md).
+4. A push of analysis artifacts triggers `.github/workflows/validate-intelligence.yml`, which runs tests and checks evidence/graph integrity. For unattended extraction, configure the endpoint secrets in [docs/scheduled-inference.md](docs/scheduled-inference.md). For unattended scheduled extraction, configure the endpoint secrets described in [docs/scheduled-inference.md](docs/scheduled-inference.md).
 
 The notebook does not commit model weights, the DuckDB working database, or full article text. A Colab token is read from Colab Secrets at runtime and is not written into notebook source or Git configuration.
 
