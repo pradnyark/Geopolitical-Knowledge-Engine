@@ -63,7 +63,7 @@ The notebook will:
 2. Install project requirements and Transformers.
 3. Load Qwen/Qwen3-1.7B using FP16 on GPU.
 4. Read article metadata and snippets from the Phase 1 Parquet archive.
-5. Analyze up to 25 unprocessed articles on GPU (3 on CPU).
+5. Analyze up to 40 unprocessed articles on T4 GPU (3 on CPU).
 6. Validate extracted entities, events and relationships against exact source quotations.
 7. Rebuild the cumulative graph and graph metrics.
 8. Publish per-article JSON, graph JSON/JSONL and analysis reports to main.
@@ -87,7 +87,7 @@ The first run uses the currently archived Phase 1 Parquet files. It does not rec
 
 **Model generation or validation errors:** inspect the canary output and the `failures` array in `reports/analysis/YYYY-MM-DD.json`. Each failure includes an exception type and diagnostic traceback. The previous 2026-12-09 report predates this diagnostic format and stored blank error messages, so it cannot identify its original exception. The notebook must be rerun in Colab to retry failed article IDs; failed attempts are not marked as analyzed.
 
-**Out of memory:** restart the runtime, confirm it is using a T4, and reduce batch_size in the analysis cell to 5–10. This notebook runs one article at a time; batch_size is a per-run article cap, not a model batch size.
+**Out of memory:** restart the runtime, confirm it is using a T4, and reduce batch_size in the analysis cell to 10–20. This notebook runs one article at a time; batch_size is a per-run article cap, not a model batch size.
 
 **Colab session disconnects:** completed per-article JSON files remain in the Colab runtime until it is deleted. Publish before the session expires. Rerunning a fresh runtime starts again from the latest Parquet and already-published analysis artifacts.
 
