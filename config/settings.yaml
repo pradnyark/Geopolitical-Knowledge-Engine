@@ -9,7 +9,7 @@ collection:
   randomize_budget: true
   per_source_max: 40
   feed_fetch_workers: 8
-  request_timeout_seconds: 20
+  request_timeout_seconds: 30
   max_retries: 2
   retry_backoff_seconds: 3
   gdelt_timespan: "24h"
