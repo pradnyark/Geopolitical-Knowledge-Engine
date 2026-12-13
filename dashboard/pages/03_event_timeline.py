@@ -73,10 +73,15 @@ with left:
     type_options = ["All"] + sorted(frame["event_type"].dropna().unique().tolist())
     selected_type = st.selectbox("Event type", type_options)
 with right:
-    min_sources = st.slider(
-        "Minimum distinct publishers", min_value=1,
-        max_value=max(1, int(frame["source_count"].max())), value=1
-    )
+    max_sources = max(1, int(frame["source_count"].max()))
+    if max_sources > 1:
+        min_sources = st.slider(
+            "Minimum distinct publishers", min_value=1,
+            max_value=max_sources, value=1
+        )
+    else:
+        min_sources = 1
+        st.caption("All currently indexed events have one publisher.")
 
 filtered = frame.copy()
 if selected_type != "All":
