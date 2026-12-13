@@ -88,3 +88,19 @@ def test_html_summary_is_cleaned_before_evidence_matching():
     result = validate_extraction(payload, article)
     assert len(result["entities"]) == 1
     assert len(result["events"]) == 1
+
+
+
+def test_artifact_validator_unescapes_feed_html_entities_before_quote_matching():
+    from scripts.validate_analysis_artifacts import normalized
+    from intelligence.text import clean_article_text
+
+    record = {
+        "title": "Four killed in drone attack on coastguard HQ in Yemen's Aden",
+        "summary": "Yemen&#039;s army says the Houthis attacked Aden&#039;s al-Tawahi district."
+    }
+    source_text = normalized(
+        clean_article_text(record["title"]) + " " + clean_article_text(record["summary"])
+    )
+    quote = "Yemen's army says the Houthis attacked Aden's al-Tawahi district"
+    assert quote.casefold() in source_text
