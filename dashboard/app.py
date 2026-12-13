@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from gke.storage import query_articles, database_stats, parquet_archive_stats
+from gke.storage import query_articles, database_stats
 
 DATA_DIR = ROOT / "data"
 PARQUET_DIR = DATA_DIR / "processed"
@@ -39,6 +39,15 @@ def load_archive_snapshot(manifest, database_path):
 df = load_archive_snapshot(file_manifest, str(DATABASE))
 parquet_available = bool(file_manifest)
 
+# Capture full archive metrics before limiting the interactive table.
+if parquet_available:
+    archive_articles = int(df["article_id"].nunique()) if "article_id" in df else len(df)
+    archive_sources = int(df["source_id"].nunique()) if "source_id" in df else 0
+else:
+    archive = database_stats(str(DATABASE))
+    archive_articles = int(archive.get("articles", 0))
+    archive_sources = int(archive.get("sources", 0))
+
 if not df.empty:
     for column in ("published_at", "collected_at"):
         if column not in df:
@@ -47,14 +56,6 @@ if not df.empty:
     df["_sort_time"] = df["published_at"].fillna(df["collected_at"])
     df = df.sort_values("_sort_time", ascending=False).drop(columns=["_sort_time"])
     df = df.head(5000)
-
-if parquet_available:
-    archive_articles = int(df["article_id"].nunique()) if "article_id" in df else len(df)
-    archive_sources = int(df["source_id"].nunique()) if "source_id" in df else 0
-else:
-    archive = database_stats(str(DATABASE))
-    archive_articles = int(archive.get("articles", 0))
-    archive_sources = int(archive.get("sources", 0))
 
 latest_daily = None
 daily_reports = sorted(DAILY_REPORT_DIR.glob("*.json")) if DAILY_REPORT_DIR.exists() else []
