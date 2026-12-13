@@ -2,7 +2,7 @@ name: Six-hourly ingestion
 
 on:
   schedule:
-    - cron: "13 */6 * * *" # Four runs/day; staggered to 18:43, 00:43, 06:43, 12:43 Asia/Kolkata
+    - cron: "13 */6 * * *" # Four runs/day; 00:13, 06:13, 12:13, 18:13 UTC (05:43, 11:43, 17:43, 23:43 IST)
   workflow_dispatch:
 
 permissions:
