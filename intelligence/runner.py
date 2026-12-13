@@ -6,6 +6,7 @@ import traceback
 from collections import Counter, defaultdict, deque
 from datetime import datetime, timezone
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 
 log = logging.getLogger(__name__)
 
@@ -247,7 +248,38 @@ def rebuild_graph(analyses, output_root="."):
     return graph
 
 
-def run_analysis(articles, generate, output_root=".", max_articles=25, model_id="Qwen/Qwen3-1.7B"):
+def _analysis_priority(article):
+    """Rank geopolitical reporting ahead of incidental general-news feed noise."""
+    topic_weights = {
+        "conflict_security": 8,
+        "diplomacy": 7,
+        "humanitarian_health": 7,
+        "trade_supply_chains": 6,
+        "energy_resources": 6,
+        "economy_finance": 5,
+    }
+    topics = {
+        item.strip() for item in str(article.get("topics") or "").split(",") if item.strip()
+    }
+    score = sum(topic_weights.get(topic, 0) for topic in topics)
+    text = " ".join(str(article.get(key) or "") for key in ("title", "summary")).casefold()
+    direct_terms = (
+        "government", "president", "minister", "parliament", "sanctions",
+        "ceasefire", "military", "border", "nuclear", "refugee", "election",
+        "foreign ministry", "foreign minister", "security council", "treaty",
+        "diplomat", "trade deal", "humanitarian", "armed forces", "missile",
+        "naval", "summit", "peacekeeping", "wfp", "ocha", "iaea"
+    )
+    score += sum(2 for term in direct_terms if term in text)
+    if article.get("source_class") in {
+        "intergovernmental", "government_primary_source", "conflict_research"
+    }:
+        score += 2
+    return score
+
+
+def run_analysis(articles, generate, output_root=".", max_articles=25,
+                 model_id="Qwen/Qwen3-1.7B", max_workers=1):
     """Analyze newest unprocessed articles and retain actionable failure diagnostics."""
     root = Path(output_root)
     articles_dir = root / "data/intelligence/articles"
@@ -288,17 +320,18 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
             timestamp = datetime.min.replace(tzinfo=timezone.utc)
         return timestamp, str(article.get("article_id") or "")
 
-    pending.sort(key=_recency_key, reverse=True)
+    pending.sort(
+        key=lambda article: (_analysis_priority(article), _recency_key(article)),
+        reverse=True
+    )
 
     from .prompts import build_extraction_prompt, build_extraction_retry_prompt
     from .validation import validate_extraction
 
     selected = pending[:max(0, int(max_articles))]
-    processed, failed = 0, []
-    for article in selected:
+    def process_article(article):
         article_id = str(article["article_id"])
         raw_attempts = []
-        extraction = None
         try:
             raw = generate(build_extraction_prompt(article))
             raw_attempts.append(raw)
@@ -316,8 +349,8 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
                 clean_article_text(article.get("summary"))
             ) if part)
             if supported_count == 0 and len(source_text) >= 100:
-                # The 1.7B model can return valid but empty arrays to the long prompt.
-                # Retry once with a shorter, task-focused extraction prompt.
+                # Retry once with a shorter prompt when the model responds with
+                # valid JSON but no evidence-supported facts.
                 retry_raw = generate(build_extraction_retry_prompt(article))
                 raw_attempts.append(retry_raw)
                 if retry_raw is None or (isinstance(retry_raw, str) and not retry_raw.strip()):
@@ -329,9 +362,7 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
                     + len(retry_extraction["relationships"])
                 )
                 if retry_supported_count:
-                    raw = retry_raw
                     extraction = retry_extraction
-                    supported_count = retry_supported_count
                 else:
                     uncertainty = "; ".join(retry_extraction.get("uncertainties", [])[:2])
                     detail = f" Model uncertainty: {uncertainty}" if uncertainty else ""
@@ -343,16 +374,23 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
                     )
             analysis = {
                 "extractor_version": EXTRACTOR_VERSION,
-                "article_id": article_id, "source_id": str(article.get("source_id") or ""),
+                "article_id": article_id,
+                "source_id": str(article.get("source_id") or ""),
                 "source_name": str(article.get("source_name") or ""),
-                "url": str(article.get("url") or ""), "published_at": str(article.get("published_at") or ""),
-                "title": str(article.get("title") or ""), "summary": str(article.get("summary") or ""),
-                "analyzed_at": _now(), "model_id": model_id, "extraction": extraction
+                "url": str(article.get("url") or ""),
+                "published_at": str(article.get("published_at") or ""),
+                "title": str(article.get("title") or ""),
+                "summary": str(article.get("summary") or ""),
+                "analyzed_at": _now(),
+                "model_id": model_id,
+                "priority_score": _analysis_priority(article),
+                "extraction": extraction,
             }
-            (articles_dir / f"{_slug(article_id)}.json").write_text(
+            target = articles_dir / f"{_slug(article_id)}.json"
+            target.write_text(
                 json.dumps(analysis, indent=2, ensure_ascii=False), encoding="utf-8"
             )
-            processed += 1
+            return analysis, None
         except Exception as exc:
             error_text = str(exc).strip() or repr(exc) or type(exc).__name__
             failure = {
@@ -360,10 +398,22 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
                 "error_type": type(exc).__name__,
                 "error": f"{type(exc).__name__}: {error_text}"[:500],
                 "traceback": traceback.format_exc(limit=8)[-1800:],
-                "raw_response_previews": [str(item)[:700] for item in raw_attempts]
+                "raw_response_previews": [str(item)[:700] for item in raw_attempts],
             }
-            failed.append(failure)
             log.exception("Analysis failed for article %s", article_id)
+            return None, failure
+
+    workers = max(1, min(int(max_workers), len(selected) or 1))
+    if workers == 1:
+        results = [process_article(article) for article in selected]
+    else:
+        # Use concurrency only for hosted endpoints; Colab defaults to one worker
+        # to avoid competing for the same local GPU memory.
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            results = list(pool.map(process_article, selected))
+    successful = [analysis for analysis, failure in results if analysis is not None]
+    failed = [failure for analysis, failure in results if failure is not None]
+    processed = len(successful)
 
     analyses = _read_analysis_files(articles_dir)
     current_analyses = [
@@ -392,7 +442,9 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
         graph = rebuild_graph([], root)
     report_dir = root / "reports/analysis"
     report_dir.mkdir(parents=True, exist_ok=True)
-    today = datetime.now(timezone.utc).date().isoformat()
+    run_time = datetime.now(timezone.utc).replace(microsecond=0)
+    today = run_time.date().isoformat()
+    run_stamp = run_time.strftime("%Y-%m-%dT%H-%M-%SZ")
     if selected and failed and processed == 0:
         run_status = "failed"
     elif failed:
@@ -404,6 +456,8 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
         "date_utc": today,
         "run_status": run_status,
         "model_id": model_id,
+        "run_at_utc": run_time.isoformat(),
+        "max_workers": workers,
         "articles_attempted_this_run": len(selected),
         "articles_processed_this_run": processed,
         "articles_failed_this_run": len(failed),
@@ -420,7 +474,16 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
         "graph_metrics": graph["metrics"],
         "failures": failed
     }
-    (report_dir / f"{today}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    summary["run_metrics"] = {
+        "entities": sum(len(item["extraction"]["entities"]) for item in successful),
+        "events": sum(len(item["extraction"]["events"]) for item in successful),
+        "relationships": sum(len(item["extraction"]["relationships"]) for item in successful)
+    }
+    serialized = json.dumps(summary, indent=2)
+    (report_dir / f"{today}.json").write_text(serialized, encoding="utf-8")
+    runs_dir = report_dir / "runs"
+    runs_dir.mkdir(parents=True, exist_ok=True)
+    (runs_dir / f"{run_stamp}.json").write_text(serialized, encoding="utf-8")
     md = [
         f"# Intelligence extraction report — {today}", "",
         f"- Run status: **{run_status}**",
@@ -428,7 +491,9 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
         f"- Articles attempted: {len(selected)}",
         f"- Newly analyzed: {processed}",
         f"- Failed: {len(failed)}",
-        f"- Total analyzed articles: {len(analyses)}",
+        f"- Total analyzed articles: {len(current_analyses)}",
+        f"- Extracted entities/events/relationships this run: "
+        f"{summary['run_metrics']['entities']}/{summary['run_metrics']['events']}/{summary['run_metrics']['relationships']}",
         f"- Pending articles: {summary['pending_articles']}", "",
         "## Knowledge graph",
         f"- Nodes: {graph['metrics']['nodes']}",
@@ -443,5 +508,7 @@ def run_analysis(articles, generate, output_root=".", max_articles=25, model_id=
         )
         md.append("")
     md.append("> All extracted records require verbatim source evidence. The model does not forecast future events in Phase 2.")
-    (report_dir / f"{today}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    markdown = "\n".join(md) + "\n"
+    (report_dir / f"{today}.md").write_text(markdown, encoding="utf-8")
+    (runs_dir / f"{run_stamp}.md").write_text(markdown, encoding="utf-8")
     return summary
