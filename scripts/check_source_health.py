@@ -28,7 +28,7 @@ def latest_entry_time(entries):
     return max(timestamps).isoformat() if timestamps else None
 
 
-def check_feed(feed, timeout=15, freshness_hours=DEFAULT_FRESHNESS_HOURS):
+def check_feed(feed, timeout=30, freshness_hours=DEFAULT_FRESHNESS_HOURS):
     checked_at = datetime.now(timezone.utc)
     record = {
         "feed_id": feed.get("id", "unknown"),
@@ -86,7 +86,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="config/sources.yaml")
     parser.add_argument("--output", default="reports/source-health")
-    parser.add_argument("--timeout", type=int, default=15)
+    parser.add_argument("--timeout", type=int, default=30)
     parser.add_argument("--freshness-hours", type=int, default=DEFAULT_FRESHNESS_HOURS)
     args = parser.parse_args()
     if args.freshness_hours <= 0:
