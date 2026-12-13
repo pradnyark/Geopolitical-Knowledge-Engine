@@ -50,7 +50,7 @@ Open `notebooks/phase1_colab.ipynb` in Google Colab to run the same Phase 1 pipe
 
 ## Dashboard
 
-Run `streamlit run dashboard/app.py`. For a hosted app, deploy `dashboard/app.py` from the `main` branch on [Streamlit Community Cloud](https://share.streamlit.io/). See [the deployment guide](docs/streamlit-deploy.md). The overview reads the committed Parquet archive; the graph and LLM status pages require a successful Phase 2 Colab analysis run. GitHub Actions tests also launch all three dashboard pages using Streamlit's AppTest framework.
+Run `streamlit run dashboard/app.py`. For a hosted app, deploy `dashboard/app.py` from the `main` branch on [Streamlit Community Cloud](https://share.streamlit.io/). See [the deployment guide](docs/streamlit-deploy.md). The overview reads the committed Parquet archive; the graph, LLM status and timeline pages require published Phase 2 extraction results from Colab or the scheduled endpoint. GitHub Actions tests also launch all four dashboard pages using Streamlit's AppTest framework.
 
 ## License
 
@@ -75,14 +75,14 @@ Open [Phase 2 Colab notebook](https://colab.research.google.com/github/pradnyark
 
 1. Select a GPU runtime if Colab offers one.
 2. Add a Colab secret named `GITHUB_TOKEN` with a fine-grained token restricted to this repository and the **Contents: Read and write** permission. To publish scheduled commits from GitHub Actions under your GitHub profile too, add the same token as a repository Actions secret named `GKE_COMMIT_TOKEN` (Settings → Secrets and variables → Actions).
-3. Run all notebook cells. It loads the Parquet archive, analyzes up to 25 unprocessed articles when a GPU is present (3 on CPU), rebuilds the cumulative graph, and commits only analysis outputs and reports to `main`.
-4. A push of analysis artifacts triggers `.github/workflows/validate-intelligence.yml`, which runs tests and checks evidence/graph integrity. For unattended extraction, configure the endpoint secrets in [docs/scheduled-inference.md](docs/scheduled-inference.md). For unattended scheduled extraction, configure the endpoint secrets described in [docs/scheduled-inference.md](docs/scheduled-inference.md).
+3. Run all notebook cells. It loads the Parquet archive, analyzes up to 40 unprocessed articles on a T4 GPU (3 on CPU), rebuilds the cumulative graph, and commits only analysis outputs and reports to `main`.
+4. A push of analysis artifacts triggers `.github/workflows/validate-intelligence.yml`, which runs tests and checks evidence/graph integrity. For unattended extraction, configure the endpoint secrets described in [docs/scheduled-inference.md](docs/scheduled-inference.md).
 
 The notebook does not commit model weights, the DuckDB working database, or full article text. A Colab token is read from Colab Secrets at runtime and is not written into notebook source or Git configuration.
 
 ### Important automation limitation
 
-The daily article collection remains unattended through GitHub Actions. **Free Colab is an interactive, temporary runtime—not a guaranteed daily scheduler or always-on inference server.** The Colab notebook automatically publishes after you run it, but a person must start the free Colab run. Google documents variable GPU availability, temporary VMs and free-runtime limits. Fully unattended daily LLM inference requires a separately scheduled compute service (for example, Colab Enterprise or a persistent runner); that is not included because it is not a reliably free service.
+The six-hourly article collection runs unattended through GitHub Actions. **Free Colab remains an interactive, temporary runtime—not a guaranteed scheduler or always-on inference server.** The repository now supports unattended LLM extraction through a dedicated Hugging Face Inference Endpoint, but you must create the endpoint and add `GKE_HF_ENDPOINT_URL` and `GKE_HF_TOKEN` to repository Actions secrets. The workflow intentionally skips model execution until both secrets are present; it does not create paid infrastructure automatically.
 
 ### Phase 2 data outputs
 
