@@ -20,7 +20,7 @@ jobs:
       GKE_HF_ENDPOINT_URL: ${{ secrets.GKE_HF_ENDPOINT_URL }}
       GKE_HF_TOKEN: ${{ secrets.GKE_HF_TOKEN }}
       GKE_HF_MODEL_ID: ${{ vars.GKE_HF_MODEL_ID || 'Qwen/Qwen3-1.7B' }}
-      GKE_ANALYSIS_MAX_ARTICLES: ${{ vars.GKE_ANALYSIS_MAX_ARTICLES || '40' }}
+      GKE_ANALYSIS_MAX_ARTICLES: ${{ vars.GKE_ANALYSIS_MAX_ARTICLES || '80' }}
       GKE_ANALYSIS_WORKERS: ${{ vars.GKE_ANALYSIS_WORKERS || '2' }}
     steps:
       - name: Checkout
