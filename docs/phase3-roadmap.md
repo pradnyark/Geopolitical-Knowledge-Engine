@@ -7,7 +7,7 @@ Move from periodic collection plus manual extraction toward a faster, continuous
 ## Delivered in this implementation
 
 - Six-hourly RSS ingestion with a larger 60–80 item per-run budget.
-- Four additional sources spanning conflict analysis, international broadcast coverage and primary government/intergovernmental reporting.
+- Expanded coverage across conflict research (International Crisis Group), international broadcasting (France 24), central banking (European Central Bank) and primary government statements (White House).
 - Concurrent feed fetching with deterministic round-robin source allocation.
 - Article relevance prioritization so geopolitical stories enter the LLM queue ahead of incidental general-news items.
 - Endpoint-backed scheduled Phase 2 execution, with concurrency capped at four workers and retries for cold starts / temporary capacity errors.
