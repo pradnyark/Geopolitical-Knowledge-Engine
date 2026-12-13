@@ -6,7 +6,7 @@ model:
   max_new_tokens: 1400
 
 analysis:
-  max_articles_per_run: 40
+  max_articles_per_run: 80
   max_workers_endpoint: 2
   max_workers_colab: 1
   min_evidence_quote_chars: 8
