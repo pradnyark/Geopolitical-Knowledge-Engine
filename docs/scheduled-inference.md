@@ -17,3 +17,10 @@ Google Colab's free runtime is interactive and cannot be treated as an always-on
 **Cost:** dedicated endpoints charge while replicas are running. Scaling to zero avoids idle replica charges but introduces cold-start latency. Check the selected instance's current price before creating/enabling the endpoint. The repository intentionally does not provision a paid endpoint automatically.
 
 Until both secrets are configured, the scheduled workflow logs a notice and skips inference. News ingestion continues normally, and the Colab notebook remains available for manual GPU runs.
+
+
+## Recommended model-catalog deployment
+
+Hugging Face currently lists Qwen3-1.7B as a model with an officially supported Inference Endpoints catalog recipe. Select the model from that catalog rather than configuring a generic model manually, and choose the OpenAI-compatible vLLM engine so the scheduled runner can call `/v1/chat/completions`. The current creation page displays a CPU option and an NVIDIA L4 option; L4 is faster but costs more. Treat the price shown during deployment as authoritative because prices can change.
+
+Enable automatic scale-to-zero and minimum replicas 0. Hugging Face documents that endpoints at zero replicas are not billed while idle, but the next request incurs a cold start. The runner has retries for transient 429/502/503/504 responses.
