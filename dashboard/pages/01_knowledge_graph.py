@@ -22,7 +22,13 @@ if not GRAPH_PATH.exists():
     )
     st.stop()
 
-graph = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
+@st.cache_data(ttl=300)
+def load_graph(path, modified_ns, file_size):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+graph = load_graph(
+    str(GRAPH_PATH), GRAPH_PATH.stat().st_mtime_ns, GRAPH_PATH.stat().st_size
+)
 nodes = graph.get("nodes", [])
 edges = graph.get("edges", [])
 metrics = graph.get("metrics", {})
