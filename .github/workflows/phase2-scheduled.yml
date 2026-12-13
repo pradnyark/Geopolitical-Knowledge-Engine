@@ -1,0 +1,80 @@
+name: Scheduled Phase 2 analysis
+
+on:
+  schedule:
+    - cron: "43 */6 * * *" # Staggered after six-hourly collection (UTC)
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Six-hourly ingestion"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scheduled-phase2-analysis
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GKE_HF_ENDPOINT_URL: ${{ secrets.GKE_HF_ENDPOINT_URL }}
+      GKE_HF_TOKEN: ${{ secrets.GKE_HF_TOKEN }}
+      GKE_HF_MODEL_ID: ${{ vars.GKE_HF_MODEL_ID || 'Qwen/Qwen3-1.7B' }}
+      GKE_ANALYSIS_MAX_ARTICLES: ${{ vars.GKE_ANALYSIS_MAX_ARTICLES || '40' }}
+      GKE_ANALYSIS_WORKERS: ${{ vars.GKE_ANALYSIS_WORKERS || '2' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GKE_COMMIT_TOKEN || github.token }}
+          persist-credentials: true
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Check hosted inference configuration
+        id: inference
+        shell: bash
+        run: |
+          if [[ -z "${GKE_HF_ENDPOINT_URL:-}" || -z "${GKE_HF_TOKEN:-}" ]]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Scheduled Phase 2 is configured but skipped: add GKE_HF_ENDPOINT_URL and GKE_HF_TOKEN after creating a Hugging Face Inference Endpoint."
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run scheduled Phase 2 analysis
+        if: ${{ steps.inference.outputs.enabled == 'true' }}
+        run: python scripts/run_scheduled_analysis.py
+
+      - name: Publish analysis results
+        if: ${{ steps.inference.outputs.enabled == 'true' }}
+        env:
+          GKE_COMMIT_TOKEN: ${{ secrets.GKE_COMMIT_TOKEN }}
+        run: |
+          git config user.name "Pradnya K"
+          git config user.email "68370540+pradnyark@users.noreply.github.com"
+          if [ -z "${GKE_COMMIT_TOKEN:-}" ]; then
+            echo "::warning::GKE_COMMIT_TOKEN is not configured. Commit attribution is set, but push authentication uses github-actions[bot]."
+          fi
+          git add data/intelligence data/graph reports/analysis
+          if ! git diff --cached --quiet; then
+            git commit -m "analysis: scheduled Phase 2 extraction"
+            git push origin HEAD:main
+          else
+            echo "No new analysis artifacts to publish."
+          fi
