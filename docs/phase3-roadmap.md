@@ -17,9 +17,9 @@ Move from periodic collection plus manual extraction toward a faster, continuous
 
 ## Scheduling and cost model
 
-GitHub Actions runs ingestion every six hours. Phase 2 is scheduled after ingestion and also runs when a successful ingestion workflow completes. The automation is ready but intentionally skips inference until `GKE_HF_ENDPOINT_URL` and `GKE_HF_TOKEN` are configured.
+GitHub Actions runs ingestion every six hours and starts Phase 2 on a separate six-hour schedule staggered approximately 30 minutes later. This avoids running inference twice for the same collection cycle. The automation intentionally skips inference until `GKE_HF_ENDPOINT_URL` and `GKE_HF_TOKEN` are configured.
 
-The Qwen3-1.7B model is not currently served by Hugging Face's shared Inference Providers. A dedicated Inference Endpoint is required for unattended hosted inference. Enable scale-to-zero on the endpoint so idle time does not accrue replica charges; cold starts are retried by the scheduled runner. Review the selected instance price before enabling this secret. The repository does not create or start a paid endpoint on your behalf.
+Qwen3-1.7B has a supported Hugging Face Inference Endpoints model-catalog recipe. A dedicated Inference Endpoint is required for unattended hosted inference. Enable scale-to-zero on the endpoint so idle time does not accrue replica charges; cold starts are retried by the scheduled runner. Review the selected instance price before enabling this secret. The repository does not create or start a paid endpoint on your behalf.
 
 ## Follow-on Phase 3 work
 
