@@ -1,0 +1,29 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "a10d1138ad192df2c4672d5e",
+  "source_id": "dw-world",
+  "source_name": "Deutsche Welle — English",
+  "url": "https://www.dw.com/en/japan-fans-of-punch-gather-at-zoo-to-mourn-his-death/a-80208832?maca=en-rss-en-all-1573-rdf",
+  "published_at": "2026-12-12T15:49:00+00:00",
+  "title": "Japan: Fans of Punch gather at zoo to mourn his death",
+  "summary": "Hundreds gathered to pay tribute to the young macaque, who touched many around the world with his inseparable orangutan plushie. The news of his death prompted widespread grief in Japan and beyond.",
+  "analyzed_at": "2026-12-13T04:19:41+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Japan",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Japan: Fans of Punch gather at zoo to mourn his death"
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "event_without_verbatim_support"
+    ]
+  }
+}

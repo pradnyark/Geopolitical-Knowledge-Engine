@@ -1,0 +1,27 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "b6229db83b0b59f1e550337b",
+  "source_id": "the-hindu-world",
+  "source_name": "The Hindu — International",
+  "url": "https://www.thehindu.com/news/international/iran-supreme-leader-declines-leading-religious-rank/article71808813.ece",
+  "published_at": "2026-12-12T17:48:45+00:00",
+  "title": "Iran supreme leader declines leading religious rank",
+  "summary": "In Shia Islam a Marja is a senior religious scholar who serves as a source of authority and guidance for ordinary believers",
+  "analyzed_at": "2026-12-13T04:17:06+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Iran",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Iran supreme leader declines leading religious rank"
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": []
+  }
+}

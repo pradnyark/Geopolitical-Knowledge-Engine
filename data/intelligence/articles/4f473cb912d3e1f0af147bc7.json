@@ -1,4 +1,5 @@
 {
+  "extractor_version": "qwen3-high-recall-v2",
   "article_id": "4f473cb912d3e1f0af147bc7",
   "source_id": "iaea",
   "source_name": "IAEA News",
@@ -6,15 +7,21 @@
   "published_at": "2030-11-26T09:00:00+00:00",
   "title": "IAEA Symposium to Explore Latest Advances in Nuclear Energy Research and Development",
   "summary": "The latest developments in nuclear energy research and development (R&amp;D) will be in the spotlight this week at the International Symposium on Nuclear Energy R&amp;D: Advancements and Trends 2026.",
-  "analyzed_at": "2026-12-11T15:02:51+00:00",
+  "analyzed_at": "2026-12-13T04:17:02+00:00",
   "model_id": "Qwen/Qwen3-1.7B",
   "extraction": {
-    "entities": [],
+    "entities": [
+      {
+        "name": "IAEA",
+        "type": "organization",
+        "aliases": [],
+        "description": "International Atomic Energy Agency",
+        "evidence_quote": "IAEA Symposium to Explore Latest Advances in Nuclear Energy Research and Development"
+      }
+    ],
     "events": [],
     "relationships": [],
-    "uncertainties": [
-      "The article does not provide any specific details about events, actors, or locations."
-    ],
+    "uncertainties": [],
     "rejected_items": []
   }
 }

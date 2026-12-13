@@ -1,0 +1,33 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "e1088af07d7463b68c439006",
+  "source_id": "aljazeera-world",
+  "source_name": "Al Jazeera English",
+  "url": "https://www.aljazeera.com/news/2026/12/12/four-killed-in-drone-attack-on-coastguard-hq-in-yemens-aden-authorities?traffic_source=rss",
+  "published_at": "2026-12-12T16:27:37+00:00",
+  "title": "Four killed in drone attack on coastguard HQ in Yemen’s Aden: Authorities",
+  "summary": "Yemen&#039;s army says the Houthis attacked Aden&#039;s al-Tawahi district with three &#039;suicide drones&#039;.",
+  "analyzed_at": "2026-12-13T04:19:34+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Yemen",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Yemen's army says the Houthis attacked Aden's al-Tawahi district with three 'suicide drones'"
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "entity_without_verbatim_support",
+      "entity_without_verbatim_support",
+      "entity_without_verbatim_support",
+      "event_without_verbatim_support",
+      "relationship_without_verbatim_support"
+    ]
+  }
+}

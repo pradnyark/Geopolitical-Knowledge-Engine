@@ -1,0 +1,44 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "19314f510b26331d9e4c143f",
+  "source_id": "the-hindu-world",
+  "source_name": "The Hindu — International",
+  "url": "https://www.thehindu.com/news/international/yemens-houthis-say-55-killed-in-prison-strike/article71808696.ece",
+  "published_at": "2026-12-12T16:59:34+00:00",
+  "title": "Yemen's Houthis say 55 killed in prison strike",
+  "summary": "Al-Masirah TV had released footage of the attack in Saada, the birthplace of the group, showing a small, concrete building that had partly collapsed into rubble and twisted metal",
+  "analyzed_at": "2026-12-13T04:18:11+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Yemen",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Yemen's Houthis say 55 killed in prison strike"
+      },
+      {
+        "name": "Al-Masirah TV",
+        "type": "organization",
+        "aliases": [],
+        "description": "Organization explicitly named in the article",
+        "evidence_quote": "Al-Masirah TV had released footage of the attack in Saada, the birthplace of the group, showing a small, concrete building that had partly collapsed into rubble and twisted metal"
+      },
+      {
+        "name": "Saada",
+        "type": "location",
+        "aliases": [],
+        "description": "Location explicitly named in the article",
+        "evidence_quote": "Al-Masirah TV had released footage of the attack in Saada, the birthplace of the group, showing a small, concrete building that had partly collapsed into rubble and twisted metal"
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "entity_without_verbatim_support",
+      "event_without_verbatim_support"
+    ]
+  }
+}

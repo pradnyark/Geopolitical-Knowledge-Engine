@@ -1,0 +1,37 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "2ec6d36dd19e4d62ac11fffd",
+  "source_id": "the-hindu-world",
+  "source_name": "The Hindu — International",
+  "url": "https://www.thehindu.com/news/international/gazan-infant-delivered-by-c-section-after-israeli-strike-kills-mother-medics-say/article71808630.ece",
+  "published_at": "2026-12-12T16:54:11+00:00",
+  "title": "Gazan infant delivered by C-section after Israeli strike kills mother, medics say",
+  "summary": "The infant, a ‌boy ⁠who has not yet been given a name, suffered a penetrating wound to his back ⁠from shrapnel that pierced his mother’s abdomen, Abu Gharara said.",
+  "analyzed_at": "2026-12-13T04:18:34+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Gazan infant",
+        "type": "location",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Gazan infant delivered by C-section after Israeli strike kills mother, medics say"
+      },
+      {
+        "name": "Israel",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Gazan infant delivered by C-section after Israeli strike kills mother, medics say"
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "entity_without_verbatim_support",
+      "event_without_verbatim_support"
+    ]
+  }
+}

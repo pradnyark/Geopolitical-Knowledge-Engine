@@ -1,0 +1,37 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "3953af2074547a7b48dba540",
+  "source_id": "un-news",
+  "source_name": "UN News",
+  "url": "https://news.un.org/feed/view/en/story/2026/12/1168987",
+  "published_at": "2026-12-12T12:00:00+00:00",
+  "title": "Bringing war-torn Gaza’s historic Firas Market back to life",
+  "summary": "Palestinians of all ages are eagerly anticipating the re-opening of Gaza City’s historic Firas Market, which turned into a waste and debris dump during the devastating two-year-long Hamas-Israel war.",
+  "analyzed_at": "2026-12-13T04:20:58+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Gaza City",
+        "type": "location",
+        "aliases": [],
+        "description": "Location explicitly named in the article",
+        "evidence_quote": "Gaza City’s historic Firas Market"
+      },
+      {
+        "name": "Firas Market",
+        "type": "location",
+        "aliases": [],
+        "description": "Location explicitly named in the article",
+        "evidence_quote": "Gaza City’s historic Firas Market"
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "entity_without_verbatim_support",
+      "event_without_verbatim_support"
+    ]
+  }
+}

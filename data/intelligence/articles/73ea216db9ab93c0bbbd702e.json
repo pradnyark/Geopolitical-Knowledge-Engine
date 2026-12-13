@@ -1,0 +1,36 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "73ea216db9ab93c0bbbd702e",
+  "source_id": "aljazeera-world",
+  "source_name": "Al Jazeera English",
+  "url": "https://www.aljazeera.com/video/newsfeed/2026/12/12/myanmar-nationals-returned-from-malaysia-despite-risks-of-persecution?traffic_source=rss",
+  "published_at": "2026-12-12T16:58:54+00:00",
+  "title": "Myanmar nationals returned from Malaysia despite risks of persecution",
+  "summary": "Malaysia has sent 1,450 Myanmar nationals back to a country where they risk persecution and forced military conscription",
+  "analyzed_at": "2026-12-13T04:18:22+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Malaysia",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Malaysia has sent 1,450 Myanmar nationals back to a country where they risk persecution and forced military conscription"
+      },
+      {
+        "name": "Myanmar",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Myanmar nationals returned from Malaysia despite risks of persecution"
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "event_without_verbatim_support"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "04847fa3fefded079407496b",
+  "source_id": "aljazeera-world",
+  "source_name": "Al Jazeera English",
+  "url": "https://www.aljazeera.com/video/newsfeed/2026/12/12/iran-shuts-down-schools-offices-as-energy-shortage-bites?traffic_source=rss",
+  "published_at": "2026-12-12T17:02:40+00:00",
+  "title": "Iran shuts down schools, offices as energy shortage bites",
+  "summary": "Authorities in Iran closed schools and government offices for the second time in a week.",
+  "analyzed_at": "2026-12-13T04:17:24+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Iran",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Authorities in Iran closed schools and government offices for the second time in a week."
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "event_without_verbatim_support"
+    ]
+  }
+}

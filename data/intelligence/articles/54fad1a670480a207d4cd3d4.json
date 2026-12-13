@@ -1,0 +1,44 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "54fad1a670480a207d4cd3d4",
+  "source_id": "dw-world",
+  "source_name": "Deutsche Welle — English",
+  "url": "https://www.dw.com/en/belgium-prime-minister-bart-de-wever-resigns-over-budget-impasse/a-80209316?maca=en-rss-en-all-1573-rdf",
+  "published_at": "2026-12-12T16:41:00+00:00",
+  "title": "Belgium: Prime Minister Bart de Wever resigns over budget impasse",
+  "summary": "PM Bart de Wever has stepped down over a budget impasse, tendering his government's resignation to King Philippe on Saturday. The king accepted and instructed the coalition government to continue conducting business.",
+  "analyzed_at": "2026-12-13T04:19:03+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Belgium",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Belgium: Prime Minister Bart de Wever resigns over budget impasse"
+      },
+      {
+        "name": "Prime Minister Bart de Wever",
+        "type": "person",
+        "aliases": [],
+        "description": "Person explicitly named in the article",
+        "evidence_quote": "Belgium: Prime Minister Bart de Wever resigns over budget impasse"
+      },
+      {
+        "name": "King Philippe",
+        "type": "person",
+        "aliases": [],
+        "description": "Person explicitly named in the article",
+        "evidence_quote": "Belgium: Prime Minister Bart de Wever resigns over budget impasse PM Bart de Wever has stepped down over a budget impasse, tendering his government's resignation to King Philippe on Saturday."
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "event_without_verbatim_support",
+      "relationship_without_verbatim_support"
+    ]
+  }
+}

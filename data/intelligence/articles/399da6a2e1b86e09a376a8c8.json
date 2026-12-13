@@ -1,0 +1,69 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "399da6a2e1b86e09a376a8c8",
+  "source_id": "the-hindu-world",
+  "source_name": "The Hindu — International",
+  "url": "https://www.thehindu.com/opinion/op-ed/economic-realities-could-transform-india-canada-ties/article71805336.ece",
+  "published_at": "2026-12-11T18:46:09+00:00",
+  "title": "Economic realities could transform India-Canada ties",
+  "summary": "The two countries must turn economic complementarities into a lasting partnership",
+  "analyzed_at": "2026-12-13T04:22:14+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "India",
+        "type": "location",
+        "aliases": [],
+        "description": "A country in South Asia.",
+        "evidence_quote": "Economic realities could transform India-Canada ties"
+      },
+      {
+        "name": "Canada",
+        "type": "location",
+        "aliases": [],
+        "description": "A country in North America.",
+        "evidence_quote": "Economic realities could transform India-Canada ties"
+      }
+    ],
+    "events": [
+      {
+        "title": "Economic realities could transform India-Canada ties",
+        "event_type": "other",
+        "event_date": null,
+        "location": null,
+        "summary": "The two countries must turn economic complementarities into a lasting partnership",
+        "actors": [
+          "Canada",
+          "India"
+        ],
+        "evidence_quote": "Economic realities could transform India-Canada ties"
+      }
+    ],
+    "relationships": [
+      {
+        "subject": "India",
+        "predicate": "LOCATED_IN",
+        "object": "India",
+        "confidence": 0.8,
+        "evidence_quote": "Economic realities could transform India-Canada ties"
+      },
+      {
+        "subject": "Canada",
+        "predicate": "LOCATED_IN",
+        "object": "Canada",
+        "confidence": 0.8,
+        "evidence_quote": "Economic realities could transform India-Canada ties"
+      },
+      {
+        "subject": "India",
+        "predicate": "TRADES_WITH",
+        "object": "Canada",
+        "confidence": 0.8,
+        "evidence_quote": "Economic realities could transform India-Canada ties"
+      }
+    ],
+    "uncertainties": [],
+    "rejected_items": []
+  }
+}

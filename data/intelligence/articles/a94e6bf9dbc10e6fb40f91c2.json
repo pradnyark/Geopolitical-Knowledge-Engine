@@ -1,0 +1,36 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "a94e6bf9dbc10e6fb40f91c2",
+  "source_id": "bbc-world",
+  "source_name": "BBC World",
+  "url": "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss",
+  "published_at": "2026-12-11T18:47:24+00:00",
+  "title": "Zelensky condemns 'insane' Russian strike on bus as Trump and Putin discuss 'Christmas ceasefire'",
+  "summary": "Ukraine's President Volodymyr Zelensky condemns Russia's actions as \"absolutely insane, savage\".",
+  "analyzed_at": "2026-12-13T04:21:50+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Ukraine",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Ukraine's President Volodymyr Zelensky condemns Russia's actions as \"absolutely insane, savage\"."
+      },
+      {
+        "name": "Russia",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Russia's actions as \"absolutely insane, savage\"."
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "event_without_verbatim_support"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "5caee5a1141980cd6d3b1f10",
+  "source_id": "bbc-world",
+  "source_name": "BBC World",
+  "url": "https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss",
+  "published_at": "2026-12-12T17:15:24+00:00",
+  "title": "Belgium's prime minister resigns after failed budget negotiations",
+  "summary": "Bart De Wever quits after months of failed negotiations over the country's budget.",
+  "analyzed_at": "2026-12-13T04:17:16+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Belgium",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Belgium's prime minister resigns after failed budget negotiations"
+      },
+      {
+        "name": "Bart De Wever",
+        "type": "person",
+        "aliases": [],
+        "description": "Person explicitly named in the article",
+        "evidence_quote": "Bart De Wever quits after months of failed negotiations over the country's budget"
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "event_without_verbatim_support"
+    ]
+  }
+}

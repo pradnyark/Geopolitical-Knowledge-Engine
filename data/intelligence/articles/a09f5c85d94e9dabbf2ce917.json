@@ -1,0 +1,52 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "a09f5c85d94e9dabbf2ce917",
+  "source_id": "dw-world",
+  "source_name": "Deutsche Welle — English",
+  "url": "https://www.dw.com/en/what-lgbtq-migrant-and-disability-communities-fear-under-afd/a-80198115?maca=en-rss-en-all-1573-rdf",
+  "published_at": "2026-12-12T15:28:00+00:00",
+  "title": "What LGBTQ+, migrant and disability communities fear under AfD",
+  "summary": "Migrants and refugees have long been targets of the far-right Alternative for Germany party in Saxony-Anhalt. Now, the AfD's policies may also target children with disabilities and LGBTQ+ communities.",
+  "analyzed_at": "2026-12-13T04:20:03+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Alternative for Germany",
+        "type": "organization",
+        "aliases": [],
+        "description": "Far-right political party in Germany",
+        "evidence_quote": "Migrants and refugees have long been targets of the far-right Alternative for Germany party in Saxony-Anhalt."
+      },
+      {
+        "name": "Saxony-Anhalt",
+        "type": "location",
+        "aliases": [],
+        "description": "State in Germany",
+        "evidence_quote": "Migrants and refugees have long been targets of the far-right Alternative for Germany party in Saxony-Anhalt."
+      }
+    ],
+    "events": [
+      {
+        "title": "AfD's policies may target children with disabilities and LGBTQ+ communities",
+        "event_type": "other",
+        "event_date": null,
+        "location": null,
+        "summary": "The AfD's policies may also target children with disabilities and LGBTQ+ communities.",
+        "actors": [],
+        "evidence_quote": "Now, the AfD's policies may also target children with disabilities and LGBTQ+ communities."
+      }
+    ],
+    "relationships": [
+      {
+        "subject": "Alternative for Germany",
+        "predicate": "LOCATED_IN",
+        "object": "Saxony-Anhalt",
+        "confidence": 0.8,
+        "evidence_quote": "Migrants and refugees have long been targets of the far-right Alternative for Germany party in Saxony-Anhalt."
+      }
+    ],
+    "uncertainties": [],
+    "rejected_items": []
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "048a2aa95f3b5188ea5d8a16",
+  "source_id": "bbc-world",
+  "source_name": "BBC World",
+  "url": "https://www.bbc.co.uk/news/articles/cq4gnd3v81dro?at_medium=RSS&at_campaign=rss",
+  "published_at": "2026-12-12T14:21:38+00:00",
+  "title": "One person killed in 'targeted attack on Muslim community' at Milwaukee mosque",
+  "summary": "The 19-year-old suspect, who was fatally shot by an armed individual, wore body armour with a swastika on it.",
+  "analyzed_at": "2026-12-13T04:20:27+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Milwaukee",
+        "type": "location",
+        "aliases": [],
+        "description": "A city in Wisconsin, USA",
+        "evidence_quote": "One person killed in 'targeted attack on Muslim community' at Milwaukee mosque"
+      },
+      {
+        "name": "19-year-old suspect",
+        "type": "person",
+        "aliases": [],
+        "description": "A person suspected of committing a crime",
+        "evidence_quote": "The 19-year-old suspect, who was fatally shot by an armed individual"
+      }
+    ],
+    "events": [
+      {
+        "title": "Targeted attack on Muslim community at Milwaukee mosque",
+        "event_type": "humanitarian",
+        "event_date": null,
+        "location": "Milwaukee",
+        "summary": "One person killed in 'targeted attack on Muslim community' at Milwaukee mosque",
+        "actors": [
+          "19-year-old suspect"
+        ],
+        "evidence_quote": "One person killed in 'targeted attack on Muslim community' at Milwaukee mosque"
+      }
+    ],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "relationship_without_verbatim_support",
+      "relationship_without_verbatim_support"
+    ]
+  }
+}

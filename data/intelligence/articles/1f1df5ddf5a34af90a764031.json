@@ -1,0 +1,32 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "1f1df5ddf5a34af90a764031",
+  "source_id": "aljazeera-world",
+  "source_name": "Al Jazeera English",
+  "url": "https://www.aljazeera.com/news/2026/12/11/prince-harry-meghan-modi-and-altman-named-in-massive-passport-data-leak?traffic_source=rss",
+  "published_at": "2026-12-11T18:50:38+00:00",
+  "title": "Prince Harry, Meghan, Modi and Altman named in massive passport data leak",
+  "summary": "UK gov&#039;t investigating claims that flaws in immigration systems in six countries let hacker access passport details.",
+  "analyzed_at": "2026-12-13T04:21:39+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [],
+    "events": [
+      {
+        "title": "Passport data leak",
+        "event_type": "other",
+        "event_date": null,
+        "location": null,
+        "summary": "Massive passport data leak involving Prince Harry, Meghan, Modi and Altman",
+        "actors": [],
+        "evidence_quote": "Prince Harry, Meghan, Modi and Altman named in massive passport data leak"
+      }
+    ],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "entity_without_verbatim_support",
+      "relationship_without_verbatim_support"
+    ]
+  }
+}

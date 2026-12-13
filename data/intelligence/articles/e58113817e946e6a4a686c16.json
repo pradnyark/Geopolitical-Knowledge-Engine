@@ -1,0 +1,33 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "e58113817e946e6a4a686c16",
+  "source_id": "bbc-world",
+  "source_name": "BBC World",
+  "url": "https://www.bbc.co.uk/news/articles/cjr4g9q5k1eko?at_medium=RSS&at_campaign=rss",
+  "published_at": "2026-12-12T13:56:31+00:00",
+  "title": "Ex-Catalan president renews independence call after returning to Spain from exile",
+  "summary": "Carles Puigdemont fled to Belgium to avoid arrest after his regional government organised an independence referendum in 2017.",
+  "analyzed_at": "2026-12-13T04:20:45+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Spain",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Ex-Catalan president renews independence call after returning to Spain from exile"
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "entity_without_verbatim_support",
+      "entity_without_verbatim_support",
+      "entity_without_verbatim_support",
+      "event_without_verbatim_support",
+      "relationship_without_verbatim_support"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "36ec78748302b8e7f8f54a83",
+  "source_id": "the-hindu-world",
+  "source_name": "The Hindu — International",
+  "url": "https://www.thehindu.com/news/international/pakistan-warns-us-of-threat-from-25-militant-groups-operating-from-afghanistan/article71808636.ece",
+  "published_at": "2026-12-12T17:01:34+00:00",
+  "title": "Pakistan warns U.S. of threat from 25 militant groups operating from Afghanistan",
+  "summary": "The meeting came a day after the United States and Pakistan held their first in-person political consultations in nearly a decade.",
+  "analyzed_at": "2026-12-13T04:17:41+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Pakistan",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Pakistan warns U.S. of threat from 25 militant groups operating from Afghanistan"
+      },
+      {
+        "name": "United States",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "The United States and Pakistan held their first in-person political consultations in nearly a decade"
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "event_without_verbatim_support",
+      "relationship_without_verbatim_support"
+    ]
+  }
+}

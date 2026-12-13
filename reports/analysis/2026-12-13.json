@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "date_utc": "2026-12-13",
+  "run_status": "completed_with_errors",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "articles_attempted_this_run": 25,
+  "articles_processed_this_run": 22,
+  "articles_failed_this_run": 3,
+  "articles_analyzed_total": 35,
+  "articles_with_supported_extraction_total": 35,
+  "articles_with_no_supported_extraction_total": 0,
+  "pending_articles": 154,
+  "newest_selected_published_at": "2030-11-26T17:05:00+00:00",
+  "oldest_selected_published_at": "2026-12-11T18:44:23+00:00",
+  "graph_metrics": {
+    "nodes": 55,
+    "edges": 5,
+    "connected_components": 50,
+    "isolated_nodes": 45,
+    "average_degree": 0.18181818181818182,
+    "maximum_degree": 1,
+    "density": 0.003367003367003367,
+    "nodes_by_type": {
+      "country": 24,
+      "location": 11,
+      "person": 7,
+      "organization": 5,
+      "event": 8
+    },
+    "edges_by_predicate": {
+      "LOCATED_IN": 1,
+      "INVOLVES": 4
+    }
+  },
+  "failures": [
+    {
+      "article_id": "65172284215952006a869347",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships after the initial prompt and targeted retry for an article with 112 characters of source text.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 338, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships after the initial prompt and targeted retry for an article with 112 characters of source text.\n",
+      "raw_response_previews": [
+        "{\"entities\": [], \"events\": [], \"relationships\": [], \"uncertainties\": []}",
+        "{\n  \"entities\": [],\n  \"events\": [],\n  \"relationships\": [],\n  \"uncertainties\": []\n}"
+      ]
+    },
+    {
+      "article_id": "d2661624450b5fceec549fb0",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships after the initial prompt and targeted retry for an article with 190 characters of source text.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 338, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships after the initial prompt and targeted retry for an article with 190 characters of source text.\n",
+      "raw_response_previews": [
+        "{\n  \"entities\": [],\n  \"events\": [],\n  \"relationships\": [],\n  \"uncertainties\": []\n}",
+        "{\n  \"entities\": [],\n  \"events\": [],\n  \"relationships\": [],\n  \"uncertainties\": []\n}"
+      ]
+    },
+    {
+      "article_id": "010bdd45a5e3f6894a50967b",
+      "error_type": "ValueError",
+      "error": "ValueError: The model returned zero supported entities, events and relationships after the initial prompt and targeted retry for an article with 344 characters of source text.",
+      "traceback": "Traceback (most recent call last):\n  File \"/content/Geopolitical-Knowledge-Engine/intelligence/runner.py\", line 338, in run_analysis\n    raise ValueError(\n    ...<4 lines>...\n    )\nValueError: The model returned zero supported entities, events and relationships after the initial prompt and targeted retry for an article with 344 characters of source text.\n",
+      "raw_response_previews": [
+        "{\"entities\": [], \"events\": [], \"relationships\": [], \"uncertainties\": []}",
+        "{\n  \"entities\": [],\n  \"events\": [],\n  \"relationships\": [],\n  \"uncertainties\": []\n}"
+      ]
+    }
+  ]
+}

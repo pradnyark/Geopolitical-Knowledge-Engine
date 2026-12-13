@@ -1,0 +1,29 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "4f82833665d5b130972e3792",
+  "source_id": "bbc-world",
+  "source_name": "BBC World",
+  "url": "https://www.bbc.co.uk/news/articles/crjeqjz25z27o?at_medium=RSS&at_campaign=rss",
+  "published_at": "2026-12-12T16:46:40+00:00",
+  "title": "Serbia explosion survivors describe waking to screams and blasts rocking homes",
+  "summary": "At least 11 people have been killed and more than 1,600 injured by blasts at an explosives factory, a local official has said.",
+  "analyzed_at": "2026-12-13T04:18:43+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Serbia",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Serbia explosion survivors describe waking to screams and blasts rocking homes"
+      }
+    ],
+    "events": [],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "event_without_verbatim_support"
+    ]
+  }
+}

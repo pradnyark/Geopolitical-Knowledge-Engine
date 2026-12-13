@@ -1,0 +1,41 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "f979065206abc36f93bece84",
+  "source_id": "aljazeera-world",
+  "source_name": "Al Jazeera English",
+  "url": "https://www.aljazeera.com/video/upfront/2026/12/12/ben-mckenzie-inside-the-multibillion-dollar-crypto-gamble?traffic_source=rss",
+  "published_at": "2026-12-12T17:00:00+00:00",
+  "title": "Ben McKenzie: Inside the multibillion-dollar crypto gamble",
+  "summary": "Marc Lamont Hill speaks to actor Ben McKenzie about cryptocurrency, prediction markets and political influence.",
+  "analyzed_at": "2026-12-13T04:17:54+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Ben McKenzie",
+        "type": "person",
+        "aliases": [],
+        "description": "Actor and author",
+        "evidence_quote": "Marc Lamont Hill speaks to actor Ben McKenzie about cryptocurrency, prediction markets and political influence."
+      }
+    ],
+    "events": [
+      {
+        "title": "Interview with Ben McKenzie",
+        "event_type": "diplomacy",
+        "event_date": null,
+        "location": null,
+        "summary": "Marc Lamont Hill speaks to actor Ben McKenzie about cryptocurrency, prediction markets and political influence.",
+        "actors": [
+          "Ben McKenzie"
+        ],
+        "evidence_quote": "Marc Lamont Hill speaks to actor Ben McKenzie about cryptocurrency, prediction markets and political influence."
+      }
+    ],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "relationship_without_verbatim_support"
+    ]
+  }
+}

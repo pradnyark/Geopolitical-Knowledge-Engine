@@ -1,0 +1,49 @@
+{
+  "extractor_version": "qwen3-high-recall-v2",
+  "article_id": "d2508c32f3eef2740c9813fd",
+  "source_id": "reliefweb",
+  "source_name": "ReliefWeb",
+  "url": "https://reliefweb.int/report/haiti/latinoamerica-y-el-caribe-resumen-de-situacion-semanal-al-11-de-diciembre-2026",
+  "published_at": "2026-12-11T18:44:23+00:00",
+  "title": "Haiti: Latinoamérica y El Caribe Resumen de Situación Semanal al 11 de diciembre 2026",
+  "summary": "<div class=\"tag country\">Countries: Haiti, Ecuador, Guatemala, Mexico, Paraguay, Peru</div> <div class=\"tag source\">Source: UN Office for the Coordination of Humanitarian Affairs</div> <p><img alt=\"alt\" src=\"https://reliefweb.int/sites/default/files/styles/thumbnail/public/previews/43/c5/43c5abde-7bf9-4ffe-9877-9b06bed93585.png\" /></p> <p>Please refer to the attached Infographic.</p> <p><strong>CIFRAS CLAVE</strong></p> <ul><li>2,5K personas desplazadas en Carrefour y Puerto Príncipe, Haití, des",
+  "analyzed_at": "2026-12-13T04:22:32+00:00",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "extraction": {
+    "entities": [
+      {
+        "name": "Guatemala",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Guatemala"
+      },
+      {
+        "name": "Paraguay",
+        "type": "country",
+        "aliases": [],
+        "description": "Country explicitly named in the article",
+        "evidence_quote": "Paraguay"
+      }
+    ],
+    "events": [
+      {
+        "title": "Haiti: Latinoamérica y El Caribe Resumen de Situación Semanal al 11 de diciembre 2026",
+        "event_type": "humanitarian",
+        "event_date": null,
+        "location": null,
+        "summary": "The reported action, limited to what the text states.",
+        "actors": [],
+        "evidence_quote": "Haiti: Latinoamérica y El Caribe Resumen de Situación Semanal al 11 de diciembre 2026"
+      }
+    ],
+    "relationships": [],
+    "uncertainties": [],
+    "rejected_items": [
+      "entity_without_verbatim_support",
+      "entity_without_verbatim_support",
+      "entity_without_verbatim_support",
+      "entity_without_verbatim_support"
+    ]
+  }
+}
