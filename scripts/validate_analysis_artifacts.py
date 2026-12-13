@@ -2,6 +2,8 @@ import json
 import sys
 from pathlib import Path
 
+from intelligence.text import clean_article_text
+
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSES = ROOT / "data/intelligence/articles"
 GRAPH = ROOT / "data/graph/graph.json"
@@ -41,7 +43,11 @@ def main():
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
             extraction = record["extraction"]
-            source_text = normalized(record.get("title", "") + " " + record.get("summary", ""))
+            source_text = normalized(
+                clean_article_text(record.get("title", ""))
+                + " "
+                + clean_article_text(record.get("summary", ""))
+            )
             entities = {e["name"].casefold() for e in extraction.get("entities", [])}
             for entity in extraction.get("entities", []):
                 quote = normalized(entity.get("evidence_quote"))
