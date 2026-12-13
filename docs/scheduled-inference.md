@@ -9,7 +9,7 @@ Google Colab's free runtime is interactive and cannot be treated as an always-on
    - `GKE_HF_ENDPOINT_URL`: endpoint base URL, e.g. `https://<name>.<region>.endpoints.huggingface.cloud`.
    - `GKE_HF_TOKEN`: Hugging Face token.
 5. Optionally add repository Actions variables:
-   - `GKE_ANALYSIS_MAX_ARTICLES`: default 40 (maximum 100).
+   - `GKE_ANALYSIS_MAX_ARTICLES`: default 80 (maximum 100).
    - `GKE_ANALYSIS_WORKERS`: default 2 (maximum 4).
    - `GKE_HF_MODEL_ID`: default `Qwen/Qwen3-1.7B`.
 6. Check the **Scheduled Phase 2 analysis** workflow. It runs every six hours and after successful six-hourly ingestion.
