@@ -106,7 +106,7 @@ def main():
         return 0
 
     model_id = os.environ.get("GKE_HF_MODEL_ID", "Qwen/Qwen3-1.7B")
-    max_articles = max(1, min(100, int(os.environ.get("GKE_ANALYSIS_MAX_ARTICLES", "40"))))
+    max_articles = max(1, min(100, int(os.environ.get("GKE_ANALYSIS_MAX_ARTICLES", "80"))))
     workers = max(1, min(4, int(os.environ.get("GKE_ANALYSIS_WORKERS", "2"))))
     articles = load_articles_from_parquet("data/processed")
     print(f"Archive articles loaded: {len(articles)}", flush=True)
