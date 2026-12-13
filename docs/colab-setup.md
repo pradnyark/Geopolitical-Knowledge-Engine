@@ -42,7 +42,7 @@ The notebook reads the secret through Colab's userdata interface. It does not sa
 
 ## 5. Configure automatic GitHub commits under your profile
 
-Daily ingestion and weekly RSS health reports are committed by GitHub Actions. To have those commits pushed using your GitHub account rather than the default `github-actions[bot]` token:
+Six-hourly ingestion and weekly RSS health reports are committed by GitHub Actions. To have those commits pushed using your GitHub account rather than the default `github-actions[bot]` token:
 
 1. Open this repository on GitHub and go to **Settings → Secrets and variables → Actions**.
 2. Click **New repository secret**.
@@ -63,13 +63,13 @@ The notebook will:
 2. Install project requirements and Transformers.
 3. Load Qwen/Qwen3-1.7B using FP16 on GPU.
 4. Read article metadata and snippets from the Phase 1 Parquet archive.
-5. Analyze up to 25 unprocessed articles on GPU (3 on CPU).
+5. Analyze up to 40 unprocessed articles on T4 GPU (3 on CPU).
 6. Validate extracted entities, events and relationships against exact source quotations.
 7. Rebuild the cumulative graph and graph metrics.
 8. Publish per-article JSON, graph JSON/JSONL and analysis reports to main.
 9. Trigger GitHub Actions tests and graph/evidence validation when the new files are pushed.
 
-The model processes articles sequentially, so it does not need 25 articles resident in GPU memory at once. The runner writes each completed article analysis separately. If a Colab runtime disconnects, rerun the notebook; previously completed article IDs are skipped.
+The model processes articles sequentially, so it does not need the full run's articles resident in GPU memory at once. The runner writes each completed article analysis separately. If a Colab runtime disconnects, rerun the notebook; previously completed article IDs are skipped.
 
 ## 7. Check the published results
 
@@ -87,7 +87,7 @@ The first run uses the currently archived Phase 1 Parquet files. It does not rec
 
 **Model generation or validation errors:** inspect the canary output and the `failures` array in `reports/analysis/YYYY-MM-DD.json`. Each failure includes an exception type and diagnostic traceback. The previous 2026-12-09 report predates this diagnostic format and stored blank error messages, so it cannot identify its original exception. The notebook must be rerun in Colab to retry failed article IDs; failed attempts are not marked as analyzed.
 
-**Out of memory:** restart the runtime, confirm it is using a T4, and reduce batch_size in the analysis cell to 5–10. This notebook runs one article at a time; batch_size is a per-run article cap, not a model batch size.
+**Out of memory:** restart the runtime, confirm it is using a T4, and reduce batch_size in the analysis cell to 10–20. This notebook runs one article at a time; batch_size is a per-run article cap, not a model batch size.
 
 **Colab session disconnects:** completed per-article JSON files remain in the Colab runtime until it is deleted. Publish before the session expires. Rerunning a fresh runtime starts again from the latest Parquet and already-published analysis artifacts.
 
@@ -109,3 +109,14 @@ The Colab base image may preinstall Diffusers 0.43 and Gradio 6.x. Their current
 ### Targeted retry after an empty model answer
 
 If Qwen returns valid JSON but all three fact arrays are empty for a substantive snippet, the runner now sends one shorter, task-focused retry prompt to the same model before recording a failure. If both attempts still yield no evidence-supported facts, the report includes previews of both raw responses so the next diagnosis can distinguish model under-extraction from evidence-validation rejection.
+
+
+## Phase 3 throughput and unattended operation
+
+The GitHub Actions collector is now scheduled every six hours (four cycles per day) with a per-cycle candidate budget of 60–80 records. RSS requests use eight concurrent workers, but results are consumed in configured source order before round-robin allocation so a high-volume feed cannot monopolize the run. Four additional feeds are included; the RSS source-health workflow checks their status after the change is deployed.
+
+The Colab notebook remains the manual local-GPU path. Free Colab is not a guaranteed scheduler. For unattended Phase 2, the repository now includes a scheduled Hugging Face Inference Endpoint runner. Configure the endpoint secrets described in [the scheduled inference guide](scheduled-inference.md). Without those secrets, the workflow intentionally skips inference and collection continues normally.
+
+The Phase 2 runner prioritizes geopolitical topic relevance and supports bounded concurrency for a hosted endpoint. Its Colab default remains one worker to avoid GPU memory contention. Each run is saved under `reports/analysis/runs/`; the root daily report is retained for dashboard compatibility.
+
+The new Event Timeline page reports event dates where explicitly stated, first-seen publication time, distinct publisher count and evidence URLs. Publisher count is a coverage indicator, not proof that reports are independent or correct.

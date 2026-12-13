@@ -25,3 +25,12 @@ def test_streamlit_analysis_status_page_executes_without_exception():
     ).run()
     assert not app.exception, [item.message for item in app.exception]
     assert any("LLM Analysis Status" in item.value for item in app.title)
+
+
+
+def test_streamlit_event_timeline_page_executes_without_exception():
+    app = AppTest.from_file(
+        ROOT / "dashboard/pages/03_event_timeline.py", default_timeout=30
+    ).run()
+    assert not app.exception, [item.message for item in app.exception]
+    assert any("Event Timeline" in item.value for item in app.title)

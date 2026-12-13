@@ -326,3 +326,75 @@ def test_empty_retry_failure_report_keeps_both_raw_previews(tmp_path):
     assert len(failure["raw_response_previews"]) == 2
     assert "entities" in failure["raw_response_previews"][0]
     assert "entities" in failure["raw_response_previews"][1]
+
+
+
+def test_analysis_priority_ranks_geopolitical_topic_articles_first():
+    from intelligence.runner import _analysis_priority
+
+    base = _article("topic", "2026-12-13T10:00:00+00:00")
+    unrelated = {**base, "title": "Internet-famous monkey visits a zoo", "topics": ""}
+    diplomatic = {
+        **base, "title": "Foreign ministers agree to a security framework",
+        "topics": "diplomacy,conflict_security"
+    }
+    assert _analysis_priority(diplomatic) > _analysis_priority(unrelated)
+
+
+def test_analysis_run_writes_immutable_run_snapshot(tmp_path):
+    article = _article("run-history", "2026-12-10T08:00:00+00:00")
+    quote = "India and Japan signed a new trade agreement"
+    payload = {
+        "entities": [
+            {"name": "India", "type": "country", "aliases": [], "description": "", "evidence_quote": quote},
+            {"name": "Japan", "type": "country", "aliases": [], "description": "", "evidence_quote": quote}
+        ],
+        "events": [{
+            "title": "India-Japan agreement", "event_type": "trade", "event_date": None,
+            "location": None, "summary": "India and Japan signed an agreement.",
+            "actors": ["India", "Japan"], "evidence_quote": quote
+        }],
+        "relationships": [], "uncertainties": []
+    }
+    result = run_analysis(
+        [article], lambda _prompt: json.dumps(payload),
+        output_root=tmp_path, max_articles=1
+    )
+    history = list((tmp_path / "reports/analysis/runs").glob("*.json"))
+    assert len(history) == 1
+    saved = json.loads(history[0].read_text(encoding="utf-8"))
+    assert saved["run_at_utc"] == result["run_at_utc"]
+
+
+def test_event_corroboration_counts_distinct_sources(tmp_path):
+    from intelligence.runner import rebuild_graph
+
+    quote = "India and Japan signed a new trade agreement"
+    analyses = []
+    for article_id, source_id, source_name, published_at in [
+        ("a1", "source-a", "Source A", "2026-12-10T08:00:00+00:00"),
+        ("a2", "source-b", "Source B", "2026-12-10T09:00:00+00:00"),
+    ]:
+        analyses.append({
+            "article_id": article_id, "source_id": source_id, "source_name": source_name,
+            "url": f"https://example.org/{article_id}", "published_at": published_at,
+            "extraction": {
+                "entities": [
+                    {"name": "India", "type": "country", "aliases": [], "description": "", "evidence_quote": quote},
+                    {"name": "Japan", "type": "country", "aliases": [], "description": "", "evidence_quote": quote}
+                ],
+                "events": [{
+                    "title": "India-Japan trade agreement", "event_type": "trade",
+                    "event_date": None, "location": None,
+                    "summary": "The countries signed a trade agreement.",
+                    "actors": ["India", "Japan"], "evidence_quote": quote
+                }],
+                "relationships": [], "uncertainties": []
+            }
+        })
+    graph = rebuild_graph(analyses, tmp_path)
+    event_nodes = [node for node in graph["nodes"] if node["type"] == "event"]
+    assert len(event_nodes) == 1
+    assert event_nodes[0]["source_count"] == 2
+    assert event_nodes[0]["source_names"] == ["Source A", "Source B"]
+    assert event_nodes[0]["first_reported_at"] == "2026-12-10T08:00:00+00:00"

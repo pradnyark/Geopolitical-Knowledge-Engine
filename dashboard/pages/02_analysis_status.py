@@ -35,10 +35,20 @@ d.metric("Graph edges", metrics.get("edges", 0))
 
 run_status = latest.get("run_status", "legacy report")
 st.write(f"**Latest analysis date (UTC):** {latest.get('date_utc', 'unknown')}")
+if latest.get("run_at_utc"):
+    st.write(f"**Latest run timestamp (UTC):** {latest['run_at_utc']}")
 st.write(f"**Run status:** {run_status}")
 st.write(f"**Model:** {latest.get('model_id', 'unknown')}")
 st.write(f"**Pending in loaded archive:** {latest.get('pending_articles', 'unknown')}")
 st.write(f"**Failures in latest run:** {latest.get('articles_failed_this_run', 0)}")
+run_metrics = latest.get("run_metrics", {})
+if run_metrics:
+    st.write(
+        "**Extracted this run —** "
+        f"Entities: {run_metrics.get('entities', 0)} · "
+        f"Events: {run_metrics.get('events', 0)} · "
+        f"Relationships: {run_metrics.get('relationships', 0)}"
+    )
 
 if metrics.get("nodes", 0) == 0 and latest.get("articles_analyzed_total", 0) == 0:
     st.error(

@@ -1,14 +1,22 @@
 model:
   id: "Qwen/Qwen3-1.7B"
   license: "Apache-2.0"
-  runtime: "Google Colab"
-  max_new_tokens: 1000
+  local_runtime: "Google Colab"
+  scheduled_runtime: "Hugging Face Inference Endpoint (optional)"
+  max_new_tokens: 1400
 
 analysis:
-  max_articles_per_run: 25
+  max_articles_per_run: 80
+  max_workers_endpoint: 2
+  max_workers_colab: 1
   min_evidence_quote_chars: 8
   skip_articles_without_text: true
   allow_forecasting: false
+
+scheduling:
+  cadence_hours: 6
+  endpoint_url_secret: "GKE_HF_ENDPOINT_URL"
+  endpoint_token_secret: "GKE_HF_TOKEN"
 
 storage:
   article_analyses: "data/intelligence/articles"
