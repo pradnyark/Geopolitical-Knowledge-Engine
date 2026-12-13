@@ -121,7 +121,7 @@ See [the step-by-step Colab/T4 setup guide](docs/colab-setup.md) for GPU selecti
 The RSS pool combines independent international newsrooms, conflict research organizations and primary institutional sources. Current groups include:
 
 - **International reporting:** BBC World, Al Jazeera English, Deutsche Welle, France 24, The Guardian World and The Hindu International.
-- **Primary institutions and research:** UN News, UN Geneva, IAEA, World Trade Organization, EU Council/Consilium, NATO, US Department of State, SIPRI and WHO Africa; conflict research includes International Crisis Group.
+- **Primary institutions and research:** UN News, UN Geneva, IAEA, World Trade Organization, EU Council/Consilium, European Central Bank, White House, SIPRI and WHO Africa; conflict research includes International Crisis Group.
 - **Humanitarian reporting:** ReliefWeb.
 - **Discovery:** GDELT DOC API, currently disabled while its endpoint returns repeated HTTP 429 rate-limit responses.
 
@@ -148,7 +148,7 @@ The health check reads URLs from `config/sources.yaml`; it does not download com
 
 - News collection runs every six hours through GitHub Actions (four cycles per day). Each cycle targets 60–80 RSS records.
 - RSS feed requests execute concurrently with eight workers while the final allocation remains round-robin by source.
-- Four sources have been added: International Crisis Group, France 24, NATO and US Department of State. The source-health workflow checks availability and freshness.
+- The Phase 3 pool includes International Crisis Group and France 24; the failed NATO and State Department feed URLs were replaced with working European Central Bank and White House feeds after the first live health check.
 - Phase 2 ranks geopolitical topics ahead of incidental general-news stories, writes immutable analysis run history and supports bounded parallel calls to hosted inference.
 - The dashboard caches Parquet and graph snapshots for five minutes and adds an Event Timeline page with first-reported time, source coverage counts and evidence links.
 - Free Colab remains the manual local-GPU route. Scheduled Qwen analysis requires a dedicated Hugging Face Inference Endpoint; see [the setup guide](docs/scheduled-inference.md). The workflow safely skips LLM inference until its endpoint secrets are configured.
