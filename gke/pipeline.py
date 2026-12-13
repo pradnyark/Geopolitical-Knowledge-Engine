@@ -11,7 +11,8 @@ from .storage import save_articles, database_stats, parquet_archive_stats
 
 def choose_budget(settings, seed=None):
     cfg = settings.get("collection", {})
-    low, high = int(cfg.get("daily_budget_min", 25)), int(cfg.get("daily_budget_max", 60))
+    low = int(cfg.get("run_budget_min", cfg.get("daily_budget_min", 25)))
+    high = int(cfg.get("run_budget_max", cfg.get("daily_budget_max", 60)))
     if low < 0 or high < low:
         raise ValueError("Invalid daily budget range")
     rng = random.Random(seed)
@@ -52,8 +53,11 @@ def run_pipeline(config_dir="config", seed=None):
     runtime_database = database_stats(database)
     archive = parquet_archive_stats(parquet_dir)
     report = {
-        "date_utc": now.date().isoformat(), "budget": budget,
+        "date_utc": now.date().isoformat(),
+        "run_at_utc": now.replace(microsecond=0).isoformat(),
+        "run_budget": budget, "budget": budget,
         "collected": len(articles), "inserted": inserted, "errors": errors,
+        "source_count_configured": len(sources.get("rss", {}).get("feeds", []) or []),
         "database": runtime_database,
         "archive": archive,
         "topics": {}, "source_coverage": source_counts,
@@ -63,12 +67,20 @@ def run_pipeline(config_dir="config", seed=None):
             report["topics"][topic] = report["topics"].get(topic, 0) + 1
     report_dir = Path(storage.get("reports_dir", "reports/daily"))
     report_dir.mkdir(parents=True, exist_ok=True)
+    serialized_report = json.dumps(report, indent=2)
+    # Preserve the daily latest file for existing readers and an immutable
+    # snapshot for each six-hour ingestion cycle.
     (report_dir / f"{now.date().isoformat()}.json").write_text(
-        json.dumps(report, indent=2), encoding="utf-8"
+        serialized_report, encoding="utf-8"
     )
+    run_dir = report_dir / "runs"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    run_stamp = now.strftime("%Y-%m-%dT%H-%M-%SZ")
+    (run_dir / f"{run_stamp}.json").write_text(serialized_report, encoding="utf-8")
     lines = [
         f"# Daily ingestion report — {now.date().isoformat()}", "",
-        f"- Randomized budget: **{budget}**",
+        f"- Run timestamp (UTC): **{report['run_at_utc']}**",
+        f"- Per-run collection budget: **{budget}**",
         f"- Articles collected today: **{len(articles)}**",
         f"- New records inserted into this run's DuckDB: **{inserted}**",
         f"- Total unique Parquet archive records: **{archive['articles']}**",
@@ -86,5 +98,7 @@ def run_pipeline(config_dir="config", seed=None):
     lines += ["", "## Source errors", ""]
     lines += [f"- {e['source']}: {e['error']}" for e in errors] or ["- None reported."]
     lines += ["", "> Topic tags are keyword-based triage labels, not LLM analysis or verified event classifications."]
-    (report_dir / f"{now.date().isoformat()}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    markdown = "\n".join(lines) + "\n"
+    (report_dir / f"{now.date().isoformat()}.md").write_text(markdown, encoding="utf-8")
+    (run_dir / f"{run_stamp}.md").write_text(markdown, encoding="utf-8")
     return report
