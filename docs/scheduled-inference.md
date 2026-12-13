@@ -24,3 +24,8 @@ Until both secrets are configured, the scheduled workflow logs a notice and skip
 Hugging Face currently lists Qwen3-1.7B as a model with an officially supported Inference Endpoints catalog recipe. Select the model from that catalog rather than configuring a generic model manually, and choose the OpenAI-compatible vLLM engine so the scheduled runner can call `/v1/chat/completions`. The current creation page displays a CPU option and an NVIDIA L4 option; L4 is faster but costs more. Treat the price shown during deployment as authoritative because prices can change.
 
 Enable automatic scale-to-zero and minimum replicas 0. Hugging Face documents that endpoints at zero replicas are not billed while idle, but the next request incurs a cold start. The runner has retries for transient 429/502/503/504 responses.
+
+
+## RSS source-health follow-up
+
+The first post-Phase-3 source-health scan found the configured NATO legacy RSS URL returned HTTP 404 and the U.S. State Department RSS URL returned HTTP 403. Those two entries have been replaced with the European Central Bank press-release feed (`https://www.ecb.europa.eu/rss/press.html`) and the White House Briefings & Statements feed (`https://www.whitehouse.gov/briefings-statements/feed/`). The source-health HTTP timeout is now 30 seconds to reduce false failures on slower services such as ReliefWeb. This does not guarantee ReliefWeb will respond; the next live source-health report will confirm.
