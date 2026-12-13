@@ -26,7 +26,7 @@ python -m gke.cli run
 streamlit run dashboard/app.py
 ```
 
-No API credentials are needed for Phase 1. The default daily budget is randomized between 25 and 60 records. Set a seed with `--seed` for reproducibility.
+No API credentials are needed for Phase 1. Phase 3 targets 60–80 candidate records per six-hour collection cycle (four cycles per day); feed results are deduplicated and distributed round-robin by publisher.
 
 ## Data and source policy
 
@@ -46,7 +46,7 @@ Open `notebooks/phase1_colab.ipynb` in Google Colab to run the same Phase 1 pipe
 
 ## Automation
 
-`.github/workflows/daily-ingestion.yml` runs daily and supports manual dispatch. `.github/workflows/tests.yml` runs tests on pushes and pull requests. The daily workflow commits reports and small processed metadata datasets only. It does not commit the DuckDB working database or raw article bodies. For commits to be pushed using your GitHub identity (rather than the default Actions token), add a repository Actions secret named `GKE_COMMIT_TOKEN` containing a fine-grained token with Contents read/write access. Scheduled ingestion and source-health commits use the GitHub profile identity `Pradnya K` / `68370540+pradnyark@users.noreply.github.com`.
+`.github/workflows/daily-ingestion.yml` runs every six hours and supports manual dispatch. `.github/workflows/tests.yml` runs tests on pushes and pull requests. The daily workflow commits reports and small processed metadata datasets only. It does not commit the DuckDB working database or raw article bodies. For commits to be pushed using your GitHub identity (rather than the default Actions token), add a repository Actions secret named `GKE_COMMIT_TOKEN` containing a fine-grained token with Contents read/write access. Scheduled ingestion and source-health commits use the GitHub profile identity `Pradnya K` / `68370540+pradnyark@users.noreply.github.com`.
 
 ## Dashboard
 
@@ -61,13 +61,13 @@ This repository retains its existing GNU General Public License v3.0 in `LICENSE
 Phase 2 adds a Colab-run LLM analysis path and a cumulative, provenance-aware knowledge graph.
 
 - Model: Qwen3-1.7B (Apache-2.0 model license; see the model card).
-- Runtime: Google Colab + Transformers. The model is not invoked from GitHub Actions.
+- Runtime: Google Colab + Transformers for manual GPU runs; scheduled runs are supported through an optional dedicated Hugging Face Inference Endpoint.
 - Extraction: named entities, reported events, and explicitly stated entity relationships.
 - Validation: every accepted entity/event/relationship must carry a verbatim quote from the archived article title or feed snippet. Relationship endpoints must also appear in that quote.
 - Resolution: stable entity IDs, conservative alias matching, repeat-event grouping by normalized title/date, and evidence aggregation across sources.
 - Graph: nodes, edges, connected components, degree, density, isolated nodes, entity types, and relationship types.
 - Outputs: per-article JSON, aggregate JSONL files, graph JSON, and daily Markdown/JSON analysis reports.
-- Dashboard: Knowledge Graph Explorer and LLM Analysis Status pages.
+- Dashboard: Knowledge Graph Explorer, LLM Analysis Status, and Event Timeline pages with publisher-level evidence coverage.
 
 ### Run Phase 2 in Colab
 
@@ -76,7 +76,7 @@ Open [Phase 2 Colab notebook](https://colab.research.google.com/github/pradnyark
 1. Select a GPU runtime if Colab offers one.
 2. Add a Colab secret named `GITHUB_TOKEN` with a fine-grained token restricted to this repository and the **Contents: Read and write** permission. To publish scheduled commits from GitHub Actions under your GitHub profile too, add the same token as a repository Actions secret named `GKE_COMMIT_TOKEN` (Settings → Secrets and variables → Actions).
 3. Run all notebook cells. It loads the Parquet archive, analyzes up to 25 unprocessed articles when a GPU is present (3 on CPU), rebuilds the cumulative graph, and commits only analysis outputs and reports to `main`.
-4. A push of analysis artifacts triggers `.github/workflows/validate-intelligence.yml`, which runs tests and checks evidence/graph integrity.
+4. A push of analysis artifacts triggers `.github/workflows/validate-intelligence.yml`, which runs tests and checks evidence/graph integrity. For unattended scheduled extraction, configure the endpoint secrets described in [docs/scheduled-inference.md](docs/scheduled-inference.md).
 
 The notebook does not commit model weights, the DuckDB working database, or full article text. A Colab token is read from Colab Secrets at runtime and is not written into notebook source or Git configuration.
 
@@ -101,6 +101,7 @@ Run `streamlit run dashboard/app.py`:
 - Overview: Phase 1 ingestion metrics and article explorer.
 - Knowledge Graph Explorer: filtered graph visualization and node/edge directory.
 - LLM Analysis Status: model run coverage and graph composition.
+- Event Timeline: reported events, first-reported timestamps, distinct publisher counts and evidence links.
 
 For hosted Streamlit deployments, the dashboard can use published Parquet snapshots and graph JSON. It does not need the local DuckDB working file.
 
@@ -117,10 +118,10 @@ See [the step-by-step Colab/T4 setup guide](docs/colab-setup.md) for GPU selecti
 
 ## Source pool and coverage controls
 
-The RSS pool combines independent international newsrooms with primary institutional sources. Current groups include:
+The RSS pool combines independent international newsrooms, conflict research organizations and primary institutional sources. Current groups include:
 
-- **International reporting:** BBC World, Al Jazeera English, Deutsche Welle, The Guardian World and The Hindu International.
-- **Primary institutions and research:** UN News, UN Geneva, IAEA, World Trade Organization, EU Council/Consilium, SIPRI and WHO Africa.
+- **International reporting:** BBC World, Al Jazeera English, Deutsche Welle, France 24, The Guardian World and The Hindu International.
+- **Primary institutions and research:** UN News, UN Geneva, IAEA, World Trade Organization, EU Council/Consilium, NATO, US Department of State, SIPRI and WHO Africa; conflict research includes International Crisis Group.
 - **Humanitarian reporting:** ReliefWeb.
 - **Discovery:** GDELT DOC API, currently disabled while its endpoint returns repeated HTTP 429 rate-limit responses.
 
