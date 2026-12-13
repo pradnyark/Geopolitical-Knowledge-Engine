@@ -1,19 +1,19 @@
 topics:
   conflict_security:
     label: "Conflict & security"
-    keywords: ["conflict", "military", "armed", "security", "attack", "ceasefire", "missile", "troops", "defence", "defense"]
+    keywords: ["conflict", "military", "armed", "security", "attack", "attacks", "ceasefire", "missile", "troops", "defence", "defense", "war", "terrorism", "border", "insurgent", "airstrike", "drone", "naval", "occupation", "peacekeeping"]
   diplomacy:
     label: "Diplomacy"
-    keywords: ["diplomacy", "diplomatic", "summit", "minister", "ambassador", "negotiation", "treaty", "united nations", "resolution"]
+    keywords: ["diplomacy", "diplomatic", "summit", "minister", "ambassador", "negotiation", "negotiations", "treaty", "united nations", "resolution", "foreign ministry", "foreign minister", "bilateral", "envoy", "visit", "agreement", "cabinet", "government"]
   economy_finance:
     label: "Economy & finance"
-    keywords: ["economy", "inflation", "debt", "central bank", "currency", "sanction", "investment", "financial"]
+    keywords: ["economy", "inflation", "debt", "central bank", "currency", "sanction", "sanctions", "investment", "financial", "budget", "sovereign", "imf", "world bank", "capital controls", "default"]
   trade_supply_chains:
     label: "Trade & supply chains"
-    keywords: ["trade", "tariff", "export", "import", "supply chain", "shipping", "port", "semiconductor"]
+    keywords: ["trade", "tariff", "export", "import", "supply chain", "shipping", "port", "semiconductor", "trade deal", "trade agreement", "customs", "critical minerals"]
   energy_resources:
     label: "Energy & resources"
-    keywords: ["oil", "gas", "energy", "electricity", "pipeline", "nuclear", "mineral", "renewable"]
+    keywords: ["oil", "gas", "energy", "electricity", "pipeline", "nuclear", "mineral", "renewable", "uranium", "lng", "power grid", "energy security"]
   humanitarian_health:
     label: "Humanitarian & health"
-    keywords: ["humanitarian", "refugee", "displacement", "food security", "health", "epidemic", "aid"]
+    keywords: ["humanitarian", "refugee", "displacement", "food security", "health", "epidemic", "aid", "wfp", "ocha", "unhcr", "emergency appeal", "famine", "civilian casualties", "human rights"]
