@@ -1,0 +1,19 @@
+# Scheduled Phase 2 inference endpoint setup
+
+Google Colab's free runtime is interactive and cannot be treated as an always-on scheduler. The repository now supports scheduled Phase 2 through a dedicated Hugging Face Inference Endpoint.
+
+1. Create a Hugging Face Inference Endpoint for `Qwen/Qwen3-1.7B` using its vLLM / OpenAI-compatible deployment recipe.
+2. In endpoint autoscaling settings, enable **scale to zero** and set the minimum replicas to 0. Requests wake the endpoint; the first request may cold-start and return a temporary 502/503 while the model loads. The scheduled client retries those responses.
+3. Create a Hugging Face token with permission to call the endpoint.
+4. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**:
+   - `GKE_HF_ENDPOINT_URL`: endpoint base URL, e.g. `https://<name>.<region>.endpoints.huggingface.cloud`.
+   - `GKE_HF_TOKEN`: Hugging Face token.
+5. Optionally add repository Actions variables:
+   - `GKE_ANALYSIS_MAX_ARTICLES`: default 40 (maximum 100).
+   - `GKE_ANALYSIS_WORKERS`: default 2 (maximum 4).
+   - `GKE_HF_MODEL_ID`: default `Qwen/Qwen3-1.7B`.
+6. Check the **Scheduled Phase 2 analysis** workflow. It runs every six hours and after successful six-hourly ingestion.
+
+**Cost:** dedicated endpoints charge while replicas are running. Scaling to zero avoids idle replica charges but introduces cold-start latency. Check the selected instance's current price before creating/enabling the endpoint. The repository intentionally does not provision a paid endpoint automatically.
+
+Until both secrets are configured, the scheduled workflow logs a notice and skips inference. News ingestion continues normally, and the Colab notebook remains available for manual GPU runs.
