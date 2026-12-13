@@ -42,7 +42,7 @@ The notebook reads the secret through Colab's userdata interface. It does not sa
 
 ## 5. Configure automatic GitHub commits under your profile
 
-Daily ingestion and weekly RSS health reports are committed by GitHub Actions. To have those commits pushed using your GitHub account rather than the default `github-actions[bot]` token:
+Six-hourly ingestion and weekly RSS health reports are committed by GitHub Actions. To have those commits pushed using your GitHub account rather than the default `github-actions[bot]` token:
 
 1. Open this repository on GitHub and go to **Settings → Secrets and variables → Actions**.
 2. Click **New repository secret**.
@@ -69,7 +69,7 @@ The notebook will:
 8. Publish per-article JSON, graph JSON/JSONL and analysis reports to main.
 9. Trigger GitHub Actions tests and graph/evidence validation when the new files are pushed.
 
-The model processes articles sequentially, so it does not need 25 articles resident in GPU memory at once. The runner writes each completed article analysis separately. If a Colab runtime disconnects, rerun the notebook; previously completed article IDs are skipped.
+The model processes articles sequentially, so it does not need the full run's articles resident in GPU memory at once. The runner writes each completed article analysis separately. If a Colab runtime disconnects, rerun the notebook; previously completed article IDs are skipped.
 
 ## 7. Check the published results
 
