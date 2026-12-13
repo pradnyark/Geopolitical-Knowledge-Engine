@@ -109,3 +109,14 @@ The Colab base image may preinstall Diffusers 0.43 and Gradio 6.x. Their current
 ### Targeted retry after an empty model answer
 
 If Qwen returns valid JSON but all three fact arrays are empty for a substantive snippet, the runner now sends one shorter, task-focused retry prompt to the same model before recording a failure. If both attempts still yield no evidence-supported facts, the report includes previews of both raw responses so the next diagnosis can distinguish model under-extraction from evidence-validation rejection.
+
+
+## Phase 3 throughput and unattended operation
+
+The GitHub Actions collector is now scheduled every six hours (four cycles per day) with a per-cycle candidate budget of 60–80 records. RSS requests use eight concurrent workers, but results are consumed in configured source order before round-robin allocation so a high-volume feed cannot monopolize the run. Four additional feeds are included; the RSS source-health workflow checks their status after the change is deployed.
+
+The Colab notebook remains the manual local-GPU path. Free Colab is not a guaranteed scheduler. For unattended Phase 2, the repository now includes a scheduled Hugging Face Inference Endpoint runner. Configure the endpoint secrets described in [the scheduled inference guide](scheduled-inference.md). Without those secrets, the workflow intentionally skips inference and collection continues normally.
+
+The Phase 2 runner prioritizes geopolitical topic relevance and supports bounded concurrency for a hosted endpoint. Its Colab default remains one worker to avoid GPU memory contention. Each run is saved under `reports/analysis/runs/`; the root daily report is retained for dashboard compatibility.
+
+The new Event Timeline page reports event dates where explicitly stated, first-seen publication time, distinct publisher count and evidence URLs. Publisher count is a coverage indicator, not proof that reports are independent or correct.
