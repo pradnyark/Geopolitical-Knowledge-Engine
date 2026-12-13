@@ -137,18 +137,45 @@ def _build_events(analyses, name_to_id):
                 "actor_ids": set(), "evidence": []
             })
             record["evidence"].append({
-                "article_id": analysis["article_id"], "url": analysis["url"],
-                "source_name": analysis["source_name"], "quote": event["evidence_quote"]
+                "article_id": analysis["article_id"],
+                "url": analysis["url"],
+                "source_id": analysis.get("source_id") or analysis.get("source_name") or "unknown",
+                "source_name": analysis["source_name"],
+                "published_at": analysis.get("published_at") or None,
+                "quote": event["evidence_quote"]
             })
             for actor in event.get("actors", []):
                 actor_id = name_to_id.get(_name_key(actor))
                 if actor_id:
                     record["actor_ids"].add(actor_id)
-    return [{
-        **record,
-        "actor_ids": sorted(record["actor_ids"]),
-        "evidence_count": len(record["evidence"])
-    } for record in grouped.values()]
+    output = []
+    for record in grouped.values():
+        evidence = record["evidence"]
+        source_ids = sorted({str(item.get("source_id") or item.get("source_name") or "unknown") for item in evidence})
+        source_names = sorted({str(item.get("source_name") or "Unknown source") for item in evidence})
+        timestamps = []
+        for item in evidence:
+            raw_timestamp = item.get("published_at")
+            if not raw_timestamp:
+                continue
+            try:
+                parsed = datetime.fromisoformat(str(raw_timestamp).replace("Z", "+00:00"))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+                timestamps.append(parsed.astimezone(timezone.utc))
+            except (TypeError, ValueError):
+                continue
+        first_reported = min(timestamps).isoformat() if timestamps else None
+        output.append({
+            **record,
+            "actor_ids": sorted(record["actor_ids"]),
+            "evidence_count": len(evidence),
+            "source_count": len(source_ids),
+            "source_ids": source_ids,
+            "source_names": source_names,
+            "first_reported_at": first_reported,
+        })
+    return output
 
 
 def _build_relationships(analyses, name_to_id, events):
@@ -231,7 +258,10 @@ def rebuild_graph(analyses, output_root="."):
         "id": event["id"], "label": event["label"], "type": "event",
         "event_type": event["event_type"], "event_date": event["event_date"],
         "location": event["location"], "summary": event["summary"],
-        "evidence_count": event["evidence_count"]
+        "evidence_count": event["evidence_count"],
+        "source_count": event.get("source_count", 0),
+        "source_names": event.get("source_names", []),
+        "first_reported_at": event.get("first_reported_at")
     } for event in events]
     metrics = _graph_metrics(nodes, relationships)
     graph = {
