@@ -1,28 +1,28 @@
 {
   "date_utc": "2026-12-17",
-  "run_at_utc": "2026-12-17T05:48:22+00:00",
-  "run_budget": 74,
-  "budget": 74,
-  "collected": 74,
-  "inserted": 74,
+  "run_at_utc": "2026-12-17T12:57:56+00:00",
+  "run_budget": 77,
+  "budget": 77,
+  "collected": 77,
+  "inserted": 77,
   "errors": [],
   "source_count_configured": 17,
   "database": {
-    "articles": 74,
+    "articles": 77,
     "sources": 17
   },
   "archive": {
-    "articles": 428,
+    "articles": 461,
     "sources": 17,
     "partitions": 10
   },
   "topics": {
-    "conflict_security": 24,
-    "diplomacy": 19,
-    "economy_finance": 14,
+    "conflict_security": 19,
+    "diplomacy": 16,
+    "economy_finance": 13,
+    "humanitarian_health": 18,
     "energy_resources": 6,
-    "trade_supply_chains": 15,
-    "humanitarian_health": 10
+    "trade_supply_chains": 15
   },
   "source_coverage": {
     "un-news": {
@@ -65,19 +65,19 @@
       "name": "Stockholm International Peace Research Institute",
       "region": "global",
       "source_class": "research_institute",
-      "articles": 4
+      "articles": 5
     },
     "who-africa": {
       "name": "WHO Africa \u2014 Press Releases",
       "region": "africa",
       "source_class": "intergovernmental",
-      "articles": 4
+      "articles": 5
     },
     "bbc-world": {
       "name": "BBC World",
       "region": "global",
       "source_class": "public_broadcaster",
-      "articles": 4
+      "articles": 5
     },
     "aljazeera-world": {
       "name": "Al Jazeera English",
