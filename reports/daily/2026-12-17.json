@@ -1,28 +1,28 @@
 {
   "date_utc": "2026-12-17",
-  "run_at_utc": "2026-12-17T12:57:56+00:00",
-  "run_budget": 77,
-  "budget": 77,
-  "collected": 77,
-  "inserted": 77,
+  "run_at_utc": "2026-12-17T22:01:48+00:00",
+  "run_budget": 76,
+  "budget": 76,
+  "collected": 76,
+  "inserted": 76,
   "errors": [],
   "source_count_configured": 17,
   "database": {
-    "articles": 77,
+    "articles": 76,
     "sources": 17
   },
   "archive": {
-    "articles": 461,
+    "articles": 503,
     "sources": 17,
     "partitions": 10
   },
   "topics": {
-    "conflict_security": 19,
-    "diplomacy": 16,
-    "economy_finance": 13,
-    "humanitarian_health": 18,
-    "energy_resources": 6,
-    "trade_supply_chains": 15
+    "conflict_security": 22,
+    "humanitarian_health": 11,
+    "economy_finance": 12,
+    "trade_supply_chains": 17,
+    "diplomacy": 18,
+    "energy_resources": 5
   },
   "source_coverage": {
     "un-news": {
@@ -77,7 +77,7 @@
       "name": "BBC World",
       "region": "global",
       "source_class": "public_broadcaster",
-      "articles": 5
+      "articles": 4
     },
     "aljazeera-world": {
       "name": "Al Jazeera English",
