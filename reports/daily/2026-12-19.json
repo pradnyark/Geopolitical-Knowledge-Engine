@@ -1,27 +1,27 @@
 {
   "date_utc": "2026-12-19",
-  "run_at_utc": "2026-12-19T17:00:16+00:00",
-  "run_budget": 71,
-  "budget": 71,
-  "collected": 71,
-  "inserted": 71,
+  "run_at_utc": "2026-12-19T21:14:47+00:00",
+  "run_budget": 63,
+  "budget": 63,
+  "collected": 63,
+  "inserted": 63,
   "errors": [],
   "source_count_configured": 17,
   "database": {
-    "articles": 71,
-    "sources": 17
+    "articles": 63,
+    "sources": 16
   },
   "archive": {
-    "articles": 682,
+    "articles": 706,
     "sources": 17,
     "partitions": 12
   },
   "topics": {
-    "conflict_security": 24,
-    "humanitarian_health": 17,
-    "trade_supply_chains": 12,
-    "diplomacy": 16,
-    "economy_finance": 8,
+    "diplomacy": 18,
+    "conflict_security": 21,
+    "trade_supply_chains": 13,
+    "economy_finance": 4,
+    "humanitarian_health": 6,
     "energy_resources": 5
   },
   "source_coverage": {
@@ -29,19 +29,13 @@
       "name": "UN News",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
+      "articles": 4
     },
     "un-geneva": {
       "name": "UN Geneva Press Releases",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
-    },
-    "reliefweb": {
-      "name": "ReliefWeb",
-      "region": "global",
-      "source_class": "humanitarian_information_service",
-      "articles": 5
+      "articles": 4
     },
     "iaea": {
       "name": "IAEA News",
@@ -125,7 +119,7 @@
       "name": "The White House \u2014 Briefings and Statements",
       "region": "north_america",
       "source_class": "government_primary_source",
-      "articles": 4
+      "articles": 3
     }
   }
 }
