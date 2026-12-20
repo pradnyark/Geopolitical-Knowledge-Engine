@@ -1,0 +1,131 @@
+{
+  "date_utc": "2026-12-20",
+  "run_at_utc": "2026-12-20T12:08:24+00:00",
+  "run_budget": 71,
+  "budget": 71,
+  "collected": 71,
+  "inserted": 71,
+  "errors": [],
+  "source_count_configured": 17,
+  "database": {
+    "articles": 71,
+    "sources": 17
+  },
+  "archive": {
+    "articles": 760,
+    "sources": 17,
+    "partitions": 13
+  },
+  "topics": {
+    "diplomacy": 23,
+    "conflict_security": 22,
+    "economy_finance": 8,
+    "humanitarian_health": 11,
+    "trade_supply_chains": 21,
+    "energy_resources": 3
+  },
+  "source_coverage": {
+    "un-news": {
+      "name": "UN News",
+      "region": "global",
+      "source_class": "intergovernmental",
+      "articles": 5
+    },
+    "un-geneva": {
+      "name": "UN Geneva Press Releases",
+      "region": "global",
+      "source_class": "intergovernmental",
+      "articles": 5
+    },
+    "reliefweb": {
+      "name": "ReliefWeb",
+      "region": "global",
+      "source_class": "humanitarian_information_service",
+      "articles": 5
+    },
+    "iaea": {
+      "name": "IAEA News",
+      "region": "global",
+      "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "wto": {
+      "name": "World Trade Organization",
+      "region": "global",
+      "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "eu-consilium": {
+      "name": "Council of the European Union \u2014 Press Releases",
+      "region": "europe",
+      "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "sipri": {
+      "name": "Stockholm International Peace Research Institute",
+      "region": "global",
+      "source_class": "research_institute",
+      "articles": 4
+    },
+    "who-africa": {
+      "name": "WHO Africa \u2014 Press Releases",
+      "region": "africa",
+      "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "bbc-world": {
+      "name": "BBC World",
+      "region": "global",
+      "source_class": "public_broadcaster",
+      "articles": 4
+    },
+    "aljazeera-world": {
+      "name": "Al Jazeera English",
+      "region": "global",
+      "source_class": "international_broadcaster",
+      "articles": 4
+    },
+    "dw-world": {
+      "name": "Deutsche Welle \u2014 English",
+      "region": "global",
+      "source_class": "public_broadcaster",
+      "articles": 4
+    },
+    "the-hindu-world": {
+      "name": "The Hindu \u2014 International",
+      "region": "south_asia",
+      "source_class": "newspaper",
+      "articles": 4
+    },
+    "guardian-world": {
+      "name": "The Guardian \u2014 World",
+      "region": "global",
+      "source_class": "newspaper",
+      "articles": 4
+    },
+    "crisis-group": {
+      "name": "International Crisis Group",
+      "region": "global",
+      "source_class": "conflict_research",
+      "articles": 4
+    },
+    "france24-world": {
+      "name": "France 24 \u2014 World",
+      "region": "global",
+      "source_class": "international_broadcaster",
+      "articles": 4
+    },
+    "ecb-press": {
+      "name": "European Central Bank \u2014 Press Releases",
+      "region": "europe",
+      "source_class": "central_bank",
+      "articles": 4
+    },
+    "whitehouse-briefings": {
+      "name": "The White House \u2014 Briefings and Statements",
+      "region": "north_america",
+      "source_class": "government_primary_source",
+      "articles": 4
+    }
+  }
+}

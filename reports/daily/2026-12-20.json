@@ -1,47 +1,47 @@
 {
   "date_utc": "2026-12-20",
-  "run_at_utc": "2026-12-20T04:55:35+00:00",
-  "run_budget": 68,
-  "budget": 68,
-  "collected": 68,
-  "inserted": 68,
+  "run_at_utc": "2026-12-20T12:08:24+00:00",
+  "run_budget": 71,
+  "budget": 71,
+  "collected": 71,
+  "inserted": 71,
   "errors": [],
   "source_count_configured": 17,
   "database": {
-    "articles": 68,
+    "articles": 71,
     "sources": 17
   },
   "archive": {
-    "articles": 729,
+    "articles": 760,
     "sources": 17,
     "partitions": 13
   },
   "topics": {
-    "diplomacy": 20,
+    "diplomacy": 23,
     "conflict_security": 22,
-    "humanitarian_health": 10,
-    "trade_supply_chains": 16,
-    "economy_finance": 7,
-    "energy_resources": 4
+    "economy_finance": 8,
+    "humanitarian_health": 11,
+    "trade_supply_chains": 21,
+    "energy_resources": 3
   },
   "source_coverage": {
     "un-news": {
       "name": "UN News",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 4
+      "articles": 5
     },
     "un-geneva": {
       "name": "UN Geneva Press Releases",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 4
+      "articles": 5
     },
     "reliefweb": {
       "name": "ReliefWeb",
       "region": "global",
       "source_class": "humanitarian_information_service",
-      "articles": 4
+      "articles": 5
     },
     "iaea": {
       "name": "IAEA News",
