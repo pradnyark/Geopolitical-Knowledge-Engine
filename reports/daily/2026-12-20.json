@@ -1,35 +1,35 @@
 {
   "date_utc": "2026-12-20",
-  "run_at_utc": "2026-12-20T17:18:20+00:00",
-  "run_budget": 62,
-  "budget": 62,
-  "collected": 62,
-  "inserted": 62,
+  "run_at_utc": "2026-12-20T21:33:56+00:00",
+  "run_budget": 69,
+  "budget": 69,
+  "collected": 69,
+  "inserted": 69,
   "errors": [],
   "source_count_configured": 17,
   "database": {
-    "articles": 62,
+    "articles": 69,
     "sources": 17
   },
   "archive": {
-    "articles": 783,
+    "articles": 801,
     "sources": 17,
     "partitions": 13
   },
   "topics": {
-    "humanitarian_health": 11,
-    "conflict_security": 20,
-    "economy_finance": 7,
-    "trade_supply_chains": 18,
-    "diplomacy": 15,
-    "energy_resources": 2
+    "humanitarian_health": 12,
+    "conflict_security": 24,
+    "economy_finance": 8,
+    "trade_supply_chains": 22,
+    "diplomacy": 22,
+    "energy_resources": 3
   },
   "source_coverage": {
     "un-news": {
       "name": "UN News",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 4
+      "articles": 5
     },
     "un-geneva": {
       "name": "UN Geneva Press Releases",
@@ -95,37 +95,37 @@
       "name": "The Hindu \u2014 International",
       "region": "south_asia",
       "source_class": "newspaper",
-      "articles": 3
+      "articles": 4
     },
     "guardian-world": {
       "name": "The Guardian \u2014 World",
       "region": "global",
       "source_class": "newspaper",
-      "articles": 3
+      "articles": 4
     },
     "crisis-group": {
       "name": "International Crisis Group",
       "region": "global",
       "source_class": "conflict_research",
-      "articles": 3
+      "articles": 4
     },
     "france24-world": {
       "name": "France 24 \u2014 World",
       "region": "global",
       "source_class": "international_broadcaster",
-      "articles": 3
+      "articles": 4
     },
     "ecb-press": {
       "name": "European Central Bank \u2014 Press Releases",
       "region": "europe",
       "source_class": "central_bank",
-      "articles": 3
+      "articles": 4
     },
     "whitehouse-briefings": {
       "name": "The White House \u2014 Briefings and Statements",
       "region": "north_america",
       "source_class": "government_primary_source",
-      "articles": 3
+      "articles": 4
     }
   }
 }
