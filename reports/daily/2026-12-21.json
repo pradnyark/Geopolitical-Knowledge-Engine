@@ -1,27 +1,32 @@
 {
   "date_utc": "2026-12-21",
-  "run_at_utc": "2026-12-21T05:33:33+00:00",
+  "run_at_utc": "2026-12-21T15:08:13+00:00",
   "run_budget": 65,
   "budget": 65,
   "collected": 65,
   "inserted": 65,
-  "errors": [],
+  "errors": [
+    {
+      "source": "france24-world",
+      "error": "403 Client Error: Forbidden for url: https://www.france24.com/en/rss"
+    }
+  ],
   "source_count_configured": 17,
   "database": {
     "articles": 65,
-    "sources": 17
+    "sources": 16
   },
   "archive": {
-    "articles": 826,
+    "articles": 859,
     "sources": 17,
     "partitions": 14
   },
   "topics": {
-    "humanitarian_health": 13,
-    "conflict_security": 24,
-    "economy_finance": 8,
-    "trade_supply_chains": 18,
+    "humanitarian_health": 5,
+    "conflict_security": 17,
+    "economy_finance": 7,
     "diplomacy": 15,
+    "trade_supply_chains": 15,
     "energy_resources": 2
   },
   "source_coverage": {
@@ -29,7 +34,7 @@
       "name": "UN News",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 4
+      "articles": 5
     },
     "un-geneva": {
       "name": "UN Geneva Press Releases",
@@ -109,23 +114,17 @@
       "source_class": "conflict_research",
       "articles": 4
     },
-    "france24-world": {
-      "name": "France 24 \u2014 World",
-      "region": "global",
-      "source_class": "international_broadcaster",
-      "articles": 3
-    },
     "ecb-press": {
       "name": "European Central Bank \u2014 Press Releases",
       "region": "europe",
       "source_class": "central_bank",
-      "articles": 3
+      "articles": 4
     },
     "whitehouse-briefings": {
       "name": "The White House \u2014 Briefings and Statements",
       "region": "north_america",
       "source_class": "government_primary_source",
-      "articles": 3
+      "articles": 4
     }
   }
 }
