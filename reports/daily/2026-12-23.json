@@ -1,69 +1,70 @@
 {
   "date_utc": "2026-12-23",
-  "run_at_utc": "2026-12-23T05:57:29+00:00",
-  "run_budget": 64,
-  "budget": 64,
-  "collected": 64,
-  "inserted": 64,
-  "errors": [
-    {
-      "source": "sipri",
-      "error": "HTTPSConnectionPool(host='www.sipri.org', port=443): Read timed out. (read timeout=30)"
-    }
-  ],
+  "run_at_utc": "2026-12-23T13:42:47+00:00",
+  "run_budget": 73,
+  "budget": 73,
+  "collected": 73,
+  "inserted": 73,
+  "errors": [],
   "source_count_configured": 17,
   "database": {
-    "articles": 64,
-    "sources": 16
+    "articles": 73,
+    "sources": 17
   },
   "archive": {
-    "articles": 986,
+    "articles": 1024,
     "sources": 17,
     "partitions": 16
   },
   "topics": {
+    "humanitarian_health": 16,
     "conflict_security": 22,
-    "diplomacy": 20,
     "economy_finance": 11,
-    "humanitarian_health": 15,
-    "trade_supply_chains": 14,
-    "energy_resources": 1
+    "trade_supply_chains": 20,
+    "energy_resources": 2,
+    "diplomacy": 16
   },
   "source_coverage": {
     "un-news": {
       "name": "UN News",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 4
+      "articles": 5
     },
     "un-geneva": {
       "name": "UN Geneva Press Releases",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 4
+      "articles": 5
     },
     "reliefweb": {
       "name": "ReliefWeb",
       "region": "global",
       "source_class": "humanitarian_information_service",
-      "articles": 4
+      "articles": 5
     },
     "iaea": {
       "name": "IAEA News",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 4
+      "articles": 5
     },
     "wto": {
       "name": "World Trade Organization",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 4
+      "articles": 5
     },
     "eu-consilium": {
       "name": "Council of the European Union \u2014 Press Releases",
       "region": "europe",
       "source_class": "intergovernmental",
+      "articles": 4
+    },
+    "sipri": {
+      "name": "Stockholm International Peace Research Institute",
+      "region": "global",
+      "source_class": "research_institute",
       "articles": 4
     },
     "who-africa": {
