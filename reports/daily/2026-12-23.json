@@ -1,59 +1,59 @@
 {
   "date_utc": "2026-12-23",
-  "run_at_utc": "2026-12-23T13:42:47+00:00",
-  "run_budget": 73,
-  "budget": 73,
-  "collected": 73,
-  "inserted": 73,
+  "run_at_utc": "2026-12-23T22:53:41+00:00",
+  "run_budget": 68,
+  "budget": 68,
+  "collected": 68,
+  "inserted": 68,
   "errors": [],
   "source_count_configured": 17,
   "database": {
-    "articles": 73,
+    "articles": 68,
     "sources": 17
   },
   "archive": {
-    "articles": 1024,
+    "articles": 1056,
     "sources": 17,
     "partitions": 16
   },
   "topics": {
-    "humanitarian_health": 16,
-    "conflict_security": 22,
-    "economy_finance": 11,
-    "trade_supply_chains": 20,
-    "energy_resources": 2,
-    "diplomacy": 16
+    "humanitarian_health": 17,
+    "conflict_security": 20,
+    "economy_finance": 10,
+    "trade_supply_chains": 16,
+    "diplomacy": 15,
+    "energy_resources": 2
   },
   "source_coverage": {
     "un-news": {
       "name": "UN News",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
+      "articles": 4
     },
     "un-geneva": {
       "name": "UN Geneva Press Releases",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
+      "articles": 4
     },
     "reliefweb": {
       "name": "ReliefWeb",
       "region": "global",
       "source_class": "humanitarian_information_service",
-      "articles": 5
+      "articles": 4
     },
     "iaea": {
       "name": "IAEA News",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
+      "articles": 4
     },
     "wto": {
       "name": "World Trade Organization",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
+      "articles": 4
     },
     "eu-consilium": {
       "name": "Council of the European Union \u2014 Press Releases",
