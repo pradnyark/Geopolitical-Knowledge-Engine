@@ -1,59 +1,65 @@
 {
   "date_utc": "2026-12-24",
-  "run_at_utc": "2026-12-24T13:47:49+00:00",
-  "run_budget": 69,
-  "budget": 69,
-  "collected": 69,
-  "inserted": 69,
+  "run_at_utc": "2026-12-24T22:50:38+00:00",
+  "run_budget": 66,
+  "budget": 66,
+  "collected": 66,
+  "inserted": 66,
   "errors": [],
   "source_count_configured": 17,
   "database": {
-    "articles": 69,
-    "sources": 16
+    "articles": 66,
+    "sources": 17
   },
   "archive": {
-    "articles": 1107,
+    "articles": 1139,
     "sources": 17,
     "partitions": 17
   },
   "topics": {
-    "conflict_security": 21,
-    "diplomacy": 15,
-    "humanitarian_health": 9,
-    "trade_supply_chains": 12,
-    "economy_finance": 5,
-    "energy_resources": 3
+    "conflict_security": 20,
+    "humanitarian_health": 15,
+    "economy_finance": 10,
+    "trade_supply_chains": 14,
+    "diplomacy": 14,
+    "energy_resources": 4
   },
   "source_coverage": {
     "un-news": {
       "name": "UN News",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
+      "articles": 4
     },
     "un-geneva": {
       "name": "UN Geneva Press Releases",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
+      "articles": 4
+    },
+    "reliefweb": {
+      "name": "ReliefWeb",
+      "region": "global",
+      "source_class": "humanitarian_information_service",
+      "articles": 4
     },
     "iaea": {
       "name": "IAEA News",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
+      "articles": 4
     },
     "wto": {
       "name": "World Trade Organization",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
+      "articles": 4
     },
     "eu-consilium": {
       "name": "Council of the European Union \u2014 Press Releases",
       "region": "europe",
       "source_class": "intergovernmental",
-      "articles": 5
+      "articles": 4
     },
     "sipri": {
       "name": "Stockholm International Peace Research Institute",
@@ -113,13 +119,13 @@
       "name": "European Central Bank \u2014 Press Releases",
       "region": "europe",
       "source_class": "central_bank",
-      "articles": 4
+      "articles": 3
     },
     "whitehouse-briefings": {
       "name": "The White House \u2014 Briefings and Statements",
       "region": "north_america",
       "source_class": "government_primary_source",
-      "articles": 4
+      "articles": 3
     }
   }
 }
