@@ -1,26 +1,26 @@
 {
   "date_utc": "2026-12-26",
-  "run_at_utc": "2026-12-26T12:57:21+00:00",
-  "run_budget": 69,
-  "budget": 69,
-  "collected": 69,
-  "inserted": 69,
+  "run_at_utc": "2026-12-26T21:46:45+00:00",
+  "run_budget": 68,
+  "budget": 68,
+  "collected": 68,
+  "inserted": 68,
   "errors": [],
   "source_count_configured": 17,
   "database": {
-    "articles": 69,
+    "articles": 68,
     "sources": 17
   },
   "archive": {
-    "articles": 1255,
+    "articles": 1280,
     "sources": 17,
     "partitions": 19
   },
   "topics": {
     "humanitarian_health": 13,
-    "conflict_security": 28,
+    "conflict_security": 21,
     "economy_finance": 9,
-    "trade_supply_chains": 14,
+    "trade_supply_chains": 13,
     "diplomacy": 16,
     "energy_resources": 2
   },
@@ -29,7 +29,7 @@
       "name": "UN News",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
+      "articles": 4
     },
     "un-geneva": {
       "name": "UN Geneva Press Releases",
