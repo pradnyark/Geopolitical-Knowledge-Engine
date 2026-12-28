@@ -1,6 +1,6 @@
 {
   "date_utc": "2026-12-28",
-  "run_at_utc": "2026-12-28T06:19:38+00:00",
+  "run_at_utc": "2026-12-28T22:24:49+00:00",
   "run_budget": 76,
   "budget": 76,
   "collected": 76,
@@ -9,20 +9,20 @@
   "source_count_configured": 17,
   "database": {
     "articles": 76,
-    "sources": 17
+    "sources": 16
   },
   "archive": {
-    "articles": 1383,
+    "articles": 1418,
     "sources": 17,
     "partitions": 21
   },
   "topics": {
-    "conflict_security": 26,
-    "humanitarian_health": 16,
-    "diplomacy": 17,
-    "energy_resources": 7,
-    "trade_supply_chains": 16,
-    "economy_finance": 10
+    "conflict_security": 32,
+    "humanitarian_health": 12,
+    "diplomacy": 16,
+    "trade_supply_chains": 11,
+    "economy_finance": 7,
+    "energy_resources": 3
   },
   "source_coverage": {
     "un-news": {
@@ -35,12 +35,6 @@
       "name": "UN Geneva Press Releases",
       "region": "global",
       "source_class": "intergovernmental",
-      "articles": 5
-    },
-    "reliefweb": {
-      "name": "ReliefWeb",
-      "region": "global",
-      "source_class": "humanitarian_information_service",
       "articles": 5
     },
     "iaea": {
@@ -77,31 +71,31 @@
       "name": "BBC World",
       "region": "global",
       "source_class": "public_broadcaster",
-      "articles": 4
+      "articles": 5
     },
     "aljazeera-world": {
       "name": "Al Jazeera English",
       "region": "global",
       "source_class": "international_broadcaster",
-      "articles": 4
+      "articles": 5
     },
     "dw-world": {
       "name": "Deutsche Welle \u2014 English",
       "region": "global",
       "source_class": "public_broadcaster",
-      "articles": 4
+      "articles": 5
     },
     "the-hindu-world": {
       "name": "The Hindu \u2014 International",
       "region": "south_asia",
       "source_class": "newspaper",
-      "articles": 4
+      "articles": 5
     },
     "guardian-world": {
       "name": "The Guardian \u2014 World",
       "region": "global",
       "source_class": "newspaper",
-      "articles": 4
+      "articles": 5
     },
     "crisis-group": {
       "name": "International Crisis Group",
